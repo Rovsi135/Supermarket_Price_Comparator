@@ -4,9 +4,16 @@
 
 package com.mycompany.irr00_group_project;
 
+import javax.swing.*;
+
+import com.mycompany.irr00_group_project.UI.HomePageUI;
+
 public class App {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        JFrame frame = new JFrame();
+
+        HomePageUI homePage = new HomePageUI(frame.getWidth(), frame.getHeight());
+        
     }
 }
