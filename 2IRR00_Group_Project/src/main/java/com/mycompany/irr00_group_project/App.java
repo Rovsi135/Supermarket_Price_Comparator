@@ -4,16 +4,49 @@
 
 package com.mycompany.irr00_group_project;
 
-import javax.swing.*;
+import javax.swing.JFrame;
 
-import com.mycompany.irr00_group_project.UI.HomePageUI;
+import com.mycompany.irr00_group_project.Service.IDandPasswords;
+import com.mycompany.irr00_group_project.UI.LoginUI;
 
 public class App {
 
-    public static void main(String[] args) {
-        JFrame frame = new JFrame();
+    static JFrame frame = new JFrame();
+    public static IDandPasswords idAndPasswords = new IDandPasswords();
 
-        HomePageUI homePage = new HomePageUI(frame.getWidth(), frame.getHeight());
+    public static void main(String[] args) {
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
+        loadLoginPage();
+    }
+
+    public static void loadLoginPage() {
+        LoginUI loginPage = new LoginUI(idAndPasswords.getLoginInfo());
+        frame.getContentPane().removeAll();
+        frame.add(loginPage);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
+    }
+
+    public static void loadHomePage() {
+
+    }
+
+    public static void loadPantryPage() {
+
+    }
+
+    public static void loadGroceryListPage() {
+
+    }
+
+    public static void loadSignupPage(){
         
     }
+    
+        
+
+
 }

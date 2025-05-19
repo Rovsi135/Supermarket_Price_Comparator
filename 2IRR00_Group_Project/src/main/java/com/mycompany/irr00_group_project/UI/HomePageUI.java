@@ -3,7 +3,9 @@ package com.mycompany.irr00_group_project.UI;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-import javax.swing.*;
+import javax.swing.JButton;
+import javax.swing.JLabel;
+import javax.swing.JPanel;
 
 public class HomePageUI extends JPanel implements ActionListener {
 

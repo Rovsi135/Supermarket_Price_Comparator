@@ -1,4 +1,4 @@
-package main;
+package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -13,9 +13,10 @@ import javax.swing.JLabel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
-public class LoginPage extends JPanel implements ActionListener {
+import com.mycompany.irr00_group_project.App;
 
-    
+public class LoginUI extends JPanel implements ActionListener {
+
     JButton loginButton = new JButton("Login");
     JButton resetButton = new JButton("Reset");
     JButton signupButton = new JButton("SignUp");
@@ -28,7 +29,7 @@ public class LoginPage extends JPanel implements ActionListener {
 
     HashMap<String, String> logininfo = new HashMap<String, String>();
 
-    LoginPage(HashMap<String, String> loginInfoOriginal) {
+    public LoginUI(HashMap<String, String> loginInfoOriginal) {
 
         // FIXME: The preffered size is hardcoded.
         this.setPreferredSize(new Dimension(768, 576));
@@ -56,10 +57,9 @@ public class LoginPage extends JPanel implements ActionListener {
         resetButton.setFocusable(false);// optional
         resetButton.addActionListener(this);
 
-        signupButton.setBounds(325,200,100,25);
+        signupButton.setBounds(325, 200, 100, 25);
         signupButton.setFocusable(false);// optional
         signupButton.addActionListener(this);
-
 
         this.add(userIDLabel);
         this.add(userPasswordLabel);
@@ -79,8 +79,8 @@ public class LoginPage extends JPanel implements ActionListener {
             userPasswordField.setText("");
         }
 
-        if (e.getSource() == signupButton){
-            Main.loadSignupPage();
+        if (e.getSource() == signupButton) {
+            App.loadSignupPage();
         }
 
         if (e.getSource() == loginButton) {
@@ -92,8 +92,8 @@ public class LoginPage extends JPanel implements ActionListener {
                 if (logininfo.get(userID).equals(password)) {
                     messageLabel.setForeground(Color.green);
                     messageLabel.setText("login successful");
-                    //Load the game
-                    Main.loadMyPanel();
+                    // Load the game
+                    App.loadHomePage();
 
                 } else {
                     messageLabel.setForeground(Color.red);
