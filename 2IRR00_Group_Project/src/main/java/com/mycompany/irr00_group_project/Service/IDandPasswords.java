@@ -16,7 +16,7 @@ public class IDandPasswords {
         // logininfo.put("a", "1");
         // logininfo.put("rovsan", "rovsi135");
         // logininfo.put("monkey", "ilikebanana");
-       
+
         fetchInfo();
     }
 
@@ -24,21 +24,22 @@ public class IDandPasswords {
         return logininfo;
     }
 
-    public void fetchInfo(){
-        //Assuming file is in format:
-        //ID Password
-        //Rovshan rovsi135
-        //Rovshan Ayyubov rovsi135 **IS INVALID**
-         try (Scanner sc = new Scanner(new FileReader("IDandPasswords.txt"))) {
-            
-            while(sc.hasNext()){
+    public void fetchInfo() {
+        // Assuming file is in format:
+        // ID Password
+        // Rovshan rovsi135
+        // Rovshan Ayyubov rovsi135 **IS INVALID**
+        try (Scanner sc = new Scanner(new FileReader(
+                "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt"))) {
+
+            while (sc.hasNext()) {
                 logininfo.put(sc.next(), sc.next());
             }
             sc.close();
+
         } catch (IOException e) {
             e.printStackTrace();
         }
 
-        
     }
 }

@@ -31,7 +31,7 @@ public class App {
     }
 
     public static void loadHomePage() {
-
+        System.out.println("Home page loaded successfully");
     }
 
     public static void loadPantryPage() {
@@ -43,7 +43,7 @@ public class App {
     }
 
     public static void loadSignupPage(){
-        
+
     }
     
         
