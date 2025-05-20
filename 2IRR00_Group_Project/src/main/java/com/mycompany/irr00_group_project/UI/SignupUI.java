@@ -28,7 +28,7 @@ public class SignupUI extends JPanel implements ActionListener {
     JLabel confirmPasswordLbl2 = new JLabel("password:");
     JLabel outputLbl = new JLabel();
 
-    SignupUI() {
+    public SignupUI() {
         this.setPreferredSize(new Dimension(768, 576));
         this.setBackground(Color.WHITE);
         this.setFocusable(true);
@@ -54,8 +54,6 @@ public class SignupUI extends JPanel implements ActionListener {
         signupBtn.setBounds(225, 250, 100, 25);
         signupBtn.setFocusable(false);// optional
         signupBtn.addActionListener(this);
-
-        
 
         this.add(backBtn);
         this.add(signupBtn);
@@ -84,7 +82,7 @@ public class SignupUI extends JPanel implements ActionListener {
                 return;
             }
 
-            if (IDFld.getText().isBlank()){
+            if (IDFld.getText().isBlank()) {
                 outputLbl.setText("Pleas enter a valid ID");
                 return;
             }
@@ -101,7 +99,7 @@ public class SignupUI extends JPanel implements ActionListener {
                 App.idAndPasswords.fetchInfo();
 
             } else {
-                
+
                 outputLbl.setText("This ID already exists, or your passwords dont match");
             }
             // write new account to the txt file
@@ -112,7 +110,9 @@ public class SignupUI extends JPanel implements ActionListener {
 
     public void addAccountToFile(String IDTxt, char[] passwordtxt) {
 
-        try (FileWriter fw = new FileWriter("IDandPasswords.txt", true)) {
+        try (FileWriter fw = new FileWriter(
+                "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt",
+                true)) {
             fw.write("\n" + IDTxt + " " + new String(passwordtxt));
 
         } catch (IOException e) {
@@ -131,7 +131,7 @@ public class SignupUI extends JPanel implements ActionListener {
         for (int i = 0; i < password.length; i++) {
             if ((password[i] != cfPassword[i]) || password[i] == ' ') {
                 return false;
-                
+
             }
         }
 
