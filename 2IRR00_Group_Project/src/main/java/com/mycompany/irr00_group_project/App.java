@@ -7,6 +7,7 @@ package com.mycompany.irr00_group_project;
 import javax.swing.JFrame;
 
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
+import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
 
@@ -19,6 +20,7 @@ public class App {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         loadLoginPage();
+        loadGroceryListPage();
     }
 
     public static void loadLoginPage() {
@@ -40,6 +42,12 @@ public class App {
     }
 
     public static void loadGroceryListPage() {
+        GroceryListUI groceryPage = new GroceryListUI();
+        frame.getContentPane().removeAll();
+        frame.add(groceryPage);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
 
     }
 
@@ -50,9 +58,5 @@ public class App {
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-    }
-    
-        
-
-
+    } 
 }
