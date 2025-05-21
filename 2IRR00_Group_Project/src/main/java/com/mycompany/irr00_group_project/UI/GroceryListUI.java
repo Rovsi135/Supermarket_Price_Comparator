@@ -50,7 +50,8 @@ public class GroceryListUI extends JPanel {
         // Panel with store checkboxes
         JPanel checkboxPanel = new JPanel();
         checkboxPanel.setLayout(new BoxLayout(checkboxPanel, BoxLayout.Y_AXIS));
-        checkboxPanel.setBorder(BorderFactory.createEmptyBorder(10, 20, 10, 20)); // Margin around content
+        checkboxPanel.setBorder(BorderFactory.createEmptyBorder(
+                10, 20, 10, 20)); // Margin around content
 
         JCheckBox store1 = new JCheckBox("Jumbo");
         JCheckBox store2 = new JCheckBox("Albert Heijn");
