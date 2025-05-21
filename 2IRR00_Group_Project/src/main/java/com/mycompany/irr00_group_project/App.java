@@ -28,7 +28,6 @@ public class App {
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-
     }
 
     public static void loadHomePage() {
@@ -43,7 +42,7 @@ public class App {
 
     }
 
-    public static void loadSignupPage(){
+    public static void loadSignupPage() {
         SignupUI signupPage = new SignupUI();
         frame.getContentPane().removeAll();
         frame.add(signupPage);
@@ -51,8 +50,5 @@ public class App {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
-    
-        
-
 
 }
