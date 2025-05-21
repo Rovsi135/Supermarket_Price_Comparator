@@ -9,6 +9,7 @@ import javax.swing.JFrame;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
+import com.mycompany.irr00_group_project.UI.InventoryUI;
 
 public class App {
 
@@ -36,7 +37,7 @@ public class App {
     }
 
     public static void loadPantryPage() {
-
+        InventoryUI pantryPage = new InventoryUI();
     }
 
     public static void loadGroceryListPage() {

@@ -122,7 +122,7 @@ public class SignupUI extends JPanel implements ActionListener {
 
     }
 
-    public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {
+    public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {  
 
         if (password.length != cfPassword.length) {
             return false;
