@@ -29,7 +29,7 @@ public class SignupUI extends JPanel implements ActionListener {
     JLabel outputLbl = new JLabel();
 
     public SignupUI() {
-        this.setPreferredSize(new Dimension(768, 576));
+        this.setPreferredSize(new Dimension(400, 750));
         this.setBackground(Color.WHITE);
         this.setFocusable(true);
         this.setVisible(true);
