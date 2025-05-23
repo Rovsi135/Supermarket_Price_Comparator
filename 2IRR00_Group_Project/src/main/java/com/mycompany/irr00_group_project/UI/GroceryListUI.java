@@ -3,12 +3,7 @@ package com.mycompany.irr00_group_project.UI;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
 import java.util.ArrayList;
-import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
@@ -19,11 +14,12 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
-import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
+
+import com.mycompany.irr00_group_project.Controller.GroceryListController;
 
 /**
  * Class to design the Grocery list feature.
@@ -40,6 +36,19 @@ public class GroceryListUI extends JPanel {
     public GroceryListUI() {
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(400, 500));
+
+        // Table column names
+        String[] columnNames = { "Product Name", "Quantity" };
+        tableModel = new DefaultTableModel(columnNames, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return column == 1; // Only Quantity col is editable
+            }
+        };
+
+        groceryTable = new JTable(tableModel);
+        groceryTable.setPreferredScrollableViewportSize(new Dimension(300, 100));
+        groceryTable.setFillsViewportHeight(true);
 
         // Example UI Components
         JLabel title = new JLabel("Select Your Preferred Stores");
@@ -67,88 +76,26 @@ public class GroceryListUI extends JPanel {
         JButton saveStores = new JButton("Save your store preferences");
         checkboxPanel.add(saveStores);
 
-        // button to delete all selected items
-        JButton clearAllButton = new JButton("Clear All Items");
-        clearAllButton.addActionListener(e -> {
-            tableModel.setRowCount(0); 
-        });
-        checkboxPanel.add(Box.createVerticalStrut(10));
-        checkboxPanel.add(clearAllButton);
+        add(checkboxPanel, BorderLayout.CENTER);
+
+        // save stores file writer
+        saveStores.addActionListener(
+                GroceryListController.savePreferredStoresAction(store1, store2, store3, this));
 
         // button to delete selected item
         JButton deleteSelectedButton = new JButton("Delete Selected Item");
-        deleteSelectedButton.addActionListener(e -> {
-            int selectedRow = groceryTable.getSelectedRow();
-            if (selectedRow != -1) {
-                tableModel.removeRow(selectedRow);
-            } else {
-                JOptionPane.showMessageDialog(this, "Please select an item to delete.");
-            }
-        });
+        deleteSelectedButton.addActionListener(
+                GroceryListController.deleteSelectedItemAction(groceryTable, tableModel, this));
+
         checkboxPanel.add(Box.createVerticalStrut(10));
         checkboxPanel.add(deleteSelectedButton);
 
-        add(checkboxPanel, BorderLayout.CENTER);
-
-        //save stores file writer
-        saveStores.addActionListener(e -> {
-            try {
-                FileWriter writer = new FileWriter("preferred_stores.txt");
-                if (store1.isSelected()) {
-                    writer.write("Jumbo\n");
-                }
-                if (store2.isSelected()) {
-                    writer.write("Albert Heijn\n");
-                }
-                if (store3.isSelected()) {
-                    writer.write("Plus\n");
-                }
-                writer.close();
-                JOptionPane.showMessageDialog(this, "Preferences saved!");
-            } catch (IOException ex) {
-                ex.printStackTrace();
-                JOptionPane.showMessageDialog(this, "Failed to save preferences.");
-            }
-        });
-
-        // grocery item list read from csv, adds selected item
-        // uses set to ensure only unique names are added
-        Set<String> groceryItemsSet = new LinkedHashSet<>();
-        try (BufferedReader reader = new BufferedReader(new FileReader(
-                "2IRR00_Group_Project/groceryAPI.csv"))) {
-            String line;
-            boolean skipHeader = true; // skips column names
-            while ((line = reader.readLine()) != null) {
-                if (skipHeader) {
-                    skipHeader = false;
-                    continue;
-                }
-
-                String[] parts = line.split(",");
-                if (parts.length >= 1) {
-                    String productName = parts[0].trim();
-                    groceryItemsSet.add(productName); // add item
-                }
-            }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        // read grocery list from csv logic
+        Set<String> groceryItemsSet = GroceryListController
+                .loadUniqueProductNames("2IRR00_Group_Project/groceryAPI.csv");
 
         // creating dropdown combobox
         JComboBox<String> itemDropdown = new JComboBox<>(groceryItemsSet.toArray(String[]::new));
-
-        // Table column names
-        String[] columnNames = { "Product Name", "Quantity" };
-        tableModel = new DefaultTableModel(columnNames, 0) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return column == 1; // Only Quantity col is editable
-            }
-        };
-
-        groceryTable = new JTable(tableModel);
-        groceryTable.setPreferredScrollableViewportSize(new Dimension(300, 100));
-        groceryTable.setFillsViewportHeight(true);
 
         // Add to panel using a scroll pane
         JScrollPane scrollPane = new JScrollPane(groceryTable);
@@ -157,19 +104,7 @@ public class GroceryListUI extends JPanel {
         checkboxPanel.add(scrollPane);
 
         // Create list to store selected items
-
         List<String> selectedItems = new ArrayList<>();
-
-        //old code, changed from JTextArea to JTable
-
-        // Create arrea to put the items in that you selected
-        // JTextArea selectedListArea = new JTextArea(5, 20);
-        // selectedListArea.setEditable(false);
-        // selectedListArea.setLineWrap(true);
-        // selectedListArea.setWrapStyleWord(true);
-        // checkboxPanel.add(Box.createVerticalStrut(10));
-        // checkboxPanel.add(new JLabel("Selected Items:"));
-        // checkboxPanel.add(selectedListArea);
 
         // Add an ActionListener to track selections
         itemDropdown.addActionListener(e -> {
@@ -203,5 +138,6 @@ public class GroceryListUI extends JPanel {
 
         // add the dropdown to the panel
         checkboxPanel.add(itemDropdown);
+
     }
 }
