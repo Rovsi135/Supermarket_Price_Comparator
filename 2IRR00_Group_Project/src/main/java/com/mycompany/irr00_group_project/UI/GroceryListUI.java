@@ -50,6 +50,13 @@ public class GroceryListUI extends JPanel {
         groceryTable.setPreferredScrollableViewportSize(new Dimension(300, 100));
         groceryTable.setFillsViewportHeight(true);
 
+
+        
+        groceryTable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
+        groceryTable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(groceryTable));
+
+
+
         // Example UI Components
         JLabel title = new JLabel("Select Your Preferred Stores");
         title.setHorizontalAlignment(JLabel.CENTER);
