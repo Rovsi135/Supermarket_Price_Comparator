@@ -3,6 +3,7 @@ package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Component;
 
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
@@ -19,15 +20,19 @@ public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
     private final JButton minus = new JButton("-");
     private final JLabel quantityLabel = new JLabel();
     private final JButton plus = new JButton("+");
+    private final JButton delete = new JButton("x");
 
     // this is the constructor
     // ensures that the buttons and quantity appear side by side
-    //setOpaque is for background
+    // setOpaque is for background
     public QuantityCellRenderer() {
         setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
         add(minus);
         add(quantityLabel);
         add(plus);
+        add(Box.createHorizontalGlue());
+        add(delete);
+
         setOpaque(true);
     }
 

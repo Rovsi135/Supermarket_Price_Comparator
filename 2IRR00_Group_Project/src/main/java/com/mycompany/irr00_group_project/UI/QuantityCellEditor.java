@@ -3,9 +3,11 @@ package com.mycompany.irr00_group_project.UI;
 import java.awt.Component;
 
 import javax.swing.AbstractCellEditor;
+import javax.swing.Box;
 import javax.swing.BoxLayout;
 import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
@@ -23,6 +25,8 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
     private final JButton minus = new JButton("-");
     private final JButton plus = new JButton("+");
     private final JLabel quantityLabel = new JLabel();
+    private final JButton delete = new JButton("x");
+
     private int quantity = 1;
     private int editingRow;
     private final JTable table;
@@ -37,6 +41,8 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
         panel.add(minus);
         panel.add(quantityLabel);
         panel.add(plus);
+        panel.add(Box.createHorizontalGlue());
+        panel.add(delete);
 
         minus.addActionListener(e -> {
             if (quantity > 1) {
@@ -51,6 +57,21 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
                 updateTable();
             }
         });
+
+        delete.addActionListener(e -> {
+            fireEditingStopped(); // without this the quantity panel is still visible
+            // this method is pulled from AbstractCellEditor
+            int selectedRow = table.getSelectedRow();
+            if (selectedRow != -1) {
+                ((javax.swing.table.DefaultTableModel) table.getModel()).removeRow(editingRow);
+                table.revalidate(); // force "refresh"
+                table.repaint();
+
+            } else {
+                JOptionPane.showMessageDialog(panel, "Please select an item to delete.");
+            }
+        });
+
     }
 
     // updates the quantity back into the table model

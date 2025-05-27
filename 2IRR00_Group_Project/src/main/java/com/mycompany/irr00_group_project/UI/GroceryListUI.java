@@ -73,6 +73,10 @@ public class GroceryListUI extends JPanel {
         JCheckBox store2 = new JCheckBox("Albert Heijn");
         JCheckBox store3 = new JCheckBox("Plus");
 
+
+        //store1.isSelected();
+        //store1.setSelected(true);
+
         checkboxPanel.add(store1);
         checkboxPanel.add(Box.createVerticalStrut(10)); // for spacing
         checkboxPanel.add(store2);
@@ -88,6 +92,9 @@ public class GroceryListUI extends JPanel {
         // save stores file writer
         saveStores.addActionListener(
                 GroceryListController.savePreferredStoresAction(store1, store2, store3, this));
+
+
+        // can be DELETED
 
         // button to delete selected item
         JButton deleteSelectedButton = new JButton("Delete Selected Item");

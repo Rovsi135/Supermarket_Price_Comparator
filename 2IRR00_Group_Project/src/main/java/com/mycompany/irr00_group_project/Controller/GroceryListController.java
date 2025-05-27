@@ -16,6 +16,9 @@ import javax.swing.table.DefaultTableModel;
 
 public class GroceryListController {
 
+
+    // can be DELETED
+
     // logic for delete selected item button
     public static ActionListener deleteSelectedItemAction(JTable table, DefaultTableModel model, Component parent) {
         return e -> {
