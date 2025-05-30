@@ -20,7 +20,6 @@ public class App {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         loadLoginPage();
-        loadGroceryListPage();
     }
 
     public static void loadLoginPage() {
