@@ -4,7 +4,9 @@ import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import javax.swing.BorderFactory;
@@ -104,6 +106,18 @@ public class GroceryListUI extends JPanel {
         checkboxPanel.add(Box.createVerticalStrut(10));
         checkboxPanel.add(deleteSelectedButton);
 
+        JButton calculateButton = new JButton("Calculate");
+        checkboxPanel.add(Box.createVerticalStrut(5));
+        checkboxPanel.add(calculateButton);
+
+
+        calculateButton.addActionListener(
+    GroceryListController.savePreferredStoresForAlgorithm(store1, store2, store3, this)
+);
+
+        calculateButton.addActionListener(GroceryListController.convertGroceryListForAlgorithm(
+                groceryTable));
+
         // read grocery list from csv logic
         Set<String> groceryItemsSet = GroceryListController
                 .loadUniqueProductNames("2IRR00_Group_Project/groceryAPI.csv");
@@ -153,5 +167,21 @@ public class GroceryListUI extends JPanel {
         // add the dropdown to the panel
         checkboxPanel.add(itemDropdown);
 
+    }
+
+    /**
+     * Method to convert the grocery list to HashMap such that the algorithm can work with it.
+     * @return groceryMap as a HashMap
+     */
+    public Map<String, Integer> getGrcoeryListAsMap() {
+        Map<String, Integer> groceryMap = new HashMap<>();
+        
+        for (int i = 0; i < tableModel.getRowCount(); i++) {
+            String productName = tableModel.getValueAt(i, 0).toString();
+            int quantity = (int) tableModel.getValueAt(i, 1);
+            groceryMap.put(productName, quantity);
+        }
+
+        return groceryMap;
     }
 }

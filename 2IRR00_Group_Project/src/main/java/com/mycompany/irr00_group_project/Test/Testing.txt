@@ -1,0 +1,9 @@
+Item Maximum Quantity:
+We test to see if we can have more than 99 items of the same in the list.
+Input: 99 items of the same product, we click the "+" button one more time 
+Expected output: A message notifying the user that the maximum quantiy is reached
+Pass if this message is revealed, fail if else.
+Test: passed
+
+Item Quantity Yy Increasee:
+We etest to see if the wuquantity chan

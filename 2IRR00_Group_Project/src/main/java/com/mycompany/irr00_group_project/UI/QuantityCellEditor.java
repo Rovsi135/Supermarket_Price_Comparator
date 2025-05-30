@@ -55,6 +55,10 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
             if (quantity < 99) {
                 quantity++;
                 updateTable();
+
+            } else if (quantity == 99) {
+                String quantityMaxNotify = "Maximum quantity reached";
+                JOptionPane.showMessageDialog(panel, quantityMaxNotify);
             }
         });
 
