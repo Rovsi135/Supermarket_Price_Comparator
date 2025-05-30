@@ -52,12 +52,8 @@ public class GroceryListUI extends JPanel {
         groceryTable.setPreferredScrollableViewportSize(new Dimension(300, 100));
         groceryTable.setFillsViewportHeight(true);
 
-
-        
         groceryTable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
         groceryTable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(groceryTable));
-
-
 
         // Example UI Components
         JLabel title = new JLabel("Select Your Preferred Stores");
@@ -75,9 +71,8 @@ public class GroceryListUI extends JPanel {
         JCheckBox store2 = new JCheckBox("Albert Heijn");
         JCheckBox store3 = new JCheckBox("Plus");
 
-
-        //store1.isSelected();
-        //store1.setSelected(true);
+        // store1.isSelected();
+        // store1.setSelected(true);
 
         checkboxPanel.add(store1);
         checkboxPanel.add(Box.createVerticalStrut(10)); // for spacing
@@ -95,28 +90,13 @@ public class GroceryListUI extends JPanel {
         saveStores.addActionListener(
                 GroceryListController.savePreferredStoresAction(store1, store2, store3, this));
 
-
-        // can be DELETED
-
-        // button to delete selected item
-        JButton deleteSelectedButton = new JButton("Delete Selected Item");
-        deleteSelectedButton.addActionListener(
-                GroceryListController.deleteSelectedItemAction(groceryTable, tableModel, this));
-
-        checkboxPanel.add(Box.createVerticalStrut(10));
-        checkboxPanel.add(deleteSelectedButton);
-
         JButton calculateButton = new JButton("Calculate");
         checkboxPanel.add(Box.createVerticalStrut(5));
         checkboxPanel.add(calculateButton);
 
-
+        // calculate button
         calculateButton.addActionListener(
-    GroceryListController.savePreferredStoresForAlgorithm(store1, store2, store3, this)
-);
-
-        calculateButton.addActionListener(GroceryListController.convertGroceryListForAlgorithm(
-                groceryTable));
+                GroceryListController.savePreferredStoresForAlgorithm(store1, store2, store3, groceryTable, this));
 
         // read grocery list from csv logic
         Set<String> groceryItemsSet = GroceryListController
@@ -170,12 +150,14 @@ public class GroceryListUI extends JPanel {
     }
 
     /**
-     * Method to convert the grocery list to HashMap such that the algorithm can work with it.
+     * Method to convert the grocery list to HashMap such that the algorithm can
+     * work with it.
+     * 
      * @return groceryMap as a HashMap
      */
     public Map<String, Integer> getGrcoeryListAsMap() {
         Map<String, Integer> groceryMap = new HashMap<>();
-        
+
         for (int i = 0; i < tableModel.getRowCount(); i++) {
             String productName = tableModel.getValueAt(i, 0).toString();
             int quantity = (int) tableModel.getValueAt(i, 1);

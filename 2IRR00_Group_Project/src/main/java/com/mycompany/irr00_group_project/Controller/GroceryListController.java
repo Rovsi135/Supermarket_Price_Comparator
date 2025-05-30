@@ -1,6 +1,4 @@
 package com.mycompany.irr00_group_project.Controller;
-import com.mycompany.irr00_group_project.Model.StoreType;
-
 
 import java.awt.Component;
 import java.awt.event.ActionListener;
@@ -17,25 +15,10 @@ import java.util.Set;
 import javax.swing.JCheckBox;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
-import javax.swing.table.DefaultTableModel;
+
+import com.mycompany.irr00_group_project.Model.StoreType;
 
 public class GroceryListController {
-
-
-    // can be DELETED
-
-    // logic for delete selected item button
-    public static ActionListener deleteSelectedItemAction(JTable table, DefaultTableModel model, Component parent) {
-        return e -> {
-            int selectedRow = table.getSelectedRow();
-            if (selectedRow != -1) {
-                model.removeRow(selectedRow);
-            } else {
-                JOptionPane.showMessageDialog(parent, "Please select an item to delete.");
-            }
-        };
-
-    }
 
     // logic for save preferred stores to txt file
     public static ActionListener savePreferredStoresAction(
@@ -83,43 +66,31 @@ public class GroceryListController {
         return items;
     }
 
-public static ActionListener savePreferredStoresForAlgorithm(
-        JCheckBox store1, JCheckBox store2, JCheckBox store3, Component parent) {
-
-    return e -> {
-        // Create the set of selected stores
-        Set<StoreType> selectedStores = new HashSet<>();
-
-        if (store1.isSelected()) {
-            selectedStores.add(StoreType.JUMBO);
-        }
-        if (store2.isSelected()) {
-            selectedStores.add(StoreType.AH);
-        }
-        if (store3.isSelected()) {
-            selectedStores.add(StoreType.PLUS);
-        }
-
- // Placeholder for grocery list
-        String notmadeGroceryList = "this will have the grocery items hashmap";
-
-        // Call your comparison logic
-        PriceComparisonEngine engine = new PriceComparisonEngine();
-        engine.comparePrices(notmadeGroceryList, selectedStores);
-
-        // Optional: feedback to user
-        JOptionPane.showMessageDialog(parent, "Store selection passed to algorithm.");
-    };
-        }
-        
     /**
-    * action listener for calculate button. Converts grocery list to Hashmap
-    * @param groceryTable JTable with the grocery list.
-    * @return e
-    */
-    public static ActionListener convertGroceryListForAlgorithm(JTable groceryTable) {
-        
+     * Action listener for calculate button, prepares the inputs for price comparison algorithm.
+     * Converts grocery list to Hashmap.
+     * Stores the checkboxed grocery stores data via setting enums.
+     * 
+     * @param groceryTable JTable with the grocery list.
+     * @return e
+     * @return selectedStores
+     * @return groceryList
+     */
+    public static ActionListener savePreferredStoresForAlgorithm(
+            JCheckBox store1, JCheckBox store2, JCheckBox store3,
+            JTable groceryTable, Component parent) {
+
         return e -> {
+            Set<StoreType> selectedStores = new HashSet<>();
+
+            if (store1.isSelected())
+                selectedStores.add(StoreType.JUMBO);
+            if (store2.isSelected())
+                selectedStores.add(StoreType.AH);
+            if (store3.isSelected())
+                selectedStores.add(StoreType.PLUS);
+
+            // Build the grocery list from the table
             Map<String, Integer> groceryList = new HashMap<>();
             var model = groceryTable.getModel();
             for (int i = 0; i < model.getRowCount(); i++) {
@@ -127,6 +98,12 @@ public static ActionListener savePreferredStoresForAlgorithm(
                 int quantity = (int) model.getValueAt(i, 1);
                 groceryList.put(product, quantity);
             }
+
+            // Pass to price comparison
+            PriceComparisonEngine engine = new PriceComparisonEngine();
+            engine.comparePrices(groceryList, selectedStores);
+
+            JOptionPane.showMessageDialog(parent, "Data passed to price comparison.");
         };
     }
 
