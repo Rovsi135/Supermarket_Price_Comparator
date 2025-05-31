@@ -5,6 +5,7 @@ import java.awt.Component;
 import java.awt.Dimension;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -21,7 +22,9 @@ import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
+import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.Controller.GroceryListController;
+import com.mycompany.irr00_group_project.Model.StoreType;
 
 /**
  * Class to design the Grocery list feature.
@@ -55,7 +58,7 @@ public class GroceryListUI extends JPanel {
         groceryTable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
         groceryTable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(groceryTable));
 
-        // Example UI Components
+        // Select stores text
         JLabel title = new JLabel("Select Your Preferred Stores");
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setBorder(BorderFactory.createEmptyBorder(10, 0, 20, 0)); // Padding
@@ -67,19 +70,31 @@ public class GroceryListUI extends JPanel {
         checkboxPanel.setBorder(BorderFactory.createEmptyBorder(
                 10, 20, 10, 20)); // Margin around content
 
-        JCheckBox store1 = new JCheckBox("Jumbo");
-        JCheckBox store2 = new JCheckBox("Albert Heijn");
-        JCheckBox store3 = new JCheckBox("Plus");
+        // Add checkboxes for stores using StoreType
+        Map<StoreType, JCheckBox> storeCheckboxes = new LinkedHashMap<>();
+        storeCheckboxes.put(StoreType.JUMBO, new JCheckBox("Jumbo"));
+        storeCheckboxes.put(StoreType.AH, new JCheckBox("Albert Heijn"));
+        storeCheckboxes.put(StoreType.PLUS, new JCheckBox("Plus"));
 
-        // store1.isSelected();
-        // store1.setSelected(true);
+        // Check previously saved preferences
+        if (App.preferredStoreLine != null && !App.preferredStoreLine.isBlank()) {
+            String[] saved = App.preferredStoreLine.split(",");
+            for (String s : saved) {
+                try {
+                    StoreType type = StoreType.valueOf(s.trim().toUpperCase());
+                    if (storeCheckboxes.containsKey(type)) {
+                        storeCheckboxes.get(type).setSelected(true);
+                    }
+                } catch (IllegalArgumentException ignored) {
+                }
+            }
+        }
 
-        checkboxPanel.add(store1);
-        checkboxPanel.add(Box.createVerticalStrut(10)); // for spacing
-        checkboxPanel.add(store2);
-        checkboxPanel.add(Box.createVerticalStrut(10));
-        checkboxPanel.add(store3);
-        checkboxPanel.add(Box.createVerticalStrut(20));
+        for (JCheckBox checkbox : storeCheckboxes.values()) {
+            checkboxPanel.add(checkbox);
+            checkboxPanel.add(Box.createVerticalStrut(10));
+        }
+        
 
         JButton saveStores = new JButton("Save your store preferences");
         checkboxPanel.add(saveStores);
@@ -88,7 +103,7 @@ public class GroceryListUI extends JPanel {
 
         // save stores file writer
         saveStores.addActionListener(
-                GroceryListController.savePreferredStoresAction(store1, store2, store3, this));
+                GroceryListController.savePreferredStoresAction(storeCheckboxes, this));
 
         JButton calculateButton = new JButton("Calculate");
         checkboxPanel.add(Box.createVerticalStrut(5));
@@ -96,7 +111,7 @@ public class GroceryListUI extends JPanel {
 
         // calculate button
         calculateButton.addActionListener(
-                GroceryListController.savePreferredStoresForAlgorithm(store1, store2, store3, groceryTable, this));
+                GroceryListController.savePreferredStoresForAlgorithm(storeCheckboxes, groceryTable, this));
 
         // read grocery list from csv logic
         Set<String> groceryItemsSet = GroceryListController

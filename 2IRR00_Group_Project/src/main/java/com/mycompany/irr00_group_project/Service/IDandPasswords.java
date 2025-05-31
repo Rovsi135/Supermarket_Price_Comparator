@@ -12,10 +12,6 @@ public class IDandPasswords {
     HashMap<String, String> logininfo = new HashMap<String, String>();
 
     public IDandPasswords() {
-        // logininfo.put("melisa", "parola");
-        // logininfo.put("a", "1");
-        // logininfo.put("rovsan", "rovsi135");
-        // logininfo.put("monkey", "ilikebanana");
 
         fetchInfo();
     }
@@ -24,22 +20,29 @@ public class IDandPasswords {
         return logininfo;
     }
 
-    public void fetchInfo() {
-        // Assuming file is in format:
-        // ID Password
-        // Rovshan rovsi135
-        // Rovshan Ayyubov rovsi135 **IS INVALID**
-        try (Scanner sc = new Scanner(new FileReader(
-                "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt"))) {
 
-            while (sc.hasNext()) {
-                logininfo.put(sc.next(), sc.next());
+    //
+  public void fetchInfo() {
+    try (BufferedReader reader = new BufferedReader(new FileReader(
+            "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt"))) {
+
+        // skips blank lines
+        // if a line has less than two parts, it logs a msg and skips that line
+        String line;
+        while ((line = reader.readLine()) != null) {
+            line = line.trim();
+            if (line.isBlank()) continue;
+
+            String[] parts = line.split(" ");
+            if (parts.length >= 2) {
+                logininfo.put(parts[0], parts[1]);
+            } else {
+                System.out.println("Skipping malformed line: " + line);
             }
-            sc.close();
-
-        } catch (IOException e) {
-            e.printStackTrace();
         }
 
+    } catch (IOException e) {
+        e.printStackTrace();
     }
+}
 }

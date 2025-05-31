@@ -6,39 +6,84 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
-import java.util.HashSet;
 import java.util.LinkedHashSet;
+import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.stream.Collectors;
 
 import javax.swing.JCheckBox;
 import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
+import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.Model.StoreType;
 
 public class GroceryListController {
 
     // logic for save preferred stores to txt file
     public static ActionListener savePreferredStoresAction(
-            JCheckBox store1, JCheckBox store2, JCheckBox store3, Component parent) {
+            Map<StoreType, JCheckBox> checkboxes, Component parent) {
 
         return e -> {
-            try (FileWriter writer = new FileWriter("preferred_stores.txt")) {
-                if (store1.isSelected()) {
-                    writer.write("Jumbo\n");
+            //collect selected checkboxes
+            Set<StoreType> selectedStores = checkboxes.entrySet().stream()
+                    .filter(entry -> entry.getValue().isSelected())
+                    .map(Map.Entry::getKey)
+                    .collect(Collectors.toSet());
+
+            if (App.loggedInUserID == null || App.loggedInUserID.isBlank()) {
+                JOptionPane.showMessageDialog(parent, "Error: no user is logged in.");
+                return;
+            }
+
+            try {
+                String filePath = "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt";
+                List<String> lines = new ArrayList<>();
+                // read and modify the IDandPasswords.txt
+                BufferedReader reader = new BufferedReader(new FileReader(filePath));
+                String line;
+
+                while ((line = reader.readLine()) != null) {
+                    String[] parts = line.split(" ");
+                    // if parts[0] == current username, then the preferredStores field is updated
+                    // preferred stores are saved as ex. JUMBO, AH
+                    if (parts.length >= 2 && parts[0].equals(App.loggedInUserID)) {
+                        String updatedLine = parts[0] + " " + parts[1];
+                        if (!selectedStores.isEmpty()) {
+                            String storeList = selectedStores.stream()
+                                    .map(Enum::name)
+                                    .collect(Collectors.joining(","));
+                            updatedLine += " " + storeList;
+                        } else {
+                            updatedLine += " ";
+                        }
+                        lines.add(updatedLine);
+                    } else {
+                        lines.add(line);
+                    }
                 }
-                if (store2.isSelected()) {
-                    writer.write("Albert Heijn\n");
+                reader.close();
+
+                // rewrites the whole file and only replaces the updated user's line
+                FileWriter writer = new FileWriter(filePath, false); // overwrite
+                for (String updated : lines) {
+                    writer.write(updated + "\n");
                 }
-                if (store3.isSelected()) {
-                    writer.write("Plus\n");
-                }
-                JOptionPane.showMessageDialog(parent, "Preferences saved!");
+                writer.close();
+
+                // updates the preferred stores for the UI so it can be loaded pre-checked
+                App.preferredStoreLine = selectedStores.stream()
+                        .map(Enum::name)
+                        .collect(Collectors.joining(","));
+
+                JOptionPane.showMessageDialog(parent, "Preferred stores saved!");
+
             } catch (IOException ex) {
                 ex.printStackTrace();
-                JOptionPane.showMessageDialog(parent, "Failed to save preferences.");
+                JOptionPane.showMessageDialog(parent, "Failed to update store preferences.");
             }
         };
     }
@@ -67,7 +112,8 @@ public class GroceryListController {
     }
 
     /**
-     * Action listener for calculate button, prepares the inputs for price comparison algorithm.
+     * Action listener for calculate button, prepares the inputs for price
+     * comparison algorithm.
      * Converts grocery list to Hashmap.
      * Stores the checkboxed grocery stores data via setting enums.
      * 
@@ -77,18 +123,15 @@ public class GroceryListController {
      * @return groceryList
      */
     public static ActionListener savePreferredStoresForAlgorithm(
-            JCheckBox store1, JCheckBox store2, JCheckBox store3,
+            Map<StoreType, JCheckBox> checkboxes,
             JTable groceryTable, Component parent) {
 
         return e -> {
-            Set<StoreType> selectedStores = new HashSet<>();
-
-            if (store1.isSelected())
-                selectedStores.add(StoreType.JUMBO);
-            if (store2.isSelected())
-                selectedStores.add(StoreType.AH);
-            if (store3.isSelected())
-                selectedStores.add(StoreType.PLUS);
+             // Get selected store types
+        Set<StoreType> selectedStores = checkboxes.entrySet().stream()
+                .filter(entry -> entry.getValue().isSelected())
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
 
             // Build the grocery list from the table
             Map<String, Integer> groceryList = new HashMap<>();
