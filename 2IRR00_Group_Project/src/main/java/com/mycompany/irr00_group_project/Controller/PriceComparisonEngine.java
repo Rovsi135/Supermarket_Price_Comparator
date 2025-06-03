@@ -68,19 +68,23 @@ public class PriceComparisonEngine {
     // loop through preferred stores
     for (String store : preferredStores) {
         double total = 0.0; // total cost for this store
+        boolean allItemsFound = true; // assume for now that all items can be found in stores
 
-        // go through every grocery item 
+        // loop through grocery list
         for (String item : itemQuantities.keySet()) {
             String key = store + ":" + item;
-            Double price = priceMap.get(key);
+            Double price = priceMap.get(key); // try to get the price
 
-            if (price != null) {
-                total += price * itemQuantities.get(item); 
+            if (price == null) {
+                allItemsFound = false; //store doesn't have this item
+                break; 
             }
+
+            total += price * itemQuantities.get(item); 
         }
 
         //keep store with the lowest total so far
-        if (total < lowestTotal) {
+        if (allItemsFound && total < lowestTotal) {
             lowestTotal = total;
             cheapestStore = store;
         }
