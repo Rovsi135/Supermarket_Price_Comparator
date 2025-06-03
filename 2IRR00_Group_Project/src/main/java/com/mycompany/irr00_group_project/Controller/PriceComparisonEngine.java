@@ -75,7 +75,7 @@ public class PriceComparisonEngine {
             Double price = priceMap.get(key);
 
             if (price != null) {
-                total += price; 
+                total += price * itemQuantities.get(item); 
             }
         }
 
