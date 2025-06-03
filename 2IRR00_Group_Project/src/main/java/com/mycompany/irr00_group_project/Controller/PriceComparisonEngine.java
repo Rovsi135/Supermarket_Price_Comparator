@@ -62,10 +62,31 @@ public class PriceComparisonEngine {
 
     // method to find a store, just returns first one for now
     public String findCheapestStore() {
-    if (!preferredStores.isEmpty()) {
-        return preferredStores.get(0); // return the first store
+    String cheapestStore = null;
+    double lowestTotal = Double.MAX_VALUE; // start with a big number 
+
+    // loop through preferred stores
+    for (String store : preferredStores) {
+        double total = 0.0; // total cost for this store
+
+        // go through every grocery item 
+        for (String item : itemQuantities.keySet()) {
+            String key = store + ":" + item;
+            Double price = priceMap.get(key);
+
+            if (price != null) {
+                total += price; 
+            }
+        }
+
+        //keep store with the lowest total so far
+        if (total < lowestTotal) {
+            lowestTotal = total;
+            cheapestStore = store;
+        }
     }
-    return null;
+
+    return cheapestStore;
     }
 
 }
