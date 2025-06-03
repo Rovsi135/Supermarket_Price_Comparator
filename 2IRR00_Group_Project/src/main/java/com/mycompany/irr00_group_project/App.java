@@ -39,7 +39,6 @@ public class App {
 
     public static void loadPantryPage() {
         InventoryUI pantryPage = new InventoryUI();
-<<<<<<< HEAD
     }
 
     public static void loadGroceryListPage() {
@@ -50,20 +49,8 @@ public class App {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
 
-=======
-        frame.getContentPane().removeAll();
-        frame.add(pantryPage);
-        frame.pack();
-        frame.getContentPane().revalidate();
-        frame.getContentPane().repaint();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
     }
 
-    public static void loadGroceryListPage() {
-    
->>>>>>> Pantry
-    }
 
     public static void loadSignupPage() {
         SignupUI signupPage = new SignupUI();

@@ -4,6 +4,5 @@ public enum StoreType {
     AH,
     JUMBO,
     ALDI,
-    LIDL,
     CUSTOM
 }
