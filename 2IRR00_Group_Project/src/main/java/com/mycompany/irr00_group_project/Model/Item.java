@@ -7,33 +7,51 @@ package com.mycompany.irr00_group_project.Model;
 public class Item {
 
     private String name;
-    private String quantity;
-    private double price;
+    private int quantity;
+    private double priceAH;
+    private double priceJumbo;
+    private double pricePLUS;
 
-    /* Internal constructor used to create Item instances from CSV data.*/
-    public Item(String name, String quantity, double price) {
+    /* Internal constructor used to create Item instances from CSV data. */
+    public Item(String name, double priceAH, double priceJumbo, double pricePLUS) {
         this.name = name;
-        this.quantity = quantity;
-        this.price = price;
+        this.priceAH = priceAH;
+        this.priceJumbo = priceJumbo;
+        this.pricePLUS = pricePLUS;
     }
 
     public String getName() {
         return name;
     }
 
-    public String getQuantity() {
+    public int getQuantity() {
         return quantity;
     }
 
-    public double getPrice() {
-        return price;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
+
     }
 
-    /* Returns a formatted string representation of the item
-     * Example output: Jumbo Ei (6 pieces) - 2.69 EUR
+    public double getPriceAH() {
+        return priceAH;
+    }
+
+    public double getPriceJumbo() {
+        return priceJumbo;
+    }
+
+    public double getPricePLUS() {
+        return pricePLUS;
+    }
+
+    /*
+     * Returns a formatted string representation of the item
+     * Example output: Eggs (2)
      */
     @Override
     public String toString() {
-        return name + " (" + quantity + ") - " + String.format("%.2f", price) + " EUR";
+        return name + " (" + quantity + ") - " + String.format("%.2f", priceAH) + " EUR AH - "
+                + String.format("%.2f", priceJumbo) + " EUR Jumbo - " + String.format("%.2f", pricePLUS) + " EUR Jumbo";
     }
 }
