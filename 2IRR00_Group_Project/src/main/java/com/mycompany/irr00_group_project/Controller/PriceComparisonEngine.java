@@ -59,6 +59,15 @@ public class PriceComparisonEngine {
             System.out.println("Error reading price file: " + e.getMessage());
         }
     }
+
+    // method to find a store, just returns first one for now
+    public String findCheapestStore() {
+    if (!preferredStores.isEmpty()) {
+        return preferredStores.get(0); // return the first store
+    }
+    return null;
+    }
+
 }
 
 
