@@ -11,6 +11,7 @@ import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
+import com.mycompany.irr00_group_project.UI.InventoryUI;
 
 public class App {
 
@@ -39,18 +40,6 @@ public class App {
 
     public static void loadPantryPage() {
         InventoryUI pantryPage = new InventoryUI();
-<<<<<<< HEAD
-    }
-
-    public static void loadGroceryListPage() {
-        GroceryListUI groceryPage = new GroceryListUI();
-        frame.getContentPane().removeAll();
-        frame.add(groceryPage);
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
-
-=======
         frame.getContentPane().removeAll();
         frame.add(pantryPage);
         frame.pack();
@@ -61,8 +50,13 @@ public class App {
     }
 
     public static void loadGroceryListPage() {
-    
->>>>>>> Pantry
+        GroceryListUI groceryPage = new GroceryListUI();
+        frame.getContentPane().removeAll();
+        frame.add(groceryPage);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
     }
 
     public static void loadSignupPage() {
