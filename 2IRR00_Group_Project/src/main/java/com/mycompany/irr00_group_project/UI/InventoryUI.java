@@ -1,4 +1,5 @@
 package com.mycompany.irr00_group_project.UI;
+import com.mycompany.irr00_group_project.App;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -17,7 +18,7 @@ public class InventoryUI extends JPanel implements ActionListener {
    private int screenWidth;
    private int screenHeight;
     
-    private JButton homeButton = new JButton(); // To go to home page
+    private JButton signOutButton = new JButton(); // To go to login page
     private JButton increaseButton = new JButton(); // To increase item quantity
     private JButton decreaseButton = new JButton(); // To decrease item quantity
     private JButton newItemButton = new JButton(); // To add a new item to pantry
@@ -34,7 +35,7 @@ public class InventoryUI extends JPanel implements ActionListener {
         screenHeight = 576;
 
         // Add buttons to GUI
-        add(homeButton);
+        add(signOutButton);
         add(increaseButton);
         add(decreaseButton);
         add(newItemButton);
@@ -47,11 +48,11 @@ public class InventoryUI extends JPanel implements ActionListener {
 
     private void setComponents() {
 
-        // homeButton:
-        homeButton.setBounds(screenWidth / 3, 0,
+        // signOutButton:
+        signOutButton.setBounds(screenWidth / 3, 0,
             screenWidth / 3, screenHeight / 5);
-        homeButton.setText("Home"); // TODO: Should be no text, add house icon
-        homeButton.setVisible(true);
+        signOutButton.setText("Sign Out"); // TODO: Should be no text, backward arrow icon
+        signOutButton.setVisible(true);
 
         // increaseButton:
         increaseButton.setBounds(screenWidth / 3, screenHeight / 5,
@@ -97,8 +98,9 @@ public class InventoryUI extends JPanel implements ActionListener {
             // Remove item
         }
 
-        if (e.getSource() == homeButton) {
-            // Go home
+        if (e.getSource() == signOutButton) {
+            // sign out, go back to login/signup
+            App.loadLoginPage();
         }
     }
 }
