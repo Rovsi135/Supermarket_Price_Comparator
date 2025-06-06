@@ -8,8 +8,9 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
 import javax.swing.JButton;
-import javax.swing.JLabel;
 import javax.swing.JPanel;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 public class InventoryUI extends JPanel implements ActionListener {
 
@@ -24,12 +25,31 @@ public class InventoryUI extends JPanel implements ActionListener {
     private JButton newItemButton = new JButton(); // To add a new item to pantry
     private JButton deleteButton = new JButton(); // To remove item from pantry
 
+    private JTable jtable;
+    private DefaultTableModel tableModel;
+
 
     public InventoryUI() {
         setPreferredSize(new Dimension(768, 576));
         setBackground(Color.WHITE);
         setFocusable(true); // Only needed if keyboard inputs are going to be used
         setLayout(null);
+
+        // Table column names
+        String[] columnNames = {"Item", "Quantity"};
+        tableModel = new DefaultTableModel(columnNames, 0) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return column == 1; // Make it so only "Quantity" column is editable
+            }
+        };
+
+        jtable = new JTable(tableModel);
+        
+
+        
+
+
 
         screenWidth = 768;
         screenHeight = 576;
@@ -47,6 +67,13 @@ public class InventoryUI extends JPanel implements ActionListener {
     }
 
     private void setComponents() {
+
+        // JTable
+        jtable.setPreferredScrollableViewportSize(new Dimension(300, 400));
+        jtable.setFillsViewportHeight(true);
+
+        jtable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
+        // jtable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(jtable));
 
         // signOutButton:
         signOutButton.setBounds(screenWidth / 3, 0,
@@ -100,6 +127,7 @@ public class InventoryUI extends JPanel implements ActionListener {
 
         if (e.getSource() == signOutButton) {
             // sign out, go back to login/signup
+            // TODO: add double check pop up: "Are you sure you want to sign out?"
             App.loadLoginPage();
         }
     }
