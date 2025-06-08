@@ -16,9 +16,7 @@ public class HomePageUI extends JPanel implements ActionListener {
     private int screenWidth;
     private int screenHeight;
 
-    public HomePageUI(int screenWidthRec, int screenHeightRec) {
-        this.screenHeight = screenHeightRec;
-        this.screenWidth = screenWidthRec;
+    public HomePageUI() {
         setComponents();
     }
 

@@ -7,8 +7,10 @@ package com.mycompany.irr00_group_project;
 import javax.swing.JFrame;
 
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
+import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
+import com.mycompany.irr00_group_project.UI.InventoryUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
 
 public class App {
@@ -29,7 +31,6 @@ public class App {
         frame.pack();        
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-
     }
 
     public static void loadHomePage() {
@@ -48,10 +49,16 @@ public class App {
     }
 
     public static void loadGroceryListPage() {
-    
+        GroceryListUI groceryPage = new GroceryListUI();
+        frame.getContentPane().removeAll();
+        frame.add(groceryPage);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+
     }
 
-    public static void loadSignupPage(){
+    public static void loadSignupPage() {
         SignupUI signupPage = new SignupUI();
         frame.getContentPane().removeAll();
         frame.add(signupPage);
@@ -59,8 +66,4 @@ public class App {
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
-    
-        
-
-
 }
