@@ -73,7 +73,7 @@ public class InventoryUI extends JPanel implements ActionListener {
         jtable.setFillsViewportHeight(true);
 
         jtable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
-        // jtable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(jtable));
+        jtable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(jtable));
 
         // signOutButton:
         signOutButton.setBounds(screenWidth / 3, 0,
