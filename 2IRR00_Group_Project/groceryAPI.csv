@@ -1,49 +1,17 @@
-Product Name,Quantity,Price, Store
-Loaf White Bread,1 loaf,1.19,AH
-Loaf White Bread,1 loaf,1.19,PLUS
-Loaf White Bread,1 loaf,1.29,JUMBO
-Cola,1.5L,1.19,AH
-Cola,1.5L,1.19,PLUS
-Cola,1.5L,1.17,JUMBO
-Butter,250g,0.75,AH
-Butter,250g,0.75,PLUS
-Butter,250g,0.75,JUMBO
-Eggs,6 piece,1.89,AH
-Eggs,6 piece,1.89,PLUS
-Eggs,6 piece,1.89,JUMBO
-Avocado,1 piece,1.35,AH
-Avocado,1 piece,1.49,PLUS
-Avocado,1 piece,1.35,JUMBO
-Chicken,600g,7.49,AH
-Chicken,600g,7.49,PLUS
-Chicken,600g,7.49,JUMBO
-Milk,1L,1.05,AH
-Milk,1L,1.05,PLUS
-Milk,1L,0.92,JUMBO
-Strawberry,400g,3.99,AH
-Strawberry,400g,4.29,PLUS
-Strawberry,400g,3.99,JUMBO
-Water,1.5L,1.13,AH
-Water,1.5L,0.49,PLUS
-Water,1.5L,0.55,JUMBO
-Basmati Rice,1kg,2.49,AH
-Basmati Rice,1kg,2.49,PLUS
-Basmati Rice,1kg,2.49,JUMBO
-Flour,1kg,0.85,AH
-Flour,1kg,0.89,PLUS
-Flour,1kg,0.99,JUMBO
-Yogurt,1kg,1.39,AH
-Yogurt,1kg,1.39,PLUS
-Yogurt,1kg,2.39,JUMBO
-Honey,500g,2.49,AH
-Honey,500g,2.49,PLUS
-Honey,500g,2.49,JUMBO
-Banana,1kg,2.25,AH
-Banana,1kg,2.25,PLUS
-Banana,1kg,2.65,JUMBO
-Watermelon,1 piece,6.99,AH
-Watermelon,1 piece,5.49,PLUS
-Watermelon,1 piece,6.99,JUMBO
-Potato,1kg,1.65,AH
-Potato,1kg,1.65,PLUS
-Potato,1kg,1.65,JUMBO
+Product Name,Quantity,Price_AH,Price_Plus,Price_Jumbo
+Loaf White Bread,1 loaf,1.19,1.19,1.29
+Cola,1.5L,1.19,1.19,1.17
+Butter,250g,0.75,0.75,0.75
+Eggs,6 piece,1.89,1.89,1.89
+Avocado,1 piece,1.35,1.49,1.35
+Chicken,600g,7.49,7.49,7.49
+Milk,1L,1.05,1.05,0.92
+Strawberry,400g,3.99,4.29,3.99
+Water,1.5L,1.13,0.49,0.55
+Basmati Rice,1kg,2.49,2.49,2.49
+Flour,1kg,0.85,0.89,0.99
+Yogurt,1kg,1.39,1.39,2.39
+Honey,500g,2.49,2.49,2.49
+Banana,1kg,2.25,2.25,2.65
+Watermelon,1 piece,6.99,5.49,6.99
+Potato,1kg,1.65,1.65,1.65
