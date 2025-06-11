@@ -206,7 +206,7 @@ public class GroceryListUI extends JPanel {
      * 
      * @return groceryMap as a HashMap
      */
-    public Map<String, Integer> getGrcoeryListAsMap() {
+    public Map<String, Integer> getGroceryListAsMap() {
         Map<String, Integer> groceryMap = new HashMap<>();
 
         for (int i = 0; i < tableModel.getRowCount(); i++) {
@@ -216,5 +216,9 @@ public class GroceryListUI extends JPanel {
         }
 
         return groceryMap;
+    }
+
+    public DefaultTableModel getTableModel() {
+        return tableModel;
     }
 }
