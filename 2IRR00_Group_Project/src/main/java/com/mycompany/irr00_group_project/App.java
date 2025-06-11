@@ -14,6 +14,10 @@ import com.mycompany.irr00_group_project.UI.InventoryUI;
 
 public class App {
 
+    // for saving preferred stores
+    public static String preferredStoreLine = "";
+    public static String loggedInUserID = "";
+
     static JFrame frame = new JFrame();
     public static IDandPasswords idAndPasswords = new IDandPasswords();
 
@@ -21,7 +25,6 @@ public class App {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         loadLoginPage();
-        loadGroceryListPage();
     }
 
     public static void loadLoginPage() {
