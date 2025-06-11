@@ -117,7 +117,7 @@ public class SignupUI extends JPanel implements ActionListener {
     public void addAccountToFile(String IDTxt, char[] passwordtxt) {
 
         try (FileWriter fw = new FileWriter(
-                "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt",
+                "2IRR00_Group_Project/data/IDandPasswords.txt",
                 true)) {
             // added an empty third field, reserved for the preferred stores setting
             fw.write("\n" + IDTxt + " " + new String(passwordtxt) + " \n");

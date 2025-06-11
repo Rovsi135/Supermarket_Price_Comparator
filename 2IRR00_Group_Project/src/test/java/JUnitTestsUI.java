@@ -1,14 +1,12 @@
-import java.util.Map;
+import com.mycompany.irr00_group_project.UI.GroceryListUI;
 
+import java.util.Map;
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
-
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-
-import com.mycompany.irr00_group_project.UI.GroceryListUI;
 
 /**
  * Class to test the UI components and the grocery list input.
