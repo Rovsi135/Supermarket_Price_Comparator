@@ -1,6 +1,8 @@
 package com.mycompany.irr00_group_project.Model;
 //package model;
 
+import java.util.Map;
+
 /**
  * Represents a grocery item which contains the name, quantity , and price.
  */
@@ -11,6 +13,7 @@ public class Item {
     private double priceAH;
     private double priceJumbo;
     private double pricePLUS;
+    private Map<StoreType, Double> priceMap;
 
     /* Internal constructor used to create Item instances from CSV data. */
     public Item(String name, double priceAH, double priceJumbo, double pricePLUS) {
@@ -20,12 +23,21 @@ public class Item {
         this.pricePLUS = pricePLUS;
     }
 
+    public Item(String name, Map<StoreType, Double> priceMap){
+        this.name = name;
+        this.priceMap = priceMap;
+    }
+
+    public Map<StoreType, Double> getPriceMap(){
+        return this.priceMap;
+    }
+
     public String getName() {
-        return name;
+        return this.name;
     }
 
     public int getQuantity() {
-        return quantity;
+        return this.quantity;
     }
 
     public void setQuantity(int quantity) {
@@ -34,15 +46,15 @@ public class Item {
     }
 
     public double getPriceAH() {
-        return priceAH;
+        return this.priceAH;
     }
 
     public double getPriceJumbo() {
-        return priceJumbo;
+        return this.priceJumbo;
     }
 
     public double getPricePLUS() {
-        return pricePLUS;
+        return this.pricePLUS;
     }
 
     /*
