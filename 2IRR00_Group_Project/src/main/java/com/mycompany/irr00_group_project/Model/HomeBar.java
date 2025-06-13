@@ -8,7 +8,7 @@ import javax.swing.JPanel;
 
 import com.mycompany.irr00_group_project.App;
 
-public class HomeBar extends JPanel{
+public class HomeBar extends JPanel {
 
     public HomeBar() {
 
@@ -23,18 +23,14 @@ public class HomeBar extends JPanel{
         // Added for testing
         JButton loginButton = new JButton("Login");
 
-
-
-       add(groceryButton);
+        add(groceryButton);
         add(pantryButton);
-                add(loginButton);
-
-
+        add(loginButton);
 
         groceryButton.addActionListener(e -> App.loadGroceryListPage());
 
+        // For testing
         loginButton.addActionListener(e -> App.loadLoginPage());
-
 
     }
 
