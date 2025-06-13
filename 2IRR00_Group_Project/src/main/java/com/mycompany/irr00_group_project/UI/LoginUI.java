@@ -35,12 +35,8 @@ public class LoginUI extends JPanel implements ActionListener {
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
 
         // FIXME: The preffered size is hardcoded.
-<<<<<<< HEAD
-        this.setPreferredSize(new Dimension( 400, 750));
-=======
         // size 400 750
-        this.setPreferredSize(new Dimension(450, 750));
->>>>>>> groceryStoreSelection
+        this.setPreferredSize(new Dimension(400, 750));
         this.setBackground(Color.WHITE);
         this.setFocusable(true);
         this.setVisible(true);
