@@ -87,7 +87,7 @@ public class SignupUI extends JPanel implements ActionListener {
                 return;
             }
 
-            //check for space
+            // check for space
             if (IDFld.getText().contains(" ")) {
                 outputLbl.setText("Username cannot contain spaces.");
                 return;
@@ -103,6 +103,7 @@ public class SignupUI extends JPanel implements ActionListener {
             if (checkNewID(IDTxt) && checkIfPasswordsMatch(passwordTxt, confirmPasswordTxt)) {
                 addAccountToFile(IDTxt, passwordTxt);
                 App.idAndPasswords.fetchInfo();
+                outputLbl.setText("Account created");
 
             } else {
 
@@ -129,7 +130,7 @@ public class SignupUI extends JPanel implements ActionListener {
 
     }
 
-    public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {  
+    public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {
 
         if (password.length != cfPassword.length) {
             return false;

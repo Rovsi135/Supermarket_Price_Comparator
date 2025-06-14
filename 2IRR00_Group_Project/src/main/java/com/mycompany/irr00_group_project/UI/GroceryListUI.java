@@ -24,6 +24,7 @@ import javax.swing.table.DefaultTableModel;
 
 import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.Controller.GroceryListController;
+import com.mycompany.irr00_group_project.Model.HomeBar;
 import com.mycompany.irr00_group_project.Model.StoreType;
 
 /**
@@ -61,6 +62,10 @@ public class GroceryListUI extends BackgroundPanel {
 
         groceryTable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
         groceryTable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(groceryTable));
+
+        // Add homebar menu
+        HomeBar homeBar = new HomeBar();
+        add(homeBar, BorderLayout.SOUTH);
 
         // Select stores text
         JLabel title = new JLabel("Select Your Preferred Stores:");
@@ -130,8 +135,6 @@ public class GroceryListUI extends BackgroundPanel {
         checkboxPanel.add(leftAlignedSaveRow);
         checkboxPanel.add(Box.createVerticalStrut(10)); // spacing after button
 
-
-
         add(checkboxPanel, BorderLayout.CENTER);
 
         // save stores file writer
@@ -151,7 +154,7 @@ public class GroceryListUI extends BackgroundPanel {
 
         checkboxPanel.add(selectItems);
 
-        //checkboxPanel.add(new JLabel("Selected Items:"));
+        // checkboxPanel.add(new JLabel("Selected Items:"));
 
         JScrollPane scrollPane = new JScrollPane(groceryTable);
 
