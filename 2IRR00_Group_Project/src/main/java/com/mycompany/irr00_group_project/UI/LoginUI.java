@@ -18,7 +18,7 @@ import javax.swing.JTextField;
 
 import com.mycompany.irr00_group_project.App;
 
-public class LoginUI extends JPanel implements ActionListener {
+public class LoginUI extends BackgroundPanel implements ActionListener {
 
     JButton loginButton = new JButton("Login");
     JButton resetButton = new JButton("Reset");
@@ -33,14 +33,9 @@ public class LoginUI extends JPanel implements ActionListener {
     HashMap<String, String> logininfo = new HashMap<String, String>();
 
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
-
+        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
         // FIXME: The preffered size is hardcoded.
-<<<<<<< HEAD
         this.setPreferredSize(new Dimension( 400, 750));
-=======
-        // size 400 750
-        this.setPreferredSize(new Dimension(450, 750));
->>>>>>> groceryStoreSelection
         this.setBackground(Color.WHITE);
         this.setFocusable(true);
         this.setVisible(true);

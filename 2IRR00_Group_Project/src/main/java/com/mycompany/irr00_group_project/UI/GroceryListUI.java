@@ -29,7 +29,7 @@ import com.mycompany.irr00_group_project.Model.StoreType;
 /**
  * Class to design the Grocery list feature.
  */
-public class GroceryListUI extends JPanel {
+public class GroceryListUI extends BackgroundPanel {
 
     // setting up JTable for selected items
     private DefaultTableModel tableModel;
@@ -39,10 +39,12 @@ public class GroceryListUI extends JPanel {
      * Constructor for the preferred store layouts.
      */
     public GroceryListUI() {
+        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg1.PNG");
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(400, 750));
+        setOpaque(false);
 
-        setBackground(new java.awt.Color(0, 78, 84));
+        //setBackground(new java.awt.Color(0, 78, 84));
 
         // Table column names
         String[] columnNames = { "Product Name", "Quantity" };
@@ -64,7 +66,7 @@ public class GroceryListUI extends JPanel {
         JLabel title = new JLabel("Select Your Preferred Stores:");
         title.setHorizontalAlignment(JLabel.CENTER);
         title.setBorder(BorderFactory.createEmptyBorder(30, 0, 20, 150)); // Padding
-        title.setForeground(new java.awt.Color(243, 255, 251));
+        title.setForeground(new java.awt.Color(0, 78, 84));
         add(title, BorderLayout.NORTH);
 
         // Panel with store checkboxes
@@ -72,7 +74,9 @@ public class GroceryListUI extends JPanel {
         checkboxPanel.setLayout(new BoxLayout(checkboxPanel, BoxLayout.Y_AXIS));
         checkboxPanel.setBorder(BorderFactory.createEmptyBorder(
                 10, 20, 10, 20)); // Margin around content
-        checkboxPanel.setBackground(new java.awt.Color(0, 78, 84));
+       // checkboxPanel.setBackground(new java.awt.Color(0, 78, 84));
+       checkboxPanel.setOpaque(false);
+
 
         // Add checkboxes for stores using StoreType
         Map<StoreType, JCheckBox> storeCheckboxes = new LinkedHashMap<>();
@@ -95,12 +99,15 @@ public class GroceryListUI extends JPanel {
         }
 
         for (JCheckBox checkbox : storeCheckboxes.values()) {
-            checkbox.setBackground(new java.awt.Color(0, 78, 84));
-            checkbox.setForeground(new java.awt.Color(108, 206, 172));
+            //checkbox.setBackground(new java.awt.Color(0, 78, 84));
+            checkbox.setOpaque(false);
+            checkbox.setForeground(new java.awt.Color(0, 78, 84));
 
             JPanel leftAlignedRow = new JPanel();
             leftAlignedRow.setLayout(new BoxLayout(leftAlignedRow, BoxLayout.X_AXIS));
-            leftAlignedRow.setBackground(new java.awt.Color(0, 78, 84));
+           // leftAlignedRow.setBackground(new java.awt.Color(0, 78, 84));
+            leftAlignedRow.setOpaque(false);
+
             leftAlignedRow.add(checkbox);
             leftAlignedRow.add(Box.createHorizontalGlue());
 
@@ -114,7 +121,8 @@ public class GroceryListUI extends JPanel {
         saveStores.setForeground(new java.awt.Color(0, 44, 54));
         JPanel leftAlignedSaveRow = new JPanel();
         leftAlignedSaveRow.setLayout(new BoxLayout(leftAlignedSaveRow, BoxLayout.X_AXIS));
-        leftAlignedSaveRow.setBackground(new java.awt.Color(0, 78, 84));
+       // leftAlignedSaveRow.setBackground(new java.awt.Color(0, 78, 84));
+        leftAlignedSaveRow.setOpaque(false);
 
         leftAlignedSaveRow.add(saveStores);
         leftAlignedSaveRow.add(Box.createHorizontalGlue());
@@ -132,7 +140,7 @@ public class GroceryListUI extends JPanel {
 
         // read grocery list from csv logic
         Set<String> groceryItemsSet = GroceryListController
-                .loadUniqueProductNames("2IRR00_Group_Project/groceryAPI.csv");
+                .loadUniqueProductNames("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\groceryAPI.csv");
 
         // creating dropdown combobox
         JComboBox<String> itemDropdown = new JComboBox<>(groceryItemsSet.toArray(String[]::new));
@@ -184,7 +192,8 @@ public class GroceryListUI extends JPanel {
 
         JPanel dropdownRow = new JPanel();
         dropdownRow.setLayout(new BoxLayout(dropdownRow, BoxLayout.X_AXIS));
-        dropdownRow.setBackground(new java.awt.Color(0, 78, 81));
+       // dropdownRow.setBackground(new java.awt.Color(0, 78, 81));
+        dropdownRow.setOpaque(false);
 
         JButton calculateButton = new JButton("Calculate");
         dropdownRow.add(itemDropdown);
