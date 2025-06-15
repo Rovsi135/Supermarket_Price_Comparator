@@ -134,34 +134,45 @@ public class InventoryUI extends JPanel implements ActionListener {
             if (!itemName.isEmpty()) {
                 
                 boolean found = false;
+                int foundLine = 0;
+                boolean differentDates = false;
+
+                Date selectedDate = (Date) dateSpinner.getValue();
+
+                // Convert java.util.Date to java.time.LocalDate for access to date comparison methods
+                LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+                LocalDate today = LocalDate.now();
+
 
                 // Check if the item is already in the table by iterating through rows
                 for (int i = 0; i < tableModel.getRowCount(); i++) {
                     String existingItem = tableModel.getValueAt(i, 0).toString().trim();
                     if (existingItem.equalsIgnoreCase(itemName)) {
-                        // If item exists, increase quantity by 1 (Max 99) instead of adding a new row
-                        // TODO: make different rows if input has different expiration date
-                        int currentQty = (int) tableModel.getValueAt(i, 1);
-                        tableModel.setValueAt(Math.min(currentQty + 1, 99), i, 1);
                         found = true;
+                        foundLine = i;
+
+                        // If item exists, increase quantity by 1 (Max 99) instead of adding a new row if the exp dates are equal
+                        // If not, don't increase quantity, add a new row later
+
+                        // Compare expiration dates of existing and new item
+                        LocalDate dateAtTable = (LocalDate) tableModel.getValueAt(foundLine, 2);
+                        differentDates = !(expDate.equals(dateAtTable));
+                       
+                        if (!differentDates) {
+                            int currentQty = (int) tableModel.getValueAt(i, 1);
+                            tableModel.setValueAt(Math.min(currentQty + 1, 99), i, 1);
+                        }
                         break;
                     }
                 }
 
-                if (!found) {
-                    // Set and format expiration date with the date spinner
-                    Date selectedDate = (Date) dateSpinner.getValue();
-                    SimpleDateFormat formatter = new SimpleDateFormat("yyyy-MM-dd");
-                    String expiration = formatter.format(selectedDate); 
+                
 
-                    // Convert java.util.Date to java.time.LocalDate for date comparison methods
-                    LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-                    LocalDate today = LocalDate.now();
+                // "Near expiry" if expiration date is closer than 5 days
+                boolean isNearExpiry = !expDate.isBefore(today) && !expDate.isAfter(today.plusDays(5)); // TODO: show if it has already expired
 
-                    // "Near expiry" if expiration date is closer than 5 days
-                    boolean isNearExpiry = !expDate.isBefore(today) && !expDate.isAfter(today.plusDays(5)); // TODO: 
-
-                    tableModel.addRow(new Object[]{ itemName, 1, expiration, isNearExpiry }); 
+                if (!found || differentDates) {
+                    tableModel.addRow(new Object[]{ itemName, 1, expDate, isNearExpiry }); 
                 }
             }
         }
