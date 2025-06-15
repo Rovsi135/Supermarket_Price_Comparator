@@ -21,6 +21,7 @@ import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.table.DefaultTableModel;
+import javax.swing.table.TableColumn;
 
 public class InventoryUI extends JPanel implements ActionListener {
 
@@ -77,6 +78,11 @@ public class InventoryUI extends JPanel implements ActionListener {
         jtable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
         jtable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(jtable));
 
+        // Set column width so all buttons in the column have space to appear
+        TableColumn quantityColumn = jtable.getColumnModel().getColumn(1);
+        quantityColumn.setPreferredWidth(122); 
+        quantityColumn.setMinWidth(122);
+
 
         // Wrap jtable in JScrollPane
         JScrollPane scrollPane = new JScrollPane(jtable);
@@ -84,7 +90,7 @@ public class InventoryUI extends JPanel implements ActionListener {
         add(scrollPane);
 
         
-        
+
 
         // signOutButton
         signOutButton.setBounds(screenWidth / 3, 0,
