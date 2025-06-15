@@ -21,6 +21,7 @@ import javax.swing.JTable;
 import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.Model.StoreType;
 
+
 public class GroceryListController {
 
     // logic for save preferred stores to txt file
@@ -147,6 +148,8 @@ public class GroceryListController {
             //engine.comparePrices(groceryList, selectedStores);
 
             JOptionPane.showMessageDialog(parent, "Data passed to price comparison.");
+
+            App.loadGroceryOutput();
         };
     }
 

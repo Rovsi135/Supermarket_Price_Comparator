@@ -12,6 +12,7 @@ import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
+import com.mycompany.irr00_group_project.UI.GroceryOutputUI;
 
 public class App {
 
@@ -61,6 +62,15 @@ public class App {
         SignupUI signupPage = new SignupUI();
         frame.getContentPane().removeAll();
         frame.add(signupPage);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
+    public static void loadGroceryOutput() {
+        GroceryOutputUI groceryOutputPage = new GroceryOutputUI();
+        frame.getContentPane().removeAll();
+        frame.add(groceryOutputPage);
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
