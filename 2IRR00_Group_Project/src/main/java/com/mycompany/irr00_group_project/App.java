@@ -8,10 +8,9 @@ import javax.swing.JFrame;
 
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
+import com.mycompany.irr00_group_project.UI.InventoryUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
-
-import com.mycompany.irr00_group_project.UI.InventoryUI;
 
 public class App {
 
@@ -25,7 +24,7 @@ public class App {
     public static void main(String[] args) {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
-        loadPantryPage();
+        loadLoginPage();
     }
 
     public static void loadLoginPage() {
