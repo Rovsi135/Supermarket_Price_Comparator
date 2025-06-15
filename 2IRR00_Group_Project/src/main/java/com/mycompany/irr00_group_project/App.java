@@ -4,8 +4,12 @@
 
 package com.mycompany.irr00_group_project;
 
+import java.util.Map;
+
 import javax.swing.JFrame;
 
+import com.mycompany.irr00_group_project.Model.Item;
+import com.mycompany.irr00_group_project.Model.StoreType;
 import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
@@ -67,8 +71,8 @@ public class App {
         frame.setVisible(true);
     }
 
-    public static void loadGroceryOutput() {
-        GroceryOutputUI groceryOutputPage = new GroceryOutputUI();
+    public static void loadGroceryOutput(Map<StoreType, Map<Item, Integer>> byStore) {
+        GroceryOutputUI groceryOutputPage = new GroceryOutputUI(byStore);
         frame.getContentPane().removeAll();
         frame.add(groceryOutputPage);
         frame.pack();

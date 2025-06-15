@@ -19,8 +19,10 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
 import com.mycompany.irr00_group_project.App;
+import com.mycompany.irr00_group_project.Model.Item;
 import com.mycompany.irr00_group_project.Model.StoreType;
-
+import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
+import com.mycompany.irr00_group_project.Service.ItemRepository;
 
 public class GroceryListController {
 
@@ -29,7 +31,7 @@ public class GroceryListController {
             Map<StoreType, JCheckBox> checkboxes, Component parent) {
 
         return e -> {
-            //collect selected checkboxes
+            // collect selected checkboxes
             Set<StoreType> selectedStores = checkboxes.entrySet().stream()
                     .filter(entry -> entry.getValue().isSelected())
                     .map(Map.Entry::getKey)
@@ -128,11 +130,11 @@ public class GroceryListController {
             JTable groceryTable, Component parent) {
 
         return e -> {
-             // Get selected store types
-        Set<StoreType> selectedStores = checkboxes.entrySet().stream()
-                .filter(entry -> entry.getValue().isSelected())
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toSet());
+            // Get selected store types
+            Set<StoreType> selectedStores = checkboxes.entrySet().stream()
+                    .filter(entry -> entry.getValue().isSelected())
+                    .map(Map.Entry::getKey)
+                    .collect(Collectors.toSet());
 
             // Build the grocery list from the table
             Map<String, Integer> groceryList = new HashMap<>();
@@ -144,12 +146,16 @@ public class GroceryListController {
             }
 
             // Pass to price comparison
-            //PriceComparisonEngine engine = new PriceComparisonEngine();
-            //engine.comparePrices(groceryList, selectedStores);
+            // PriceComparisonEngine engine = new PriceComparisonEngine();
+            // engine.comparePrices(groceryList, selectedStores);
 
             JOptionPane.showMessageDialog(parent, "Data passed to price comparison.");
 
-            App.loadGroceryOutput();
+            ItemRepository repo = new DatabaseAccessor();
+            PriceComparisonEngine engine = new PriceComparisonEngine(repo);
+            Map<StoreType, Map<Item, Integer>> byStore = engine.distributeAmongStores(selectedStores, groceryList);
+
+            App.loadGroceryOutput(byStore);
         };
     }
 
