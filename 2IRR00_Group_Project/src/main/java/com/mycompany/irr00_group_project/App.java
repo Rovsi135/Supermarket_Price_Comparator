@@ -4,10 +4,16 @@
 
 package com.mycompany.irr00_group_project;
 
+import java.util.Map;
+
 import javax.swing.JFrame;
 
+import com.mycompany.irr00_group_project.Model.Item;
+import com.mycompany.irr00_group_project.Model.StoreType;
+import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
+import com.mycompany.irr00_group_project.UI.GroceryOutputUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
@@ -25,13 +31,15 @@ public class App {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
         loadLoginPage();
+        DatabaseAccessor db = new DatabaseAccessor();
+        db.printGroceryItems();
     }
 
     public static void loadLoginPage() {
         LoginUI loginPage = new LoginUI(idAndPasswords.getLoginInfo());
         frame.getContentPane().removeAll();
         frame.add(loginPage);
-        frame.pack();        
+        frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
     }
@@ -65,6 +73,15 @@ public class App {
         SignupUI signupPage = new SignupUI();
         frame.getContentPane().removeAll();
         frame.add(signupPage);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
+    }
+
+    public static void loadGroceryOutput(Map<StoreType, Map<Item, Integer>> byStore) {
+        GroceryOutputUI groceryOutputPage = new GroceryOutputUI(byStore);
+        frame.getContentPane().removeAll();
+        frame.add(groceryOutputPage);
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
