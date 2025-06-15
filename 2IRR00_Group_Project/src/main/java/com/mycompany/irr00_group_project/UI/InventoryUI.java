@@ -1,9 +1,6 @@
 package com.mycompany.irr00_group_project.UI;
-import com.mycompany.irr00_group_project.App;
-
 import java.awt.Color;
 import java.awt.Dimension;
-
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
@@ -22,6 +19,10 @@ import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
+
+import com.mycompany.irr00_group_project.App;
+
+
 
 public class InventoryUI extends JPanel implements ActionListener {
 
@@ -42,6 +43,8 @@ public class InventoryUI extends JPanel implements ActionListener {
         setBackground(Color.WHITE);
         setFocusable(true); // Only needed if keyboard inputs are going to be used
         setLayout(null);
+
+       
 
         // Table column names
         String[] columnNames = {"Item", "Quantity", "Expiration Date", "Near Expiry"};
