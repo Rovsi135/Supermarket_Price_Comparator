@@ -8,8 +8,11 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTextArea;
 
+import com.mycompany.irr00_group_project.Model.HomeBar;
 import com.mycompany.irr00_group_project.Model.Item;
 import com.mycompany.irr00_group_project.Model.StoreType;
+import com.mycompany.irr00_group_project.Model.HomeBar;
+
 
 public class GroceryOutputUI extends JPanel {
 
@@ -17,6 +20,10 @@ public class GroceryOutputUI extends JPanel {
     public GroceryOutputUI(Map<StoreType, Map<Item, Integer>> byStore) {
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(400, 750));
+
+        // Add homebar menu
+        HomeBar homeBar = new HomeBar();
+        add(homeBar, BorderLayout.SOUTH);
 
          JTextArea output = new JTextArea();
         output.setEditable(false);

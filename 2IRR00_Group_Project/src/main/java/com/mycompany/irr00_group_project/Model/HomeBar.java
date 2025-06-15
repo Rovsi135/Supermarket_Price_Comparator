@@ -32,6 +32,8 @@ public class HomeBar extends JPanel {
         // For testing
         loginButton.addActionListener(e -> App.loadLoginPage());
 
+        pantryButton.addActionListener(e -> App.loadPantryPage());
+
     }
 
 }
