@@ -191,4 +191,8 @@ public class DatabaseAccessor implements ItemRepository {
     public Map<String, Item> getAllItemsByName() {
         return stringToItemMap;
     }
+    public static void main(String[] args) {
+    DatabaseAccessor db = new DatabaseAccessor();
+    db.printGroceryItems();
+}
 }

@@ -143,8 +143,8 @@ public class GroceryListController {
             }
 
             // Pass to price comparison
-            PriceComparisonEngine engine = new PriceComparisonEngine();
-            engine.comparePrices(groceryList, selectedStores);
+            //PriceComparisonEngine engine = new PriceComparisonEngine();
+            //engine.comparePrices(groceryList, selectedStores);
 
             JOptionPane.showMessageDialog(parent, "Data passed to price comparison.");
         };
