@@ -20,10 +20,6 @@ public class InventoryUI extends JPanel implements ActionListener {
    private int screenHeight;
     
     private JButton signOutButton = new JButton(); // To go to login page
-    private JButton increaseButton = new JButton(); // To increase item quantity
-    private JButton decreaseButton = new JButton(); // To decrease item quantity
-    private JButton newItemButton = new JButton(); // To add a new item to pantry
-    private JButton deleteButton = new JButton(); // To remove item from pantry
 
     private JTable jtable;
     private DefaultTableModel tableModel;
@@ -49,17 +45,12 @@ public class InventoryUI extends JPanel implements ActionListener {
 
         
 
-
-
         screenWidth = 768;
         screenHeight = 576;
 
         // Add buttons to GUI
         add(signOutButton);
-        add(increaseButton);
-        add(decreaseButton);
-        add(newItemButton);
-        add(deleteButton);
+
 
         // Set components after screenWidth and screenHeight are defined
         setComponents();
@@ -81,49 +72,12 @@ public class InventoryUI extends JPanel implements ActionListener {
         signOutButton.setText("Sign Out"); // TODO: Should be no text, backward arrow icon
         signOutButton.setVisible(true);
 
-        // increaseButton:
-        increaseButton.setBounds(screenWidth / 3, screenHeight / 5,
-                screenWidth / 3, screenHeight / 5);
-        increaseButton.setText("+");
-        increaseButton.setVisible(true);
-
-        // decreaseButton:
-        decreaseButton.setBounds(screenWidth / 3, (screenHeight / 5) * 2,
-               screenWidth / 3, screenHeight / 5);
-        decreaseButton.setText("-");
-        decreaseButton.setVisible(true);
-
-        // newItemButton:
-        newItemButton.setBounds(screenWidth / 3, (screenHeight / 5) * 3,
-                screenWidth / 3, screenHeight / 5);
-        newItemButton.setText("New");
-        newItemButton.setVisible(true);
-
-        // deleteButton:
-        deleteButton.setBounds(screenWidth / 3, (screenHeight / 5) * 4,
-                screenWidth / 3, screenHeight / 5);
-        deleteButton.setText("X");
-        deleteButton.setVisible(true);
+        
     }
 
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == increaseButton) {
-            // Get item that is increased, increase counter
-        }
-
-        if (e.getSource() == decreaseButton) {
-            // Get item that is decreased, decrease counter
-        }
-
-        if (e.getSource() == newItemButton) {
-            // Add new item to table (inventory)
-        }
-
-        if (e.getSource() == deleteButton) {
-            // Remove item
-        }
 
         if (e.getSource() == signOutButton) {
             // sign out, go back to login/signup
