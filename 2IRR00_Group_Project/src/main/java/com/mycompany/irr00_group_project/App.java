@@ -10,10 +10,14 @@ import com.mycompany.irr00_group_project.Service.IDandPasswords;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
-import com.mycompany.irr00_group_project.UI.InventoryUI;
+
 import com.mycompany.irr00_group_project.UI.InventoryUI;
 
 public class App {
+
+    // for saving preferred stores
+    public static String preferredStoreLine = "";
+    public static String loggedInUserID = "";
 
     static JFrame frame = new JFrame();
     public static IDandPasswords idAndPasswords = new IDandPasswords();

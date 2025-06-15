@@ -1,0 +1,38 @@
+Item Maximum Quantity:
+We test to see if we can have more than 99 items of the same in the list.
+Input: 99 items of the same product, we click the "+" button one more time 
+Expected output: A message notifying the user that the maximum quantiy is reached
+Pass if this message is revealed, fail if else.
+Test: passed
+
+Item Quantity Increase:
+We test to see if the quantity increases correctly for both the "+" button and when user adds the same item to the list that already has been added.
+Input 1: The "+" button is clicked once.
+Input 2: The user adds an item to the list. The user adds the same item again using the dropdown list.
+Expected output: The selected item quantity increases by one (unless it is at 99).
+Pass: if the quantity increases by one when it is below the upper limit.
+Test: passed
+
+Preferred Stores Save:
+We test to see if the stores that are checked by the user are being saved to their account when the save button is clicked.
+Input 1: Nothing checked
+Input 2: One store is checked
+Input 3: All stores are checked
+Expected output: In the IDandPasswords.txt, the appropriate store names are written next to the correct user.
+Test: Passed.
+
+Preferred Stores Load:
+We test to see if a user that has saved preferred stores before will have their preferred stores pre-checked.
+Input 1: No preferred stores, both new user and existing user.
+Input 2: User has saved stores.
+Expected output: When user gets to the GroceryUI panel after logging in, their preferred stores that they have previously selected will already
+be checked in their checkboxes.
+Test: Passed.
+
+Data Sent To the PriceComparisonEngine:
+We test to see if the correct data is being sent to the PriceComparisonEngine, including selected stores, items and their quantities.
+Input 1: No stores selected.
+Input 2: Items are selected
+Input 3: Items with different quantities are selected.
+Expected output: All the selected components are written in the terminal.
+Test: Passed.
