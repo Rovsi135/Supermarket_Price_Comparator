@@ -15,6 +15,10 @@ import com.mycompany.irr00_group_project.UI.SignupUI;
 
 public class App {
 
+    // for saving preferred stores
+    public static String preferredStoreLine = "";
+    public static String loggedInUserID = "";
+
     static JFrame frame = new JFrame();
     public static IDandPasswords idAndPasswords = new IDandPasswords();
 
