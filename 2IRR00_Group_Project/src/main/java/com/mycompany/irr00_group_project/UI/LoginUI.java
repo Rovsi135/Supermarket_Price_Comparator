@@ -93,7 +93,7 @@ public class LoginUI extends JPanel implements ActionListener {
                     messageLabel.setForeground(Color.green);
                     messageLabel.setText("login successful");
                     // Load the game
-                    App.loadHomePage();
+                    App.loadGroceryListPage();
 
                 } else {
                     messageLabel.setForeground(Color.red);
