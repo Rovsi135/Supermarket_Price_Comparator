@@ -13,10 +13,10 @@ import com.mycompany.irr00_group_project.Model.StoreType;
 import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
+import com.mycompany.irr00_group_project.UI.GroceryOutputUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
-import com.mycompany.irr00_group_project.UI.GroceryOutputUI;
 
 public class App {
 
@@ -50,6 +50,13 @@ public class App {
 
     public static void loadPantryPage() {
         InventoryUI pantryPage = new InventoryUI();
+        frame.getContentPane().removeAll();
+        frame.add(pantryPage);
+        frame.pack();
+        frame.getContentPane().revalidate();
+        frame.getContentPane().repaint();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 
     public static void loadGroceryListPage() {
