@@ -30,7 +30,7 @@ public interface ItemRepository {
      * @return an unmodifiable map where each key is an item name and each value is
      *         the corresponding {@link Item}
      */
-    Map<String, Item> getAllItems();
+    Map<String, Item> getAllItemsByName();
 
     /**
      * Retrieves the set of all store types available in the repository.

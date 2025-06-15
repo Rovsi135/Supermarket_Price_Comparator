@@ -1,4 +1,4 @@
-Product Name,Quantity,Price_AH,Price_Plus,Price_Jumbo
+Product Name,Quantity,Price_AH,Price_PLUS,Price_JUMBO
 Loaf White Bread,1 loaf,1.19,1.19,1.29
 Cola,1.5L,1.19,1.19,1.17
 Butter,250g,0.75,0.75,0.75
@@ -15,3 +15,4 @@ Honey,500g,2.49,2.49,2.49
 Banana,1kg,2.25,2.25,2.65
 Watermelon,1 piece,6.99,5.49,6.99
 Potato,1kg,1.65,1.65,1.65
+Test,test,1,x,x

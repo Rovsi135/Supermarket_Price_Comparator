@@ -6,6 +6,7 @@ package com.mycompany.irr00_group_project;
 
 import javax.swing.JFrame;
 
+import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
@@ -20,9 +21,9 @@ public class App {
     public static void main(String[] args) {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
-        // loadLoginPage();
-        loadGroceryListPage();
         loadLoginPage();
+        DatabaseAccessor db = new DatabaseAccessor();
+        db.printGroceryItems();
     }
 
     public static void loadLoginPage() {
