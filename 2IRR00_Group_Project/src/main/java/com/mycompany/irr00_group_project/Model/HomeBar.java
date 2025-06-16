@@ -15,22 +15,24 @@ public class HomeBar extends JPanel {
         setLayout(new FlowLayout(FlowLayout.CENTER, 20, 10));
         setPreferredSize(new Dimension(400, 50));
 
-        JButton groceryButton = new JButton("Grocery Page");
+        // Added for testing
+        JButton loginButton = new JButton("Login");
+
+        JButton groceryButton = new JButton("Grocery List");
 
         // Does not have action listener yet
         JButton pantryButton = new JButton("Pantry Page");
 
-        // Added for testing
-        JButton loginButton = new JButton("Login");
-
+        add(loginButton);
         add(groceryButton);
         add(pantryButton);
-        add(loginButton);
 
         groceryButton.addActionListener(e -> App.loadGroceryListPage());
 
         // For testing
         loginButton.addActionListener(e -> App.loadLoginPage());
+
+        pantryButton.addActionListener(e -> App.loadPantryPage());
 
     }
 
