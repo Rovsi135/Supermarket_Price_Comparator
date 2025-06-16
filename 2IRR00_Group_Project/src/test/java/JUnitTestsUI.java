@@ -21,6 +21,7 @@ public class JUnitTestsUI  {
      * Before each test, construct a new instance of groceryListUI.
      */
     @BeforeEach
+    @SuppressWarnings("CallToPrintStackTrace")
         public void setUp() {
         groceryListUI = new GroceryListUI();
     
@@ -38,6 +39,7 @@ public class JUnitTestsUI  {
     }
     
     @Test
+    @SuppressWarnings("CallToPrintStackTrace")
         public void testGetGroceryListAsMapWithOneItem() {
         DefaultTableModel model = groceryListUI.getTableModel();
         SwingUtilities.invokeLater(() -> {
@@ -56,6 +58,7 @@ public class JUnitTestsUI  {
     }
     
     @Test
+    @SuppressWarnings("CallToPrintStackTrace")
         public void testGetGroceryListAsMapWithMultipleItems() {
         DefaultTableModel model = groceryListUI.getTableModel();
         SwingUtilities.invokeLater(() -> {

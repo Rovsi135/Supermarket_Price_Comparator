@@ -35,8 +35,8 @@ public class LoginUI extends JPanel implements ActionListener {
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
 
         // FIXME: The preffered size is hardcoded.
-        // size 400 750
         this.setPreferredSize(new Dimension(400, 750));
+        // size 400 750
         this.setBackground(Color.WHITE);
         this.setFocusable(true);
         this.setVisible(true);
@@ -54,15 +54,15 @@ public class LoginUI extends JPanel implements ActionListener {
         userPasswordField.setBounds(125, 150, 300, 25);
 
         loginButton.setBounds(125, 200, 100, 25);
-        loginButton.setFocusable(false);// optional
+        loginButton.setFocusable(false); // optional
         loginButton.addActionListener(this);
 
         resetButton.setBounds(225, 200, 100, 25);
-        resetButton.setFocusable(false);// optional
+        resetButton.setFocusable(false); // optional
         resetButton.addActionListener(this);
 
         signupButton.setBounds(325, 200, 100, 25);
-        signupButton.setFocusable(false);// optional
+        signupButton.setFocusable(false); // optional
         signupButton.addActionListener(this);
 
         this.add(userIDLabel);
@@ -100,7 +100,8 @@ public class LoginUI extends JPanel implements ActionListener {
 
                     // reads the IDandPasswords.txt file and stores the user's preferred store in App.preferredStoreline
                     try (BufferedReader reader = new BufferedReader(new FileReader(
-                            "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt"))) {
+                            "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
+                                
 
                         String line;
                         while ((line = reader.readLine()) != null) {

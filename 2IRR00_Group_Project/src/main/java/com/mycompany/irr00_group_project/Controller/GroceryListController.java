@@ -43,7 +43,8 @@ public class GroceryListController {
             }
 
             try {
-                String filePath = "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt";
+                String filePath = "data/IDandPasswords.txt";
+
                 List<String> lines = new ArrayList<>();
                 // read and modify the IDandPasswords.txt
                 BufferedReader reader = new BufferedReader(new FileReader(filePath));
@@ -132,9 +133,9 @@ public class GroceryListController {
         return e -> {
             // Get selected store types
             Set<StoreType> selectedStores = checkboxes.entrySet().stream()
-                    .filter(entry -> entry.getValue().isSelected())
-                    .map(Map.Entry::getKey)
-                    .collect(Collectors.toSet());
+                .filter(entry -> entry.getValue().isSelected())
+                .map(Map.Entry::getKey)
+                .collect(Collectors.toSet());
 
             // Build the grocery list from the table
             Map<String, Integer> groceryList = new HashMap<>();
