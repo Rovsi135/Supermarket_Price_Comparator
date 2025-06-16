@@ -176,7 +176,7 @@ public class GroceryListUI extends JPanel {
     // Method to create the dropdown item menu
     private void setupItemDropdownMenu(Set<String> groceryItemsSet) {
         // creating dropdown combobox
-        JComboBox<String> itemDropdown = new JComboBox<>(groceryItemsSet.toArray(String[]::new));
+        itemDropdown = new JComboBox<>(groceryItemsSet.toArray(String[]::new));
         // Add to panel using a scroll pane
         JLabel selectItems = new JLabel("Selected Items:");
         selectItems.setForeground(new java.awt.Color(243, 255, 251));
@@ -217,7 +217,7 @@ public class GroceryListUI extends JPanel {
         itemDropdown.setPreferredSize(dropdownSize);
         itemDropdown.setAlignmentX(Component.LEFT_ALIGNMENT);
 
-        JPanel dropdownRow = new JPanel();
+        dropdownRow = new JPanel();
         dropdownRow.setLayout(new BoxLayout(dropdownRow, BoxLayout.X_AXIS));
         dropdownRow.setBackground(new java.awt.Color(0, 78, 81));
     }
