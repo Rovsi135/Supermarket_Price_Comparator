@@ -5,6 +5,9 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.HashMap;
 
 import javax.swing.JButton;
@@ -32,7 +35,8 @@ public class LoginUI extends JPanel implements ActionListener {
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
 
         // FIXME: The preffered size is hardcoded.
-        this.setPreferredSize(new Dimension( 400, 750));
+        this.setPreferredSize(new Dimension(400, 750));
+        // size 400 750
         this.setBackground(Color.WHITE);
         this.setFocusable(true);
         this.setVisible(true);
@@ -50,15 +54,15 @@ public class LoginUI extends JPanel implements ActionListener {
         userPasswordField.setBounds(125, 150, 300, 25);
 
         loginButton.setBounds(125, 200, 100, 25);
-        loginButton.setFocusable(false);// optional
+        loginButton.setFocusable(false); // optional
         loginButton.addActionListener(this);
 
         resetButton.setBounds(225, 200, 100, 25);
-        resetButton.setFocusable(false);// optional
+        resetButton.setFocusable(false); // optional
         resetButton.addActionListener(this);
 
         signupButton.setBounds(325, 200, 100, 25);
-        signupButton.setFocusable(false);// optional
+        signupButton.setFocusable(false); // optional
         signupButton.addActionListener(this);
 
         this.add(userIDLabel);
@@ -85,6 +89,7 @@ public class LoginUI extends JPanel implements ActionListener {
 
         if (e.getSource() == loginButton) {
 
+            // check the credentials using the logininfo map, proceed if correct
             String userID = userIDField.getText();
             String password = String.valueOf(userPasswordField.getPassword());
 
@@ -92,8 +97,30 @@ public class LoginUI extends JPanel implements ActionListener {
                 if (logininfo.get(userID).equals(password)) {
                     messageLabel.setForeground(Color.green);
                     messageLabel.setText("login successful");
-                    // Load the game
-                    App.loadHomePage();
+
+                    // reads the IDandPasswords.txt file and stores the user's preferred store in App.preferredStoreline
+                    try (BufferedReader reader = new BufferedReader(new FileReader(
+                            "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
+                                
+
+                        String line;
+                        while ((line = reader.readLine()) != null) {
+                            String[] parts = line.split(" ");
+                            if (parts.length >= 2 && parts[0].equals(userID) && parts[1].equals(password)) {
+                                if (parts.length == 3 && !parts[2].isBlank()) {
+                                    App.preferredStoreLine = parts[2]; // example: "JUMBO,AH"
+                                } else {
+                                    App.preferredStoreLine = "";
+                                }
+                                break;
+                            }
+                        }
+                    } catch (IOException ex) {
+                        ex.printStackTrace();
+                    }
+
+                    App.loggedInUserID = userID;
+                    App.loadGroceryListPage();
 
                 } else {
                     messageLabel.setForeground(Color.red);

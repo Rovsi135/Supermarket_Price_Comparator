@@ -87,6 +87,12 @@ public class SignupUI extends JPanel implements ActionListener {
                 return;
             }
 
+            // check for space
+            if (IDFld.getText().contains(" ")) {
+                outputLbl.setText("Username cannot contain spaces.");
+                return;
+            }
+
             String IDTxt = IDFld.getText();
             char[] passwordTxt = passwordFld.getPassword();
             System.out.println(passwordTxt);
@@ -97,6 +103,7 @@ public class SignupUI extends JPanel implements ActionListener {
             if (checkNewID(IDTxt) && checkIfPasswordsMatch(passwordTxt, confirmPasswordTxt)) {
                 addAccountToFile(IDTxt, passwordTxt);
                 App.idAndPasswords.fetchInfo();
+                outputLbl.setText("Account created");
 
             } else {
 
@@ -111,9 +118,10 @@ public class SignupUI extends JPanel implements ActionListener {
     public void addAccountToFile(String IDTxt, char[] passwordtxt) {
 
         try (FileWriter fw = new FileWriter(
-                "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt",
+                "2IRR00_Group_Project/data/IDandPasswords.txt",
                 true)) {
-            fw.write("\n" + IDTxt + " " + new String(passwordtxt));
+            // added an empty third field, reserved for the preferred stores setting
+            fw.write("\n" + IDTxt + " " + new String(passwordtxt) + " \n");
 
         } catch (IOException e) {
             e.printStackTrace();
@@ -122,7 +130,7 @@ public class SignupUI extends JPanel implements ActionListener {
 
     }
 
-    public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {  
+    public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {
 
         if (password.length != cfPassword.length) {
             return false;
