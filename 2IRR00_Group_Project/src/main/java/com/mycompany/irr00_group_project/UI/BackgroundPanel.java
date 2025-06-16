@@ -5,6 +5,7 @@ import java.awt.*;
 
 
 public class BackgroundPanel extends JPanel {
+    
     private final Image backgroundImage;
 
     public BackgroundPanel(String imagePath) {

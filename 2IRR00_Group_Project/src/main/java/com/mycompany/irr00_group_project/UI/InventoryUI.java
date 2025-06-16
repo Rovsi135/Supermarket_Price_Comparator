@@ -1,6 +1,8 @@
 package com.mycompany.irr00_group_project.UI;
+
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.text.SimpleDateFormat;
@@ -21,15 +23,12 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 
 import com.mycompany.irr00_group_project.App;
+import com.mycompany.irr00_group_project.Model.HomeBar;
 
+public class InventoryUI extends BackgroundPanel implements ActionListener {
 
-
-public class InventoryUI extends JPanel implements ActionListener {
-
-
-
-   private int screenWidth;
-   private int screenHeight;
+    private int screenWidth;
+    private int screenHeight;
     
     private JButton signOutButton = new JButton(); // To go to login page
     private JButton addItemButton = new JButton();
@@ -39,12 +38,20 @@ public class InventoryUI extends JPanel implements ActionListener {
 
 
     public InventoryUI() {
-        setPreferredSize(new Dimension(768, 576));
+
+        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg1.PNG");
+
+        screenWidth = 400;
+        screenHeight = 750;
+
+        setPreferredSize(new Dimension(screenWidth, screenHeight));
         setBackground(Color.WHITE);
         setFocusable(true); // Only needed if keyboard inputs are going to be used
         setLayout(null);
 
-       
+        HomeBar homeBar = new HomeBar();
+        homeBar.setBounds(0, 700, 400, 60);
+        add(homeBar);
 
         // Table column names
         String[] columnNames = {"Item", "Quantity", "Expiration Date", "Near Expiry"};
@@ -57,9 +64,6 @@ public class InventoryUI extends JPanel implements ActionListener {
 
         jtable = new JTable(tableModel);
         
-        screenWidth = 768;
-        screenHeight = 576;
-
         // Add buttons to GUI
         //add(signOutButton);
         add(addItemButton);
@@ -67,14 +71,14 @@ public class InventoryUI extends JPanel implements ActionListener {
         // Set components after screenWidth and screenHeight are defined
         setComponents();
 
-        addItemButton.addActionListener(e -> { showAddItemDialog();} );
-
+        addItemButton.addActionListener(e -> {
+            showAddItemDialog(); });
     }
 
     private void setComponents() {
 
         // JTable
-        jtable.setPreferredScrollableViewportSize(new Dimension(300, 400));
+        jtable.setPreferredScrollableViewportSize(new Dimension(360, 300));
         jtable.setFillsViewportHeight(true);
 
         // Create and render add/subtract/delete buttons for items
@@ -89,10 +93,8 @@ public class InventoryUI extends JPanel implements ActionListener {
 
         // Wrap jtable in JScrollPane
         JScrollPane scrollPane = new JScrollPane(jtable);
-        scrollPane.setBounds(50, 100, 400, 300); // Adjust as needed
+        scrollPane.setBounds(20, 80, 360, 300); // Adjust as needed
         add(scrollPane);
-
-        
 
 
         // signOutButton
@@ -102,11 +104,9 @@ public class InventoryUI extends JPanel implements ActionListener {
         signOutButton.setVisible(true);
 
         //addItemButton
-        addItemButton.setBounds(500, 100, 120, 30);
+        addItemButton.setBounds(120, 400, 160, 40);
         addItemButton.setText("Add Item");
-        addItemButton.setVisible(true);
-
-        
+        addItemButton.setVisible(true);    
     }
 
     // Create popup menu asking for item name and expiration date
@@ -143,6 +143,7 @@ public class InventoryUI extends JPanel implements ActionListener {
                 Date selectedDate = (Date) dateSpinner.getValue();
 
                 // Convert java.util.Date to java.time.LocalDate for access to date comparison methods
+                
                 LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
                 LocalDate today = LocalDate.now();
 
