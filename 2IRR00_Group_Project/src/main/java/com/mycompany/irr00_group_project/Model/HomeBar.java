@@ -1,5 +1,6 @@
 package com.mycompany.irr00_group_project.Model;
 
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.FlowLayout;
 
@@ -7,21 +8,29 @@ import javax.swing.JButton;
 import javax.swing.JPanel;
 
 import com.mycompany.irr00_group_project.App;
+import com.mycompany.irr00_group_project.UI.RoundedButton;
 
 public class HomeBar extends JPanel {
 
     public HomeBar() {
 
-        setLayout(new FlowLayout(FlowLayout.CENTER, 20, 10));
+        setLayout(new FlowLayout(FlowLayout.CENTER, 5, 10));
         setPreferredSize(new Dimension(400, 50));
+        setBackground(Color.decode("#004e54"));
+
 
         // Added for testing
-        JButton loginButton = new JButton("Login");
+        RoundedButton loginButton = new RoundedButton("Login", "#6cceac");
+        loginButton.setForeground(Color.decode("#002C36"));
+        loginButton.setPreferredSize(new Dimension(110, 30));
 
-        JButton groceryButton = new JButton("Grocery List");
+        RoundedButton groceryButton = new RoundedButton("Groceries", "#6cceac");
+        groceryButton.setForeground(Color.decode("#002C36"));
+        groceryButton.setPreferredSize(new Dimension(110, 30));
 
-        // Does not have action listener yet
-        JButton pantryButton = new JButton("Pantry Page");
+        RoundedButton pantryButton = new RoundedButton("Pantry", "#6cceac");
+        pantryButton.setForeground(Color.decode("#002C36"));
+        pantryButton.setPreferredSize(new Dimension(110, 30));
 
         add(loginButton);
         add(groceryButton);

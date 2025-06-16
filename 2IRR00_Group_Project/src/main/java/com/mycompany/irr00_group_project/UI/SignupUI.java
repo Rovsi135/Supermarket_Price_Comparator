@@ -17,12 +17,12 @@ import javax.swing.JTextField;
 import com.mycompany.irr00_group_project.App;
 
 public class SignupUI extends JPanel implements ActionListener {
-    JButton backBtn = new JButton("Back");
+    JButton backBtn = new JButton("Sign In");
     JButton signupBtn = new JButton("Sign Up");
     JTextField IDFld = new JTextField();
     JPasswordField passwordFld = new JPasswordField();
     JPasswordField confirmPasswordFld = new JPasswordField();
-    JLabel IDLbl = new JLabel("ID: ");
+    JLabel IDLbl = new JLabel("Username: ");
     JLabel passwordLbl = new JLabel("Password:");
     JLabel confirmPasswordLbl = new JLabel("Confirm");
     JLabel confirmPasswordLbl2 = new JLabel("password:");

@@ -30,8 +30,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     private int screenWidth;
     private int screenHeight;
     
-    private JButton signOutButton = new JButton(); // To go to login page
-    private JButton addItemButton = new JButton();
+    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54"); // To go to login page
+    private RoundedButton addItemButton = new RoundedButton("Add Item", "#004e54");
 
     private JTable jtable;
     private DefaultTableModel tableModel;
@@ -65,7 +65,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         jtable = new JTable(tableModel);
         
         // Add buttons to GUI
-        //add(signOutButton);
+        add(signOutButton);
         add(addItemButton);
 
         // Set components after screenWidth and screenHeight are defined
@@ -73,6 +73,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
         addItemButton.addActionListener(e -> {
             showAddItemDialog(); });
+
+        signOutButton.addActionListener(this);
     }
 
     private void setComponents() {
@@ -98,14 +100,12 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
 
         // signOutButton
-        signOutButton.setBounds(screenWidth / 3, 0,
-            screenWidth / 3, screenHeight / 5);
-        signOutButton.setText("Sign Out"); // TODO: Should be no text, backward arrow icon
+        signOutButton.setBounds(280, 20, 100, 35); // Top right position
         signOutButton.setVisible(true);
 
         //addItemButton
         addItemButton.setBounds(120, 400, 160, 40);
-        addItemButton.setText("Add Item");
+        //addItemButton.setText("Add Item");
         addItemButton.setVisible(true);    
     }
 
@@ -186,11 +186,19 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-
         if (e.getSource() == signOutButton) {
-            // sign out, go back to login/signup
-            // TODO: add double check pop up: "Are you sure you want to sign out?"
-            App.loadSignupPage();
+            int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to sign out?",
+                "Confirm Action",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+            );
+
+            if (choice == JOptionPane.YES_OPTION) {
+                App.loadSignupPage();
+            }
         }
     }
+
 }

@@ -22,11 +22,11 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
 
     JButton loginButton = new JButton("Login");
     JButton resetButton = new JButton("Reset");
-    JButton signupButton = new JButton("SignUp");
+    JButton signupButton = new JButton("Sign Up");
     JTextField userIDField = new JTextField();
     JPasswordField userPasswordField = new JPasswordField();
 
-    JLabel userIDLabel = new JLabel("userID:");
+    JLabel userIDLabel = new JLabel("username:");
     JLabel userPasswordLabel = new JLabel("password:");
     JLabel messageLabel = new JLabel();
 
