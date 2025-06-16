@@ -31,6 +31,7 @@ public class JUnitTestsGroceryList {
      * Before each test, make a temporary file with products and respective prices.
      */
     @BeforeEach
+    @SuppressWarnings("unused")
     void setup() throws IOException {
         // Create temp CSV file
         tempFile = File.createTempFile("test-grocery", ".csv");
@@ -44,6 +45,7 @@ public class JUnitTestsGroceryList {
     }
 
     @AfterEach
+    @SuppressWarnings("unused")
     void cleanup() {
         tempFile.delete();
     }

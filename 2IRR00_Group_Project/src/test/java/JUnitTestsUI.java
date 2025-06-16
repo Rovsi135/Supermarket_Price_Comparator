@@ -1,12 +1,14 @@
-import com.mycompany.irr00_group_project.UI.GroceryListUI;
-
 import java.util.Map;
+
 import javax.swing.SwingUtilities;
 import javax.swing.table.DefaultTableModel;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import com.mycompany.irr00_group_project.UI.GroceryListUI;
 
 /**
  * Class to test the UI components and the grocery list input.
@@ -19,6 +21,7 @@ public class JUnitTestsUI  {
      * Before each test, construct a new instance of groceryListUI.
      */
     @BeforeEach
+    @SuppressWarnings("CallToPrintStackTrace")
         public void setUp() {
         groceryListUI = new GroceryListUI();
     
@@ -36,6 +39,7 @@ public class JUnitTestsUI  {
     }
     
     @Test
+    @SuppressWarnings("CallToPrintStackTrace")
         public void testGetGroceryListAsMapWithOneItem() {
         DefaultTableModel model = groceryListUI.getTableModel();
         SwingUtilities.invokeLater(() -> {
@@ -54,6 +58,7 @@ public class JUnitTestsUI  {
     }
     
     @Test
+    @SuppressWarnings("CallToPrintStackTrace")
         public void testGetGroceryListAsMapWithMultipleItems() {
         DefaultTableModel model = groceryListUI.getTableModel();
         SwingUtilities.invokeLater(() -> {

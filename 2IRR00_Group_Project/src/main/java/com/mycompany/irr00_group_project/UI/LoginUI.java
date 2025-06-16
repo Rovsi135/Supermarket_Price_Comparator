@@ -101,7 +101,8 @@ public class LoginUI extends JPanel implements ActionListener {
 
                     // reads the IDandPasswords.txt file and stores the user's preferred store in App.preferredStoreline
                     try (BufferedReader reader = new BufferedReader(new FileReader(
-                            "String filePath = \"2IRR00_Group_Project/data/IDandPasswords.txt"))) {
+                            "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
+                                
 
                         String line;
                         while ((line = reader.readLine()) != null) {

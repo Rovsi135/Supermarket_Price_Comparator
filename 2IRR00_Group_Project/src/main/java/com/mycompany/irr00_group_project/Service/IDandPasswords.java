@@ -24,7 +24,7 @@ public class IDandPasswords {
     //
   public void fetchInfo() {
     try (BufferedReader reader = new BufferedReader(new FileReader(
-            "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
+            "data/IDandPasswords.txt"))) {
 
         // skips blank lines
         // if a line has less than two parts, it logs a msg and skips that line
