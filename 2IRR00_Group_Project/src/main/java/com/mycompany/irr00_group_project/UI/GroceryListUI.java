@@ -3,6 +3,8 @@ package com.mycompany.irr00_group_project.UI;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.event.ActionEvent;
+import java.awt.event.ActionListener;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
@@ -17,6 +19,7 @@ import javax.swing.JButton;
 import javax.swing.JCheckBox;
 import javax.swing.JComboBox;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
@@ -30,11 +33,13 @@ import com.mycompany.irr00_group_project.Model.StoreType;
 /**
  * Class to design the Grocery list feature.
  */
-public class GroceryListUI extends BackgroundPanel {
+public class GroceryListUI extends BackgroundPanel implements ActionListener {
 
     // setting up JTable for selected items
     private DefaultTableModel tableModel;
     private JTable groceryTable;
+
+    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54"); 
 
     /**
      * Constructor for the preferred store layouts.
@@ -67,6 +72,8 @@ public class GroceryListUI extends BackgroundPanel {
         // Add homebar menu
         HomeBar homeBar = new HomeBar();
         add(homeBar, BorderLayout.SOUTH);
+
+        add(signOutButton);
 
         // Select stores text
         JLabel title = new JLabel("Select Your Preferred Stores:");
@@ -208,10 +215,21 @@ public class GroceryListUI extends BackgroundPanel {
         // Add the whole row to the main panel
         checkboxPanel.add(dropdownRow);
 
+        signOutButton.addActionListener(this);
+
         // calculate button
         calculateButton.addActionListener(
                 GroceryListController.savePreferredStoresForAlgorithm(
                     storeCheckboxes, groceryTable, this));
+
+        setComponents();
+    }
+
+    private void setComponents() {
+
+        // signOutButton
+        signOutButton.setBounds(280, 20, 100, 35); // Top right position
+        signOutButton.setVisible(true);
 
     }
 
@@ -235,5 +253,22 @@ public class GroceryListUI extends BackgroundPanel {
 
     public DefaultTableModel getTableModel() {
         return tableModel;
+    }
+
+     @Override
+    public void actionPerformed(ActionEvent e) {
+        if (e.getSource() == signOutButton) {
+            int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to sign out?",
+                "Confirm Action",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+            );
+
+            if (choice == JOptionPane.YES_OPTION) {
+                App.loadSignupPage();
+            }
+        }
     }
 }

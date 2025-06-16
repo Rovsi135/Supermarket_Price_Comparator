@@ -50,7 +50,7 @@ public class RoundedButton extends JButton {
     private static Font customFont() {
         try {
             return Font.createFont(Font.TRUETYPE_FONT, new File(
-                "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\MontserratAlternates-Medium.ttf"));
+        "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\MontserratAlternates-Medium.ttf"));
         } catch (Exception e) {
             return new Font("SansSerif", Font.BOLD, 12); // fallback
         }

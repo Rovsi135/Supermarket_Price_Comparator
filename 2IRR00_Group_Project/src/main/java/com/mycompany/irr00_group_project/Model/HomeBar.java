@@ -14,32 +14,32 @@ public class HomeBar extends JPanel {
 
     public HomeBar() {
 
-        setLayout(new FlowLayout(FlowLayout.CENTER, 5, 10));
+        setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
         setPreferredSize(new Dimension(400, 50));
         setBackground(Color.decode("#004e54"));
 
 
-        // Added for testing
-        RoundedButton loginButton = new RoundedButton("Login", "#6cceac");
-        loginButton.setForeground(Color.decode("#002C36"));
-        loginButton.setPreferredSize(new Dimension(110, 30));
+        // // Added for testing
+        // RoundedButton loginButton = new RoundedButton("Login", "#6cceac");
+        // loginButton.setForeground(Color.decode("#002C36"));
+        // loginButton.setPreferredSize(new Dimension(110, 30));
 
         RoundedButton groceryButton = new RoundedButton("Groceries", "#6cceac");
         groceryButton.setForeground(Color.decode("#002C36"));
-        groceryButton.setPreferredSize(new Dimension(110, 30));
+        groceryButton.setPreferredSize(new Dimension(150, 30));
 
         RoundedButton pantryButton = new RoundedButton("Pantry", "#6cceac");
         pantryButton.setForeground(Color.decode("#002C36"));
-        pantryButton.setPreferredSize(new Dimension(110, 30));
+        pantryButton.setPreferredSize(new Dimension(150, 30));
 
-        add(loginButton);
+        // add(oginButton);
         add(groceryButton);
         add(pantryButton);
 
         groceryButton.addActionListener(e -> App.loadGroceryListPage());
 
         // For testing
-        loginButton.addActionListener(e -> App.loadLoginPage());
+        // loginButton.addActionListener(e -> App.loadLoginPage());
 
         pantryButton.addActionListener(e -> App.loadPantryPage());
 
