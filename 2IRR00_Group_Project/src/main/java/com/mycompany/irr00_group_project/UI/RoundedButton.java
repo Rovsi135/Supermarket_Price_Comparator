@@ -6,11 +6,13 @@ import java.io.File;
 
 public class RoundedButton extends JButton {
     private Color backgroundColor;
+    private Color normalColor = Color.decode("#002C36");  
+    private Color hoverColor = Color.WHITE;              
 
     public RoundedButton(String text, String color) {
         super(text);
 
-        // Convert hex string to Color
+        
         this.backgroundColor = Color.decode(color);
 
         // Font (Montserrat or fallback)
@@ -23,6 +25,7 @@ public class RoundedButton extends JButton {
         setContentAreaFilled(false);
         setOpaque(false);
         setPreferredSize(new Dimension(200, 45));
+        setCursor(new Cursor(Cursor.HAND_CURSOR));
     }
 
     @Override
@@ -32,6 +35,13 @@ public class RoundedButton extends JButton {
         g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING, RenderingHints.VALUE_ANTIALIAS_ON);
         g2.setColor(backgroundColor);
         g2.fillRoundRect(0, 0, getWidth(), getHeight(), getHeight(), getHeight());
+
+        if (getModel().isRollover()) {
+            setForeground(hoverColor);
+        } else {
+            setForeground(normalColor);
+        }
+
 
         super.paintComponent(g2);
         g2.dispose();
