@@ -35,6 +35,9 @@ public class App {
         db.printGroceryItems();
     }
 
+    /**
+     * Makes sure the login page is loaded after opening the app.
+     */
     public static void loadLoginPage() {
         LoginUI loginPage = new LoginUI(idAndPasswords.getLoginInfo());
         frame.getContentPane().removeAll();
@@ -48,6 +51,9 @@ public class App {
         System.out.println("Home page loaded successfully");
     }
 
+    /**
+     * Makes sure the pantry page is loaded once the button is pressed.
+     */
     public static void loadPantryPage() {
         InventoryUI pantryPage = new InventoryUI();
         frame.getContentPane().removeAll();
@@ -59,6 +65,9 @@ public class App {
         frame.setVisible(true);
     }
 
+    /**
+     * Makes sure the grocery list page is loaded once the user is logged in.
+     */
     public static void loadGroceryListPage() {
         GroceryListUI groceryPage = new GroceryListUI();
         frame.getContentPane().removeAll();
@@ -69,6 +78,9 @@ public class App {
 
     }
 
+    /**
+     * Makes sure that the sign up page is loaded once the button is pressed.
+     */
     public static void loadSignupPage() {
         SignupUI signupPage = new SignupUI();
         frame.getContentPane().removeAll();
@@ -78,6 +90,10 @@ public class App {
         frame.setVisible(true);
     }
 
+    /**
+     * Makes sure the output page is loaded for grocery list once the calculate button is pressed.
+     * @param byStore
+     */
     public static void loadGroceryOutput(Map<StoreType, Map<Item, Integer>> byStore) {
         GroceryOutputUI groceryOutputPage = new GroceryOutputUI(byStore);
         frame.getContentPane().removeAll();
