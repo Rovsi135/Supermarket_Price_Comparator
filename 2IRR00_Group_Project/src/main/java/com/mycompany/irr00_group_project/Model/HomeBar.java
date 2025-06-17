@@ -10,8 +10,16 @@ import javax.swing.JPanel;
 import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.UI.RoundedButton;
 
+/**
+ * HomeBar class is used in the grocery and pantry panels as a menu.
+ * It allows users to switch between panels.
+ */
 public class HomeBar extends JPanel {
 
+    /**
+     * HomeBar consists of buttons and ActionListeners for the relative buttons to
+     * load the desired panel.
+     */
     public HomeBar() {
 
         setLayout(new FlowLayout(FlowLayout.CENTER, 30, 10));
