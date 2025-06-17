@@ -196,7 +196,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
             );
 
             if (choice == JOptionPane.YES_OPTION) {
-                App.loadSignupPage();
+                App.loadLoginPage();
             }
         }
     }

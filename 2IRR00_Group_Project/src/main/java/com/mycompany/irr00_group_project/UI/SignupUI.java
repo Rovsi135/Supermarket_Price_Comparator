@@ -76,7 +76,7 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
         add(backBtn);
 
         // Output label
-        outputLbl.setBounds(50, 430, 300, 40);
+        outputLbl.setBounds(50, 480, 300, 40); // shift below confirm password
         outputLbl.setFont(fieldFont);
         outputLbl.setForeground(Color.RED);
         add(outputLbl);
@@ -138,11 +138,13 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
             if (checkNewID(usernameTxt) && checkIfPasswordsMatch(passwordTxt, confirmPasswordTxt)) {
                 addAccountToFile(usernameTxt, passwordTxt);
                 App.idAndPasswords.fetchInfo();
+                outputLbl.setForeground(new Color(0, 128, 0));
                 outputLbl.setText("Account created successfully.");
 
             } else {
 
-                outputLbl.setText("This username already exists, or your passwords dont match");
+                outputLbl.setText("<html>This username already exists or your passwords don't match.</html>");
+
             }
             // write new account to the txt file
 
