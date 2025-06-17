@@ -21,13 +21,13 @@ import com.mycompany.irr00_group_project.App;
 public class LoginUI extends BackgroundPanel implements ActionListener {
 
     JButton loginButton = new JButton("Login");
-    JButton resetButton = new JButton("Reset");
     JButton signupButton = new JButton("Sign Up");
     JTextField userIDField = new JTextField();
     JPasswordField userPasswordField = new JPasswordField();
 
-    JLabel userIDLabel = new JLabel("username:");
-    JLabel userPasswordLabel = new JLabel("password:");
+    JLabel logInLabel = new JLabel("Log In");
+    JLabel userIDLabel = new JLabel("Username:");
+    JLabel userPasswordLabel = new JLabel("Password:");
     JLabel messageLabel = new JLabel();
 
     HashMap<String, String> logininfo = new HashMap<String, String>();
@@ -36,51 +36,46 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
         super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
         // FIXME: The preffered size is hardcoded.
         this.setBackground(Color.WHITE);
-        this.setPreferredSize(new Dimension(400,750));
+        this.setPreferredSize(new Dimension(400, 750));
         this.setFocusable(true);
         this.setVisible(true);
         this.setLayout(null);
 
         logininfo = loginInfoOriginal;
 
-        userIDLabel.setBounds(50, 100, 75, 25);
-        userPasswordLabel.setBounds(50, 150, 75, 25);
+        userIDLabel.setBounds(60, 265, 100, 30);
+        userPasswordLabel.setBounds(60, 365, 100, 30);
 
-        messageLabel.setBounds(125, 250, 250, 350);
-        messageLabel.setFont(new Font(null, Font.ITALIC, 25));
+        messageLabel.setBounds(100, 300, 250, 350);
+        messageLabel.setFont(new Font(null, Font.PLAIN, 18));
 
-        userIDField.setBounds(125, 100, 300, 25);
-        userPasswordField.setBounds(125, 150, 300, 25);
+        logInLabel.setBounds(150, 150, 100, 40);
+        logInLabel.setFont(new Font(null, Font.PLAIN, 30));
 
-        loginButton.setBounds(125, 200, 100, 25);
+        userIDField.setBounds(60, 300, 280, 33);
+        userPasswordField.setBounds(60, 400, 280, 33);
+
+        loginButton.setBounds(150, 530, 100, 25);
         loginButton.setFocusable(false); // optional
         loginButton.addActionListener(this);
 
-        resetButton.setBounds(225, 200, 100, 25);
-        resetButton.setFocusable(false); // optional
-        resetButton.addActionListener(this);
-
-        signupButton.setBounds(325, 200, 100, 25);
+        signupButton.setBounds(150, 570, 100, 25);
         signupButton.setFocusable(false); // optional
         signupButton.addActionListener(this);
 
         this.add(userIDLabel);
         this.add(userPasswordLabel);
         this.add(messageLabel);
+        this.add(logInLabel);
         this.add(userIDField);
         this.add(userPasswordField);
         this.add(loginButton);
-        this.add(resetButton);
         this.add(signupButton);
 
     }
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == resetButton) {
-            userIDField.setText("");
-            userPasswordField.setText("");
-        }
 
         if (e.getSource() == signupButton) {
             App.loadSignupPage();
@@ -97,7 +92,8 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
                     messageLabel.setForeground(Color.green);
                     messageLabel.setText("login successful");
 
-                    // reads the IDandPasswords.txt file, stores the user's preferred store in App.preferredStoreline
+                    // reads the IDandPasswords.txt file, stores the
+                    // user's preferred store in App.preferredStoreline
                     try (BufferedReader reader = new BufferedReader(new FileReader(
                             "2IRR00_Group_Project/src/main/java/com/mycompany/irr00_group_project/Service/IDandPasswords.txt"))) {
 
@@ -122,11 +118,11 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
 
                 } else {
                     messageLabel.setForeground(Color.red);
-                    messageLabel.setText("wrong password");
+                    messageLabel.setText("Incorrect password.");
                 }
             } else {
                 messageLabel.setForeground(Color.red);
-                messageLabel.setText("username not found");
+                messageLabel.setText("Username is not found.");
             }
         }
     }
