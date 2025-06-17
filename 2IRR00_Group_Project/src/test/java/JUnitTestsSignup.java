@@ -96,9 +96,9 @@ public class JUnitTestsSignup {
         SignupUI testUI = new SignupUI() {
             @Override
             @SuppressWarnings("CallToPrintStackTrace")
-            public void addAccountToFile(String IDTxt, char[] passwordtxt) {
+            public void addAccountToFile(String usernameTxt, char[] passwordtxt) {
                 try (FileWriter fw = new FileWriter(tempFile, true)) {
-                    fw.write("\n" + IDTxt + " " + new String(passwordtxt) + " \n");
+                    fw.write("\n" + usernameTxt + " " + new String(passwordtxt) + " \n");
                 } catch (IOException e) {
                     e.printStackTrace();
                 }
