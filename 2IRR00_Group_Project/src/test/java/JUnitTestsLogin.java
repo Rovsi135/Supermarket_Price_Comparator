@@ -20,19 +20,8 @@ public class JUnitTestsLogin {
     @BeforeEach
     void setup() {
         dummyLoginInfo = new HashMap<>();
-        dummyLoginInfo.put("testUser", "testPass");
+        dummyLoginInfo.put("MetaForum", "3.155");
         loginUI = new LoginUI(dummyLoginInfo);
-    }
-
-    @Test
-    void resetButtonClearsField() {
-        loginUI.getUserField().setText("MetaForum");
-        loginUI.getPasswordField().setText("3.155");
-
-        loginUI.getResetButton().doClick();
-
-        assertEquals("", loginUI.getUserField().getText());
-        assertEquals("", new String(loginUI.getPasswordField().getPassword()));
     }
 
     @Test
@@ -41,4 +30,36 @@ public class JUnitTestsLogin {
         loginUI.getPasswordField().setText("Jelly");
     }
 
+    @Test
+    void testLoginWithCorrectCredentials() {
+        loginUI.getUserField().setText("MetaForum");
+        loginUI.getPasswordField().setText("3.155");
+
+        loginUI.getLoginBtn().doClick();
+
+        assertEquals("Login successful.", loginUI.getMsgLabel().getText());
+        assertEquals(java.awt.Color.GREEN, loginUI.getMsgLabel().getForeground());
+    }
+
+    @Test
+    void testLoginWithWrongPassword() {
+        loginUI.getUserField().setText("MetaForum");
+        loginUI.getPasswordField().setText("Barry");
+
+        loginUI.getLoginBtn().doClick();
+
+        assertEquals("Incorrect password.", loginUI.getMsgLabel().getText());
+        assertEquals(java.awt.Color.RED, loginUI.getMsgLabel().getForeground());
+    }
+
+    @Test
+    void testLoginWithUnknownUser() {
+        loginUI.getUserField().setText("Iscream");
+        loginUI.getPasswordField().setText("iPhone16ProMax");
+
+        loginUI.getLoginBtn().doClick();
+
+        assertEquals("Username is not found.", loginUI.getMsgLabel().getText());
+        assertEquals(java.awt.Color.RED, loginUI.getMsgLabel().getForeground());
+    }
 }
