@@ -4,8 +4,6 @@
 
 package com.mycompany.irr00_group_project;
 
-import java.util.HashMap;
-import java.util.LinkedHashSet;
 import java.util.Map;
 import java.util.Set;
 
@@ -34,33 +32,7 @@ public class App {
     public static void main(String[] args) {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
-        // 1) Prepare a realistic set of stores (LinkedHashSet to preserve order)
-        Set<StoreType> stores = new LinkedHashSet<>();
-        stores.add(StoreType.AH);
-        stores.add(StoreType.JUMBO);
-        stores.add(StoreType.PLUS);
-
-        // 2) Sample grocery list: name → quantity
-        Map<String, Integer> sampleList = new HashMap<>();
-        sampleList.put("Milk", 2);
-        sampleList.put("Eggs", 999);
-        sampleList.put("Cola", 1);
-
-        // 3) Wire real repository & engine
-        ItemRepository repo = new DatabaseAccessor();
-        PriceComparisonEngine engine = new PriceComparisonEngine(repo);
-
-        // 4) Instantiate your UI
-        GroceryOutputUI ui = new GroceryOutputUI(stores, sampleList, repo, engine);
-
-        // 5) Put it in a frame and show
-        JFrame frame = new JFrame("GroceryOutputUI Test");
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.setResizable(false);
-        frame.getContentPane().add(ui);
-        frame.pack();
-        frame.setLocationRelativeTo(null);
-        frame.setVisible(true);
+        loadGroceryListPage();
     }
 
     public static void loadLoginPage() {

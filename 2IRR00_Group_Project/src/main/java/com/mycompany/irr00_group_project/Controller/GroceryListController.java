@@ -130,9 +130,9 @@ public class GroceryListController {
         return e -> {
             // Get selected store types
             Set<StoreType> selectedStores = checkboxes.entrySet().stream()
-                .filter(entry -> entry.getValue().isSelected())
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toSet());
+                    .filter(entry -> entry.getValue().isSelected())
+                    .map(Map.Entry::getKey)
+                    .collect(Collectors.toSet());
 
             // Build the grocery list from the table
             Map<String, Integer> groceryList = new HashMap<>();
@@ -147,7 +147,10 @@ public class GroceryListController {
             // PriceComparisonEngine engine = new PriceComparisonEngine();
             // engine.comparePrices(groceryList, selectedStores);
 
-            JOptionPane.showMessageDialog(parent, "Data passed to price comparison.");
+            if (selectedStores.isEmpty()) {
+                JOptionPane.showMessageDialog(parent, "Please select stores.");
+                return;
+            }
 
             App.loadGroceryOutput(selectedStores, groceryList);
         };
