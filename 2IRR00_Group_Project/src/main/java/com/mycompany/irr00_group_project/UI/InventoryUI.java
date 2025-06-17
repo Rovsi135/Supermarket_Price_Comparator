@@ -39,7 +39,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
     public InventoryUI() {
 
-        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg1.PNG");
+        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg3.PNG");
 
         screenWidth = 400;
         screenHeight = 750;
@@ -142,7 +142,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
                 Date selectedDate = (Date) dateSpinner.getValue();
 
-                // Convert java.util.Date to java.time.LocalDate for access to date comparison methods
+                // Convert java.util.Date to java.time.LocalDate
+                // for access to date comparison methods
                 
                 LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
                 LocalDate today = LocalDate.now();
@@ -155,7 +156,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
                         found = true;
                         foundLine = i;
 
-                        // If item exists, increase quantity by 1 (Max 99) instead of adding a new row if the exp dates are equal
+                        // If item exists, increase quantity by 1 (Max 99) 
+                        // instead of adding a new row if the exp dates are equal
                         // If not, don't increase quantity, add a new row later
 
                         // Compare expiration dates of existing and new item
@@ -173,7 +175,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
                 
 
                 // "Near expiry" if expiration date is closer than 5 days
-                boolean isNearExpiry = !expDate.isBefore(today) && !expDate.isAfter(today.plusDays(5)); // TODO: show if it has already expired
+                boolean isNearExpiry = !expDate.isBefore(today) 
+                    && !expDate.isAfter(today.plusDays(5)); // TODO: show if it has already expired
 
                 if (!found || differentDates) {
                     tableModel.addRow(new Object[]{ itemName, 1, expDate, isNearExpiry }); 
