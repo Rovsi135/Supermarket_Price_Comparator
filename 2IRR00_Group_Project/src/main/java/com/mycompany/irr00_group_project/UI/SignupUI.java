@@ -15,6 +15,11 @@ import javax.swing.JTextField;
 
 import com.mycompany.irr00_group_project.App;
 
+/**
+ * Represents the Sign Up screen UI, allowing users to create a new account.
+ * Contains fields for username, password, and confirm password input, as well
+ * as buttons to sign up or return to the login screen.
+ */
 public class SignupUI extends BackgroundPanel implements ActionListener {
 
     private RoundedButton backBtn = new RoundedButton("Login", "#004e54", "#f3fffb");
@@ -23,18 +28,20 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
     private JTextField usernameFld = new JTextField();
     private JPasswordField passwordFld = new JPasswordField();
     private JPasswordField confirmPasswordFld = new JPasswordField();
-    
+
     private JLabel titleLabel = new JLabel("Create Account");
     private JLabel outputLbl = new JLabel();
 
-
+    /**
+     * Constructs the Sign Up UI with styled text fields, labels, and buttons.
+     * Adds event listeners for interaction.
+     */
     public SignupUI() {
 
         super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
 
         this.setPreferredSize(new Dimension(400, 750));
-        // this.setFocusable(true);
-        // this.setVisible(true);
+
         this.setLayout(null);
         this.setOpaque(false);
 
@@ -96,8 +103,8 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
         field.setForeground(Color.decode("#002C36"));
         field.setBackground(Color.WHITE);
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Color.decode("#e6e6e6"), 2, true), 
-            BorderFactory.createEmptyBorder(5, 10, 5, 10)));
+                BorderFactory.createLineBorder(Color.decode("#e6e6e6"), 2, true),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)));
         add(field);
     }
 
@@ -141,8 +148,8 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
 
             } else {
 
-                outputLbl.setText("<html>This username already exists" 
-                    + " or your passwords don't match.</html>");
+                outputLbl.setText("<html>This username already exists"
+                        + " or your passwords don't match.</html>");
 
             }
             // write new account to the txt file
@@ -151,6 +158,13 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
 
     }
 
+    /**
+     * Writes the new account's username and password to the IDandPasswords.txt
+     * file.
+     *
+     * @param usernameTxt the entered username
+     * @param passwordtxt the entered password (as char array)
+     */
     public void addAccountToFile(String usernameTxt, char[] passwordtxt) {
 
         try (FileWriter fw = new FileWriter(
@@ -164,6 +178,14 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
         }
     }
 
+    /**
+     * Compares the password and confirmation fields for exact match, length, and
+     * non-space content.
+     *
+     * @param password   the entered password
+     * @param cfPassword the confirmation password
+     * @return true if they match and contain no spaces; false otherwise
+     */
     public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {
 
         if (password.length == 0 || cfPassword.length == 0) {
@@ -184,6 +206,12 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
         return true;
     }
 
+    /**
+     * Checks whether the given username is not already used in the system.
+     *
+     * @param usernameTxt the username to validate
+     * @return true if it's a new username; false if it already exists
+     */
     public boolean checkNewID(String usernameTxt) {
         if (usernameTxt.length() == 0) {
             return false;
