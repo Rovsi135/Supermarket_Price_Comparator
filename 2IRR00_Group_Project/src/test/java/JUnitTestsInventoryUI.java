@@ -1,10 +1,14 @@
+import java.io.BufferedReader;
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
 import java.time.LocalDate;
-import java.util.Map;
 
-import javax.swing.SwingUtilities;
+
 import javax.swing.table.DefaultTableModel;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -115,5 +119,39 @@ public class JUnitTestsInventoryUI {
             assertEquals("Milk", model.getValueAt(1, 0)); 
             assertEquals(1, model.getValueAt(0, 1));
             assertEquals(1, model.getValueAt(1, 1));
+        }
+
+    
+    @Test
+        public void testAddItemToFileCreatesCorrectContent() throws IOException {
+
+            File tempFile = File.createTempFile("InventoryTest", ".txt");
+            tempFile.deleteOnExit();
+            String filePath = tempFile.getPath();
+
+            // Add test data
+            inventoryUI.addItemToFile("Corn", 5, filePath);
+            inventoryUI.addItemToFile("Ketchup", 99, filePath);
+
+            try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
+                String line;
+
+                // Check lines added to temporary file
+                line = reader.readLine();
+                String[] parts = line.split(",", -1);
+                assertEquals("Corn", parts[0]);
+                assertEquals(5, parts[1]);
+                assertEquals(LocalDate.now(), parts[2]);
+                assertEquals("ENTER EXPIRATION DATE", parts[3]);
+
+                line = reader.readLine();
+                parts = line.split(",", -1);
+                assertEquals("Ketchup", parts[0]);
+                assertEquals(99, parts[1]);
+                assertEquals(LocalDate.now(), parts[2]);
+                assertEquals("ENTER EXPIRATION DATE", parts[3]);
+                } catch (IOException e) {
+                    e.printStackTrace();
+                }
         }
 }

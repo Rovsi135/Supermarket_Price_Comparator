@@ -2,14 +2,12 @@ package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Color;
 import java.awt.Dimension;
-import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 
-import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -73,11 +71,11 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
         // Action listener that saves any changes in the table to Inventory.txt
         tableModel.addTableModelListener(e -> {
-            if(!loading) saveToFile(); });
+            if(!loading) saveToFile("2IRR00_Group_Project/data/Inventory.txt"); });
 
         jtable = new JTable(tableModel);
 
-        loadFromFile();
+        loadFromFile("2IRR00_Group_Project/data/Inventory.txt");
         
         // Add buttons to GUI
         add(signOutButton);
@@ -115,6 +113,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         TableColumn quantityColumn = jtable.getColumnModel().getColumn(1);
         quantityColumn.setPreferredWidth(134);
         quantityColumn.setMinWidth(134);
+        
 
         TableColumn expirationDateColumn = jtable.getColumnModel().getColumn(2);
         expirationDateColumn.setPreferredWidth(96);
@@ -218,9 +217,9 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     /**
      * Load saved table data from Inventory.txt, every line there is a row on the table.
      */
-    private void loadFromFile() {
+    private void loadFromFile(String relFilePath) {
         loading = true;
-        try (BufferedReader reader = new BufferedReader(new FileReader("C:\\Users\\Alper\\Desktop\\Software_dev\\2irr00-2025-group-assignment-ga-2irr00-group-25\\2IRR00_Group_Project\\data\\Inventory.txt"))) {
+        try (BufferedReader reader = new BufferedReader(new FileReader(relFilePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 // Split different columns' data with commas
@@ -241,9 +240,9 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         loading = false;
     }
 
-    private void saveToFile() {
+    private void saveToFile(String relFilePath) {
         // Overrite all in ınventory.txt every time this is called
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("C:\\Users\\Alper\\Desktop\\Software_dev\\2irr00-2025-group-assignment-ga-2irr00-group-25\\2IRR00_Group_Project\\data\\Inventory.txt"))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
             // Iterate through the rows of the table and write a new text line in Inventory.txt for each
             for (int i = 0; i < tableModel.getRowCount(); i++) {
                 String itemName = tableModel.getValueAt(i, 0).toString();
@@ -258,8 +257,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         }
     }
 
-    public void addItemToFile(String itemName, int quantity) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter("C:\\Users\\Alper\\Desktop\\Software_dev\\2irr00-2025-group-assignment-ga-2irr00-group-25\\2IRR00_Group_Project\\data\\Inventory.txt"))) {
+    public void addItemToFile(String itemName, int quantity, String relFilePath) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
             // Allows adding a row to pantry from outside InventoryUI
             // Use today as a placeholder expiration date since groceryList doesnt have exp dates
             writer.write(itemName + "," + quantity + "," + LocalDate.now() + "," + "ENTER EXPIRATION DATE");
