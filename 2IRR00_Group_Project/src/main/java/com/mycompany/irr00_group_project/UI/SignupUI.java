@@ -78,12 +78,12 @@ public class SignupUI extends JPanel implements ActionListener {
 
             if (passwordFld.getPassword().length == 0) {
                 // TODO: instead of Sout, output this in a textField
-                outputLbl.setText("Pleas enter a password");
+                outputLbl.setText("Please enter a password");
                 return;
             }
 
             if (IDFld.getText().isBlank()) {
-                outputLbl.setText("Pleas enter a valid ID");
+                outputLbl.setText("Please enter a valid ID");
                 return;
             }
 
@@ -132,6 +132,10 @@ public class SignupUI extends JPanel implements ActionListener {
 
     public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {
 
+        if (password.length == 0 || cfPassword.length == 0) {
+            return false;
+        }
+
         if (password.length != cfPassword.length) {
             return false;
         }
@@ -147,6 +151,9 @@ public class SignupUI extends JPanel implements ActionListener {
     }
 
     public boolean checkNewID(String IDTxt) {
+        if (IDTxt.length() == 0) {
+            return false;
+        }
         return !App.idAndPasswords.getLoginInfo().containsKey(IDTxt);
     }
 
