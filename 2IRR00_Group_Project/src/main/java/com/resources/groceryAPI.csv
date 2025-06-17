@@ -16,3 +16,6 @@ Banana,1kg,2.25,2.25,2.65
 Watermelon,1 piece,6.99,5.49,6.99
 Potato,1kg,1.65,1.65,1.65
 Test,test,1,x,x
+ahCheapest,9,1,9,9
+jumboCheapest,9,9,9,1
+plusCheapest,9,9,1,9

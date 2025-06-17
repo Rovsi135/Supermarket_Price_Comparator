@@ -1,4 +1,3 @@
-// Step 1: QuantityCellRenderer.java
 package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Component;
@@ -11,8 +10,17 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.TableCellRenderer;
 
-//this class is for visual only
-
+/**
+ * Visual-only cell renderer for displaying quantity controls in a JTable cell.
+ *
+ * This renderer shows a quantity value flanked by minus ("-"), plus ("+"), and
+ * delete ("x") buttons to create a consistent UI appearance with
+ * {@link QuantityCellEditor},
+ * but without allowing user interaction. The buttons here are purely
+ * decorative.
+ *
+ * Implements {@link TableCellRenderer} to define how the cell is rendered.
+ */
 public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
 
     // these components are there to show and visualize, but they are not actually
@@ -22,9 +30,11 @@ public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
     private final JButton plus = new JButton("+");
     private final JButton delete = new JButton("x");
 
-    // this is the constructor
-    // ensures that the buttons and quantity appear side by side
-    // setOpaque is for background
+    /**
+     * Constructs the QuantityCellRenderer with layout and visual elements.
+     * Components are arranged horizontally with spacing, and the panel is set to be
+     * opaque.
+     */
     public QuantityCellRenderer() {
         setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
         add(minus);
@@ -51,3 +61,4 @@ public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
         return this;
     }
 }
+

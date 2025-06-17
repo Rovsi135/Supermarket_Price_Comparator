@@ -18,6 +18,7 @@ public class PriceComparisonEngine {
 
     public PriceComparisonEngine(ItemRepository repo) {
         this.repo = repo;
+        this.allItemsByName = repo.getAllItemsByName();
     }
 
     public Map<StoreType, Map<Item, Integer>> distributeAmongStores(Set<StoreType> preferredStores,

@@ -10,103 +10,127 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.util.HashMap;
 
-import javax.swing.JButton;
-import javax.swing.JPanel;
+import javax.swing.BorderFactory;
 import javax.swing.JLabel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 import com.mycompany.irr00_group_project.App;
 
-public class LoginUI extends JPanel implements ActionListener {
+public class LoginUI extends BackgroundPanel implements ActionListener {
 
-    JButton loginButton = new JButton("Login");
-    JButton resetButton = new JButton("Reset");
-    JButton signupButton = new JButton("SignUp");
-    JTextField userIDField = new JTextField();
-    JPasswordField userPasswordField = new JPasswordField();
+    private RoundedButton loginBtn = new RoundedButton("Login", "#004e54", "#f3fffb");
+    private RoundedButton signupBtn = new RoundedButton("Sign Up", "#004e54", "#f3fffb");
 
-    JLabel userIDLabel = new JLabel("userID:");
-    JLabel userPasswordLabel = new JLabel("password:");
-    JLabel messageLabel = new JLabel();
+    private JTextField usernameFld = new JTextField();
+    private JPasswordField passwordFld = new JPasswordField();
+    
+    private JLabel titleLabel = new JLabel("Login");
+    private JLabel messageLabel = new JLabel();
 
     HashMap<String, String> logininfo = new HashMap<String, String>();
 
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
-
+        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
+    
         // FIXME: The preffered size is hardcoded.
+        // this.setBackground(Color.WHITE);
         this.setPreferredSize(new Dimension(400, 750));
-        // size 400 750
-        this.setBackground(Color.WHITE);
-        this.setFocusable(true);
-        this.setVisible(true);
+        // this.setFocusable(true);
+        // this.setVisible(true);
         this.setLayout(null);
+        this.setOpaque(false);
 
         logininfo = loginInfoOriginal;
 
-        userIDLabel.setBounds(50, 100, 75, 25);
-        userPasswordLabel.setBounds(50, 150, 75, 25);
+        Font customFont = RoundedButton.customFont().deriveFont(Font.BOLD, 18f);
+        Font fieldFont = RoundedButton.customFont().deriveFont(Font.PLAIN, 14f);
 
-        messageLabel.setBounds(125, 250, 250, 350);
-        messageLabel.setFont(new Font(null, Font.ITALIC, 25));
+        //Title
+        titleLabel.setFont(customFont.deriveFont(23.6f));
+        titleLabel.setForeground(Color.decode("#002C36"));
+        titleLabel.setBounds(150, 180, 100, 30);
+        add(titleLabel);
 
-        userIDField.setBounds(125, 100, 300, 25);
-        userPasswordField.setBounds(125, 150, 300, 25);
+        //Fields
+        createLabel("Username:", 240);
+        usernameFld.setBounds(50, 270, 295, 35);
+        textField(usernameFld, fieldFont);
 
-        loginButton.setBounds(125, 200, 100, 25);
-        loginButton.setFocusable(false); // optional
-        loginButton.addActionListener(this);
+        createLabel("Password:", 320);
+        passwordFld.setBounds(50, 350, 295, 35);
+        textField(passwordFld, fieldFont);
 
-        resetButton.setBounds(225, 200, 100, 25);
-        resetButton.setFocusable(false); // optional
-        resetButton.addActionListener(this);
+        // Buttons
+        loginBtn.setBounds(50, 460, 295, 40);
+        loginBtn.setFont(fieldFont);
 
-        signupButton.setBounds(325, 200, 100, 25);
-        signupButton.setFocusable(false); // optional
-        signupButton.addActionListener(this);
+        signupBtn.setBounds(50, 510, 295, 40);
+        signupBtn.setFont(fieldFont);
 
-        this.add(userIDLabel);
-        this.add(userPasswordLabel);
-        this.add(messageLabel);
-        this.add(userIDField);
-        this.add(userPasswordField);
-        this.add(loginButton);
-        this.add(resetButton);
-        this.add(signupButton);
+        loginBtn.addActionListener(this);
+        signupBtn.addActionListener(this);
 
+        add(loginBtn);
+        add(signupBtn);
+
+        //Message
+        messageLabel.setBounds(50, 400, 300, 30);
+        messageLabel.setFont(fieldFont);
+        messageLabel.setForeground(Color.RED);
+        add(messageLabel);
     }
+
+    private void createLabel(String text, int y) {
+        JLabel label = new JLabel(text);
+        label.setBounds(50, y, 260, 25);
+        label.setFont(RoundedButton.customFont().deriveFont(Font.PLAIN, 15f));
+        label.setForeground(Color.decode("#002C36"));
+        add(label);
+    }
+
+    private void textField(JTextField field, Font font) {
+        
+        field.setFont(font);
+        field.setForeground(Color.decode("#002C36"));
+        field.setBackground(Color.WHITE);
+        field.setBorder(BorderFactory.createCompoundBorder(
+            BorderFactory.createLineBorder(Color.decode("#e6e6e6"), 2, true), 
+            BorderFactory.createEmptyBorder(5, 10, 5, 10)));
+        add(field);
+    }
+
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == resetButton) {
-            userIDField.setText("");
-            userPasswordField.setText("");
-        }
 
-        if (e.getSource() == signupButton) {
+        if (e.getSource() == signupBtn) {
             App.loadSignupPage();
         }
 
-        if (e.getSource() == loginButton) {
+        if (e.getSource() == loginBtn) {
 
             // check the credentials using the logininfo map, proceed if correct
-            String userID = userIDField.getText();
-            String password = String.valueOf(userPasswordField.getPassword());
+            String userID = usernameFld.getText();
+            String password = String.valueOf(passwordFld.getPassword());
 
             if (logininfo.containsKey(userID)) {
                 if (logininfo.get(userID).equals(password)) {
-                    messageLabel.setForeground(Color.green);
-                    messageLabel.setText("login successful");
+                    messageLabel.setForeground(new Color(0, 128, 0));
+                    messageLabel.setText("Login successful.");
 
-                    // reads the IDandPasswords.txt file and stores the user's preferred store in App.preferredStoreline
+                    // reads the IDandPasswords.txt file, stores the
+                    // user's preferred store in App.preferredStoreline
                     try (BufferedReader reader = new BufferedReader(new FileReader(
                             "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
-                                
 
                         String line;
                         while ((line = reader.readLine()) != null) {
                             String[] parts = line.split(" ");
-                            if (parts.length >= 2 && parts[0].equals(userID) && parts[1].equals(password)) {
+                            if (parts.length >= 2
+                                && parts[0].equals(userID)
+                                && parts[1].equals(password)) {
+
                                 if (parts.length == 3 && !parts[2].isBlank()) {
                                     App.preferredStoreLine = parts[2]; // example: "JUMBO,AH"
                                 } else {
@@ -124,11 +148,11 @@ public class LoginUI extends JPanel implements ActionListener {
 
                 } else {
                     messageLabel.setForeground(Color.red);
-                    messageLabel.setText("wrong password");
+                    messageLabel.setText("Incorrect password.");
                 }
             } else {
                 messageLabel.setForeground(Color.red);
-                messageLabel.setText("username not found");
+                messageLabel.setText("Username is not found.");
             }
         }
     }
