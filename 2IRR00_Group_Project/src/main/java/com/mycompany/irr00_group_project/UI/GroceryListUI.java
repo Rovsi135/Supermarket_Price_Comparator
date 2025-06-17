@@ -1,15 +1,26 @@
 package com.mycompany.irr00_group_project.UI;
 
 import java.awt.BorderLayout;
-import java.awt.Color;
 import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.util.*;
+import java.util.HashMap;
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Set;
 
-import javax.swing.*;
+import javax.swing.BorderFactory;
+import javax.swing.Box;
+import javax.swing.BoxLayout;
+import javax.swing.JCheckBox;
+import javax.swing.JComboBox;
+import javax.swing.JLabel;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.JScrollPane;
+import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 import com.mycompany.irr00_group_project.App;
@@ -39,7 +50,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(400, 750));
         setOpaque(false);
-        
+
         // Add homebar menu
         HomeBar homeBar = new HomeBar();
         add(homeBar, BorderLayout.SOUTH);
@@ -55,8 +66,8 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         // read grocery list from csv logic
         Set<String> groceryItemsSet = GroceryListController
                 .loadUniqueProductNames(
-                    "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\groceryAPI.csv");
-       
+                        "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\groceryAPI.csv");
+
         // Add the method for item drop down menu
         setupItemDropdownMenu(groceryItemsSet);
 
@@ -82,9 +93,9 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
 
     }
 
-    /** 
-    * Method for creating the store section of the UI panel.
-    */ 
+    /**
+     * Method for creating the store section of the UI panel.
+     */
     private void setupStoreSelector() {
 
         // Select stores title text
@@ -144,9 +155,10 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
 
         // Save store preferences button
         RoundedButton saveStores = new RoundedButton(
-            "Save your store preferences", "#6cceac", "#002c36");
-        
-        saveStores.addActionListener(GroceryListController.savePreferredStoresAction(storeCheckboxes, this));
+                "Save your store preferences", "#6cceac", "#002c36");
+
+        saveStores.addActionListener(GroceryListController.savePreferredStoresAction(
+                storeCheckboxes, this));
 
         saveStores.setForeground(new java.awt.Color(0, 44, 54));
         saveStores.setPreferredSize(new Dimension(240, 30));
@@ -202,12 +214,12 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         });
 
         RoundedButton calculateButton = new RoundedButton("Calculate", "#6cceac", "#002c36");
-                // calculate button
+        // calculate button
         calculateButton.addActionListener(
                 GroceryListController.savePreferredStoresForAlgorithm(
                         storeCheckboxes, groceryTable, this));
 
-// Size and alignment for dropdown menu
+        // Size and alignment for dropdown menu
         JPanel dropdownRow = new JPanel();
         dropdownRow.setLayout(new BoxLayout(dropdownRow, BoxLayout.X_AXIS));
         dropdownRow.setOpaque(false);
@@ -218,7 +230,6 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         checkboxPanel.add(Box.createVerticalStrut(15));
         checkboxPanel.add(dropdownRow);
     }
-
 
     /**
      * Method to convert the grocery list to HashMap such that the algorithm can
