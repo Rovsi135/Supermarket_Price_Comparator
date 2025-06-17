@@ -19,10 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
 import com.mycompany.irr00_group_project.App;
-import com.mycompany.irr00_group_project.Model.Item;
 import com.mycompany.irr00_group_project.Model.StoreType;
-import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
-import com.mycompany.irr00_group_project.Service.ItemRepository;
 
 /**
  * Controller class for managing grocery list functionality in the UI.
@@ -172,9 +169,9 @@ public class GroceryListController {
         return e -> {
             // Get selected store types
             Set<StoreType> selectedStores = checkboxes.entrySet().stream()
-                    .filter(entry -> entry.getValue().isSelected())
-                    .map(Map.Entry::getKey)
-                    .collect(Collectors.toSet());
+                        .filter(entry -> entry.getValue().isSelected())
+                        .map(Map.Entry::getKey)
+                        .collect(Collectors.toSet());
 
             // Build the grocery list from the table
             Map<String, Integer> groceryList = new HashMap<>();
@@ -189,14 +186,12 @@ public class GroceryListController {
             // PriceComparisonEngine engine = new PriceComparisonEngine();
             // engine.comparePrices(groceryList, selectedStores);
 
-            JOptionPane.showMessageDialog(parent, "Data passed to price comparison.");
+            if (selectedStores.isEmpty()) {
+                JOptionPane.showMessageDialog(parent, "Please select stores.");
+                return;
+            }
 
-            ItemRepository repo = new DatabaseAccessor();
-            PriceComparisonEngine engine = new PriceComparisonEngine(repo);
-            Map<StoreType, Map<Item, Integer>> byStore = engine.distributeAmongStores(
-                    selectedStores, groceryList);
-
-            App.loadGroceryOutput(byStore);
+            App.loadGroceryOutput(selectedStores, groceryList);
         };
     }
 

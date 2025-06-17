@@ -5,13 +5,15 @@
 package com.mycompany.irr00_group_project;
 
 import java.util.Map;
+import java.util.Set;
 
 import javax.swing.JFrame;
 
-import com.mycompany.irr00_group_project.Model.Item;
+import com.mycompany.irr00_group_project.Controller.PriceComparisonEngine;
 import com.mycompany.irr00_group_project.Model.StoreType;
 import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
+import com.mycompany.irr00_group_project.Service.ItemRepository;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.GroceryOutputUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
@@ -30,9 +32,7 @@ public class App {
     public static void main(String[] args) {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
-        loadLoginPage();
-        DatabaseAccessor db = new DatabaseAccessor();
-        db.printGroceryItems();
+        loadGroceryListPage();
     }
 
     /**
@@ -90,12 +90,11 @@ public class App {
         frame.setVisible(true);
     }
 
-    /**
-     * Makes sure the output page is loaded for grocery list once the calculate button is pressed.
-     * @param byStore
-     */
-    public static void loadGroceryOutput(Map<StoreType, Map<Item, Integer>> byStore) {
-        GroceryOutputUI groceryOutputPage = new GroceryOutputUI(byStore);
+    public static void loadGroceryOutput(Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList) {
+        ItemRepository itemRepo = new DatabaseAccessor();
+        PriceComparisonEngine compEngine = new PriceComparisonEngine(itemRepo);
+        GroceryOutputUI groceryOutputPage = new GroceryOutputUI(
+                selectedStores, selectedGroceryList, itemRepo, compEngine);
         frame.getContentPane().removeAll();
         frame.add(groceryOutputPage);
         frame.pack();
