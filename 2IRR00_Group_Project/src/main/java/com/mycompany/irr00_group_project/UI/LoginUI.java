@@ -122,8 +122,7 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
                     // reads the IDandPasswords.txt file, stores the
                     // user's preferred store in App.preferredStoreline
                     try (BufferedReader reader = new BufferedReader(new FileReader(
-                            "2IRR00_Group_Project/src/main/java/com/mycompany/" 
-                            + "irr00_group_project/Service/IDandPasswords.txt"))) {
+                            "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
 
                         String line;
                         while ((line = reader.readLine()) != null) {
