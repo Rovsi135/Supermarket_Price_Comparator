@@ -154,8 +154,7 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
     public void addAccountToFile(String usernameTxt, char[] passwordtxt) {
 
         try (FileWriter fw = new FileWriter(
-                "2IRR00_Group_Project/src/main/java/com/mycompany/" 
-                + "irr00_group_project/Service/IDandPasswords.txt", true)) {
+                "2IRR00_Group_Project/data/IDandPasswords.txt", true)) {
             // added an empty third field, reserved for the preferred stores setting
             fw.write("\n" + usernameTxt + " " + new String(passwordtxt) + " \n");
 
