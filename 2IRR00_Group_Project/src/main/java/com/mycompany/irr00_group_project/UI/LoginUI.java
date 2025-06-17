@@ -132,4 +132,16 @@ public class LoginUI extends JPanel implements ActionListener {
             }
         }
     }
+
+    public JTextField getUserField() {
+        return userIDField;
+    }
+
+    public JPasswordField getPasswordField() {
+        return userPasswordField;
+    }
+
+    public JButton getResetButton() {
+        return resetButton;
+    }
 }
