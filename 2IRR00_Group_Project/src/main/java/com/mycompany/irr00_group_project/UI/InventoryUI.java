@@ -2,6 +2,7 @@ package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
@@ -22,23 +23,34 @@ import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 
 import com.mycompany.irr00_group_project.App;
+import com.mycompany.irr00_group_project.Model.HomeBar;
 
-public class InventoryUI extends JPanel implements ActionListener {
+public class InventoryUI extends BackgroundPanel implements ActionListener {
 
     private int screenWidth;
     private int screenHeight;
-
-    private JButton signOutButton = new JButton(); // To go to login page
-    private JButton addItemButton = new JButton();
+    
+    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54", "#f3fffb"); 
+    private RoundedButton addItemButton = new RoundedButton("Add Item", "#004e54", "#f3fffb");
 
     private JTable jtable;
     private DefaultTableModel tableModel;
 
     public InventoryUI() {
-        setPreferredSize(new Dimension(768, 576));
+
+        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg3.PNG");
+
+        screenWidth = 400;
+        screenHeight = 750;
+
+        setPreferredSize(new Dimension(screenWidth, screenHeight));
         setBackground(Color.WHITE);
         setFocusable(true); // Only needed if keyboard inputs are going to be used
         setLayout(null);
+
+        HomeBar homeBar = new HomeBar();
+        homeBar.setBounds(0, 700, 400, 60);
+        add(homeBar);
 
         // Table column names
         String[] columnNames = { "Item", "Quantity", "Expiration Date", "Near Expiry" };
@@ -50,20 +62,7 @@ public class InventoryUI extends JPanel implements ActionListener {
         };
 
         jtable = new JTable(tableModel);
-
-        // Create a center-aligned cell renderer
-        DefaultTableCellRenderer centerRenderer = new DefaultTableCellRenderer();
-        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
-
-        // Center-align all columns except for quantity
-        // For some reason doesn't work inside setComponents()
-        jtable.getColumnModel().getColumn(0).setCellRenderer(centerRenderer);
-        jtable.getColumnModel().getColumn(2).setCellRenderer(centerRenderer);
-        jtable.getColumnModel().getColumn(3).setCellRenderer(centerRenderer);
-
-        screenWidth = 768;
-        screenHeight = 576;
-
+        
         // Add buttons to GUI
         add(signOutButton);
         add(addItemButton);
@@ -71,14 +70,16 @@ public class InventoryUI extends JPanel implements ActionListener {
         // Set components after screenWidth and screenHeight are defined
         setComponents();
 
-        addItemButton.addActionListener(e -> showAddItemDialog());
-        signOutButton.addActionListener(e -> App.loadLoginPage());
+        addItemButton.addActionListener(e -> {
+            showAddItemDialog(); });
+
+        signOutButton.addActionListener(this);
     }
 
     private void setComponents() {
 
         // JTable
-        jtable.setPreferredScrollableViewportSize(new Dimension(400, 400));
+        jtable.setPreferredScrollableViewportSize(new Dimension(360, 300));
         jtable.setFillsViewportHeight(true);
 
         // Create and render add/subtract/delete buttons for items
@@ -100,18 +101,18 @@ public class InventoryUI extends JPanel implements ActionListener {
 
         // Wrap jtable in JScrollPane
         JScrollPane scrollPane = new JScrollPane(jtable);
-        scrollPane.setBounds(50, 100, 400, 300); // Adjust as needed
+        scrollPane.setBounds(20, 80, 360, 300); // Adjust as needed
         add(scrollPane);
 
+
         // signOutButton
-        signOutButton.setBounds(screenWidth / 3, 0, screenWidth / 4, screenHeight / 7);
-        signOutButton.setText("Sign Out");
+        signOutButton.setBounds(280, 20, 100, 35); // Top right position
         signOutButton.setVisible(true);
 
-        // addItemButton
-        addItemButton.setBounds(500, 100, 120, 30);
-        addItemButton.setText("Add Item");
-        addItemButton.setVisible(true);
+        //addItemButton
+        addItemButton.setBounds(120, 400, 160, 40);
+        //addItemButton.setText("Add Item");
+        addItemButton.setVisible(true);    
     }
 
     // Create popup menu asking for item name and expiration date
@@ -147,8 +148,9 @@ public class InventoryUI extends JPanel implements ActionListener {
 
                 Date selectedDate = (Date) dateSpinner.getValue();
 
-                // Convert java.util.Date to java.time.LocalDate for access to date comparison
-                // methods
+                // Convert java.util.Date to java.time.LocalDate
+                // for access to date comparison methods
+                
                 LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
                 LocalDate today = LocalDate.now();
 
@@ -159,8 +161,8 @@ public class InventoryUI extends JPanel implements ActionListener {
                         found = true;
                         foundLine = i;
 
-                        // If item exists, increase quantity by 1 (Max 99) instead of adding a new row
-                        // if the exp dates are equal
+                        // If item exists, increase quantity by 1 (Max 99) 
+                        // instead of adding a new row if the exp dates are equal
                         // If not, don't increase quantity, add a new row later
 
                         // Compare expiration dates of existing and new item
@@ -189,11 +191,19 @@ public class InventoryUI extends JPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-
         if (e.getSource() == signOutButton) {
-            // sign out, go back to login/signup
-            // TODO: add double check pop up: "Are you sure you want to sign out?"
-            App.loadLoginPage();
+            int choice = JOptionPane.showConfirmDialog(
+                this,
+                "Are you sure you want to sign out?",
+                "Confirm Action",
+                JOptionPane.YES_NO_OPTION,
+                JOptionPane.QUESTION_MESSAGE
+            );
+
+            if (choice == JOptionPane.YES_OPTION) {
+                App.loadLoginPage();
+            }
         }
     }
+
 }
