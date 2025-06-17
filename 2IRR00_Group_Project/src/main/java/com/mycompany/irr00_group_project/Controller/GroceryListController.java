@@ -190,6 +190,8 @@ public class GroceryListController {
                 JOptionPane.showMessageDialog(parent, "Please select stores.");
                 return;
             }
+            System.out.println(selectedStores);
+            System.out.println(groceryList);
 
             App.loadGroceryOutput(selectedStores, groceryList);
         };
