@@ -9,9 +9,7 @@ import java.io.FileWriter;
 import java.io.IOException;
 
 import javax.swing.BorderFactory;
-import javax.swing.JButton;
 import javax.swing.JLabel;
-import javax.swing.JPanel;
 import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
@@ -143,7 +141,8 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
 
             } else {
 
-                outputLbl.setText("<html>This username already exists or your passwords don't match.</html>");
+                outputLbl.setText("<html>This username already exists" 
+                    + " or your passwords don't match.</html>");
 
             }
             // write new account to the txt file
@@ -156,9 +155,7 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
 
         try (FileWriter fw = new FileWriter(
                 "2IRR00_Group_Project/src/main/java/com/mycompany/" 
-                +
-                "irr00_group_project/Service/IDandPasswords.txt",
-                true)) {
+                + "irr00_group_project/Service/IDandPasswords.txt", true)) {
             // added an empty third field, reserved for the preferred stores setting
             fw.write("\n" + usernameTxt + " " + new String(passwordtxt) + " \n");
 
@@ -166,7 +163,6 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
             e.printStackTrace();
 
         }
-
     }
 
     public boolean checkIfPasswordsMatch(char[] password, char[] cfPassword) {
