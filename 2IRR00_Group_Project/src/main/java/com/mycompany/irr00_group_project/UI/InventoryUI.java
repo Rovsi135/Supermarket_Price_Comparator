@@ -30,8 +30,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     private int screenWidth;
     private int screenHeight;
     
-    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54"); 
-    private RoundedButton addItemButton = new RoundedButton("Add Item", "#004e54");
+    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54", "#f3fffb"); 
+    private RoundedButton addItemButton = new RoundedButton("Add Item", "#004e54", "#f3fffb");
 
     private JTable jtable;
     private DefaultTableModel tableModel;

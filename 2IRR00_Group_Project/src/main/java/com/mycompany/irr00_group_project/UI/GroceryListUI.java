@@ -3,6 +3,7 @@ package com.mycompany.irr00_group_project.UI;
 import java.awt.BorderLayout;
 import java.awt.Component;
 import java.awt.Dimension;
+import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.util.ArrayList;
@@ -39,7 +40,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
     private DefaultTableModel tableModel;
     private JTable groceryTable;
 
-    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54"); 
+    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54", "#f3fffb"); 
 
     /**
      * Constructor for the preferred store layouts.
@@ -77,8 +78,9 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
 
         // Select stores text
         JLabel title = new JLabel("Select Your Preferred Stores:");
+        title.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 16f));
         title.setHorizontalAlignment(JLabel.CENTER);
-        title.setBorder(BorderFactory.createEmptyBorder(30, 0, 20, 150)); // Padding
+        title.setBorder(BorderFactory.createEmptyBorder(60, 10, 20, 120)); // Padding
         title.setForeground(new java.awt.Color(0, 78, 84));
         add(title, BorderLayout.NORTH);
 
@@ -129,9 +131,10 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
 
         }
 
-        JButton saveStores = new JButton("Save your store preferences");
+        RoundedButton saveStores = new RoundedButton("Save your store preferences", "#6cceac", "#002c36");
 
         saveStores.setForeground(new java.awt.Color(0, 44, 54));
+        saveStores.setPreferredSize(new Dimension(240, 30));
         JPanel leftAlignedSaveRow = new JPanel();
         leftAlignedSaveRow.setLayout(new BoxLayout(leftAlignedSaveRow, BoxLayout.X_AXIS));
         // leftAlignedSaveRow.setBackground(new java.awt.Color(0, 78, 84));
@@ -158,12 +161,6 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         JComboBox<String> itemDropdown = new JComboBox<>(groceryItemsSet.toArray(String[]::new));
 
         // Add to panel using a scroll pane
-        JLabel selectItems = new JLabel("Selected Items:");
-        selectItems.setForeground(new java.awt.Color(243, 255, 251));
-
-        checkboxPanel.add(selectItems);
-
-        // checkboxPanel.add(new JLabel("Selected Items:"));
 
         JScrollPane scrollPane = new JScrollPane(groceryTable);
 
@@ -207,9 +204,9 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         // dropdownRow.setBackground(new java.awt.Color(0, 78, 81));
         dropdownRow.setOpaque(false);
 
-        JButton calculateButton = new JButton("Calculate");
+        RoundedButton calculateButton = new RoundedButton("Calculate", "#6cceac", "#002c36");
         dropdownRow.add(itemDropdown);
-        dropdownRow.add(Box.createHorizontalStrut(1)); // spacing
+        dropdownRow.add(Box.createHorizontalStrut(25)); // spacing
         dropdownRow.add(calculateButton);
 
         // Add the whole row to the main panel
@@ -230,7 +227,6 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         // signOutButton
         signOutButton.setBounds(280, 20, 100, 35); // Top right position
         signOutButton.setVisible(true);
-
     }
 
     /**

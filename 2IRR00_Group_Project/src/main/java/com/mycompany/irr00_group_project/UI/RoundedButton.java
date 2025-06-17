@@ -6,14 +6,15 @@ import java.io.File;
 
 public class RoundedButton extends JButton {
     private Color backgroundColor;
-    private Color normalColor = Color.decode("#002C36");  
-    private Color hoverColor = Color.WHITE;              
+    private Color normalColor;  
+    private Color hoverColor = Color.decode("#009065");              
 
-    public RoundedButton(String text, String color) {
+    public RoundedButton(String text, String color, String textColor) {
         super(text);
 
-        
         this.backgroundColor = Color.decode(color);
+        this.normalColor = Color.decode(textColor);
+
 
         // Font (Montserrat or fallback)
         setFont(customFont().deriveFont(Font.BOLD, 13f));
@@ -47,7 +48,7 @@ public class RoundedButton extends JButton {
         g2.dispose();
     }
 
-    private static Font customFont() {
+    public static Font customFont() {
         try {
             return Font.createFont(Font.TRUETYPE_FONT, new File(
         "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\MontserratAlternates-Medium.ttf"));

@@ -24,11 +24,11 @@ public class HomeBar extends JPanel {
         // loginButton.setForeground(Color.decode("#002C36"));
         // loginButton.setPreferredSize(new Dimension(110, 30));
 
-        RoundedButton groceryButton = new RoundedButton("Groceries", "#6cceac");
+        RoundedButton groceryButton = new RoundedButton("Groceries", "#6cceac", "#002c36");
         groceryButton.setForeground(Color.decode("#002C36"));
         groceryButton.setPreferredSize(new Dimension(150, 30));
 
-        RoundedButton pantryButton = new RoundedButton("Pantry", "#6cceac");
+        RoundedButton pantryButton = new RoundedButton("Pantry", "#6cceac", "#002c36");
         pantryButton.setForeground(Color.decode("#002C36"));
         pantryButton.setPreferredSize(new Dimension(150, 30));
 
