@@ -24,7 +24,7 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
 
     private JTextField usernameFld = new JTextField();
     private JPasswordField passwordFld = new JPasswordField();
-    
+
     private JLabel titleLabel = new JLabel("Login");
     private JLabel messageLabel = new JLabel();
 
@@ -32,7 +32,7 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
 
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
         super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
-    
+
         // FIXME: The preffered size is hardcoded.
         // this.setBackground(Color.WHITE);
         this.setPreferredSize(new Dimension(400, 750));
@@ -46,13 +46,13 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
         Font customFont = RoundedButton.customFont().deriveFont(Font.BOLD, 18f);
         Font fieldFont = RoundedButton.customFont().deriveFont(Font.PLAIN, 14f);
 
-        //Title
+        // Title
         titleLabel.setFont(customFont.deriveFont(23.6f));
         titleLabel.setForeground(Color.decode("#002C36"));
         titleLabel.setBounds(150, 180, 100, 30);
         add(titleLabel);
 
-        //Fields
+        // Fields
         createLabel("Username:", 240);
         usernameFld.setBounds(50, 270, 295, 35);
         textField(usernameFld, fieldFont);
@@ -74,7 +74,7 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
         add(loginBtn);
         add(signupBtn);
 
-        //Message
+        // Message
         messageLabel.setBounds(50, 400, 300, 30);
         messageLabel.setFont(fieldFont);
         messageLabel.setForeground(Color.RED);
@@ -90,16 +90,15 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
     }
 
     private void textField(JTextField field, Font font) {
-        
+
         field.setFont(font);
         field.setForeground(Color.decode("#002C36"));
         field.setBackground(Color.WHITE);
         field.setBorder(BorderFactory.createCompoundBorder(
-            BorderFactory.createLineBorder(Color.decode("#e6e6e6"), 2, true), 
-            BorderFactory.createEmptyBorder(5, 10, 5, 10)));
+                BorderFactory.createLineBorder(Color.decode("#e6e6e6"), 2, true),
+                BorderFactory.createEmptyBorder(5, 10, 5, 10)));
         add(field);
     }
-
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -128,8 +127,8 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
                         while ((line = reader.readLine()) != null) {
                             String[] parts = line.split(" ");
                             if (parts.length >= 2
-                                && parts[0].equals(userID)
-                                && parts[1].equals(password)) {
+                                    && parts[0].equals(userID)
+                                    && parts[1].equals(password)) {
 
                                 if (parts.length == 3 && !parts[2].isBlank()) {
                                     App.preferredStoreLine = parts[2]; // example: "JUMBO,AH"
@@ -172,4 +171,8 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
     public JLabel getMsgLabel() {
         return messageLabel;
     }
+
+    // public JButton getResetButton() {
+    // return resetButton;
+    // }
 }
