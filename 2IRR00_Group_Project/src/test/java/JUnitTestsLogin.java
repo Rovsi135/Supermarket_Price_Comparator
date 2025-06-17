@@ -3,6 +3,7 @@ import java.util.HashMap;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import java.awt.Color;
 
 import com.mycompany.irr00_group_project.UI.LoginUI;
 
@@ -38,7 +39,7 @@ public class JUnitTestsLogin {
         loginUI.getLoginBtn().doClick();
 
         assertEquals("Login successful.", loginUI.getMsgLabel().getText());
-        assertEquals(java.awt.Color.GREEN, loginUI.getMsgLabel().getForeground());
+        assertEquals(new Color(0, 128, 0), loginUI.getMsgLabel().getForeground());
     }
 
     @Test
