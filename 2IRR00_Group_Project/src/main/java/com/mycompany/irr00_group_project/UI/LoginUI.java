@@ -158,14 +158,18 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
     }
 
     public JTextField getUserField() {
-        return userIDField;
+        return usernameFld;
     }
 
     public JPasswordField getPasswordField() {
-        return userPasswordField;
+        return passwordFld;
     }
 
-    public JButton getResetButton() {
-        return resetButton;
+    public RoundedButton getLoginBtn() {
+        return loginBtn;
+    }
+
+    public JLabel getMsgLabel() {
+        return messageLabel;
     }
 }
