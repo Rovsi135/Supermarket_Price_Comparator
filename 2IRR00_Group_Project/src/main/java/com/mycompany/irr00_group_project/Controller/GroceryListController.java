@@ -19,10 +19,7 @@ import javax.swing.JOptionPane;
 import javax.swing.JTable;
 
 import com.mycompany.irr00_group_project.App;
-import com.mycompany.irr00_group_project.Model.Item;
 import com.mycompany.irr00_group_project.Model.StoreType;
-import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
-import com.mycompany.irr00_group_project.Service.ItemRepository;
 
 public class GroceryListController {
 
@@ -152,11 +149,7 @@ public class GroceryListController {
 
             JOptionPane.showMessageDialog(parent, "Data passed to price comparison.");
 
-            ItemRepository repo = new DatabaseAccessor();
-            PriceComparisonEngine engine = new PriceComparisonEngine(repo);
-            Map<StoreType, Map<Item, Integer>> byStore = engine.distributeAmongStores(selectedStores, groceryList);
-
-            App.loadGroceryOutput(byStore);
+            App.loadGroceryOutput(selectedStores, groceryList);
         };
     }
 

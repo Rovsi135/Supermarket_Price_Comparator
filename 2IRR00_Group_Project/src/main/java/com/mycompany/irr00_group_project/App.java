@@ -4,14 +4,18 @@
 
 package com.mycompany.irr00_group_project;
 
+import java.util.HashMap;
+import java.util.LinkedHashSet;
 import java.util.Map;
+import java.util.Set;
 
 import javax.swing.JFrame;
 
-import com.mycompany.irr00_group_project.Model.Item;
+import com.mycompany.irr00_group_project.Controller.PriceComparisonEngine;
 import com.mycompany.irr00_group_project.Model.StoreType;
 import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
+import com.mycompany.irr00_group_project.Service.ItemRepository;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.GroceryOutputUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
@@ -30,9 +34,33 @@ public class App {
     public static void main(String[] args) {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setResizable(false);
-        loadLoginPage();
-        DatabaseAccessor db = new DatabaseAccessor();
-        db.printGroceryItems();
+        // 1) Prepare a realistic set of stores (LinkedHashSet to preserve order)
+        Set<StoreType> stores = new LinkedHashSet<>();
+        stores.add(StoreType.AH);
+        stores.add(StoreType.JUMBO);
+        stores.add(StoreType.PLUS);
+
+        // 2) Sample grocery list: name → quantity
+        Map<String, Integer> sampleList = new HashMap<>();
+        sampleList.put("Milk", 2);
+        sampleList.put("Eggs", 999);
+        sampleList.put("Cola", 1);
+
+        // 3) Wire real repository & engine
+        ItemRepository repo = new DatabaseAccessor();
+        PriceComparisonEngine engine = new PriceComparisonEngine(repo);
+
+        // 4) Instantiate your UI
+        GroceryOutputUI ui = new GroceryOutputUI(stores, sampleList, repo, engine);
+
+        // 5) Put it in a frame and show
+        JFrame frame = new JFrame("GroceryOutputUI Test");
+        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+        frame.setResizable(false);
+        frame.getContentPane().add(ui);
+        frame.pack();
+        frame.setLocationRelativeTo(null);
+        frame.setVisible(true);
     }
 
     public static void loadLoginPage() {
@@ -78,8 +106,11 @@ public class App {
         frame.setVisible(true);
     }
 
-    public static void loadGroceryOutput(Map<StoreType, Map<Item, Integer>> byStore) {
-        GroceryOutputUI groceryOutputPage = new GroceryOutputUI(byStore);
+    public static void loadGroceryOutput(Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList) {
+        ItemRepository itemRepo = new DatabaseAccessor();
+        PriceComparisonEngine compEngine = new PriceComparisonEngine(itemRepo);
+        GroceryOutputUI groceryOutputPage = new GroceryOutputUI(
+                selectedStores, selectedGroceryList, itemRepo, compEngine);
         frame.getContentPane().removeAll();
         frame.add(groceryOutputPage);
         frame.pack();
