@@ -258,7 +258,16 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         }
     }
 
-
+    public void addItemToFile(String itemName, int quantity) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("C:\\Users\\Alper\\Desktop\\Software_dev\\2irr00-2025-group-assignment-ga-2irr00-group-25\\2IRR00_Group_Project\\data\\Inventory.txt"))) {
+            // Allows adding a row to pantry from outside InventoryUI
+            // Use today as a placeholder expiration date since groceryList doesnt have exp dates
+            writer.write(itemName + "," + quantity + "," + LocalDate.now() + "," + "ENTER EXPIRATION DATE");
+            writer.newLine();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
 
     @Override
     public void actionPerformed(ActionEvent e) {
