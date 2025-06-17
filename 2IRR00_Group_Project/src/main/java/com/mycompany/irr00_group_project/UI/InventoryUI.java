@@ -140,52 +140,54 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         if (result == JOptionPane.OK_OPTION) {
             String itemName = itemNameField.getText().trim();
 
+            Date selectedDate = (Date) dateSpinner.getValue();
+
+            // Convert java.util.Date to java.time.LocalDate for access to date comparison methods
+            LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            
             if (!itemName.isEmpty()) {
-
-                boolean found = false;
-                int foundLine = 0;
-                boolean differentDates = false;
-
-                Date selectedDate = (Date) dateSpinner.getValue();
-
-                // Convert java.util.Date to java.time.LocalDate
-                // for access to date comparison methods
-                
-                LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
-                LocalDate today = LocalDate.now();
-
-                // Check if the item is already in the table by iterating through rows
-                for (int i = 0; i < tableModel.getRowCount(); i++) {
-                    String existingItem = tableModel.getValueAt(i, 0).toString().trim();
-                    if (existingItem.equalsIgnoreCase(itemName)) {
-                        found = true;
-                        foundLine = i;
-
-                        // If item exists, increase quantity by 1 (Max 99) 
-                        // instead of adding a new row if the exp dates are equal
-                        // If not, don't increase quantity, add a new row later
-
-                        // Compare expiration dates of existing and new item
-                        LocalDate dateAtTable = (LocalDate) tableModel.getValueAt(foundLine, 2);
-                        differentDates = !(expDate.equals(dateAtTable));
-
-                        if (!differentDates) {
-                            int currentQty = (int) tableModel.getValueAt(i, 1);
-                            tableModel.setValueAt(Math.min(currentQty + 1, 99), i, 1);
-                        }
-                        break;
-                    }
-                }
-
-                // "Near expiry" if expiration date is closer than 5 days
-                String nearExpiryStatus = expDate.isBefore(today) ? "⚠ EXPIRED ⚠"
-                        : (!expDate.isAfter(today.plusDays(5)) ? "⚠ NEAR EXPIRY ⚠" : "No");
-
-                if (!found || differentDates) {
-                    tableModel.addRow(new Object[] { itemName, 1, expDate, nearExpiryStatus });
-
-                }
+                addItem(itemName, expDate);
             }
+        }
+    }
+
+    public void addItem(String itemName, LocalDate expirationDate) {
+        boolean found = false;
+        int foundLine = 0;
+        boolean differentDates = false;
+
+        LocalDate today = LocalDate.now();
+
+        // Check if the item is already in the table by iterating through rows
+        for (int i = 0; i < tableModel.getRowCount(); i++) {
+            String existingItem = tableModel.getValueAt(i, 0).toString().trim();
+            if (existingItem.equalsIgnoreCase(itemName)) {
+                found = true;
+                foundLine = i;
+
+                // If item exists, increase quantity by 1 (Max 99) 
+                // instead of adding a new row if the exp dates are equal
+                // If not, don't increase quantity, add a new row later
+
+                // Compare expiration dates of existing and new item
+                LocalDate dateAtTable = (LocalDate) tableModel.getValueAt(foundLine, 2);
+                differentDates = !(expirationDate.equals(dateAtTable));
+
+                if (!differentDates) {
+                    int currentQty = (int) tableModel.getValueAt(i, 1);
+                    tableModel.setValueAt(Math.min(currentQty + 1, 99), i, 1);
+                }
+                break;
+            }
+        }
+
+        // "Near expiry" if expiration date is closer than 5 days
+        String nearExpiryStatus = expirationDate.isBefore(today) ? "⚠ EXPIRED ⚠"
+                : (!expirationDate.isAfter(expirationDate.plusDays(5)) ? "⚠ NEAR EXPIRY ⚠" : "No");
+
+        if (!found || differentDates) {
+            tableModel.addRow(new Object[] { itemName, 1, expirationDate, nearExpiryStatus });
+
         }
     }
 
@@ -204,6 +206,15 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
                 App.loadLoginPage();
             }
         }
+    }
+
+   
+
+    /**
+     * @return table model
+     */
+    public DefaultTableModel getTableModel() {
+        return this.tableModel;
     }
 
 }
