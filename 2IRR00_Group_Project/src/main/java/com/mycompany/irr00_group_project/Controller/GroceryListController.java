@@ -24,9 +24,30 @@ import com.mycompany.irr00_group_project.Model.StoreType;
 import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.ItemRepository;
 
+/**
+ * Controller class for managing grocery list functionality in the UI.
+ * 
+ * This class provides ActionListeners for UI buttons, handles loading
+ * product names from a CSV file, saving user store preferences, and
+ * preparing data for the price comparison algorithm.
+ */
 public class GroceryListController {
 
-    // logic for save preferred stores to txt file
+    /**
+     * Creates an ActionListener that saves the user's selected preferred grocery
+     * stores to a local file (`IDandPasswords.txt`), updating their preferences
+     * next to their credentials.
+     * 
+     * This ensures that the next time the user logs in, their previously selected
+     * stores are automatically pre-checked in the UI.
+     * 
+     * * @param checkboxes a mapping of StoreType enums to their corresponding
+     * JCheckBox
+     * 
+     * @param parent the UI component used as a parent for any popup dialogs
+     * 
+     * @return ActionListener that performs the save operation on click
+     */
     public static ActionListener savePreferredStoresAction(
             Map<StoreType, JCheckBox> checkboxes, Component parent) {
 
@@ -92,8 +113,26 @@ public class GroceryListController {
         };
     }
 
-    // grocery item list read from csv, adds selected item
-    // uses set to ensure only unique names are added
+    /**
+     * Loads a set of unique product names from groceryAPI.csv
+     * 
+     * loadUniqueProductNames allows the appropriate items are loaded in the grocery
+     * item list
+     * dropdown menu. The list is read from the csv file, the items selected by the
+     * user gets added
+     * to the items LinkedHashSet.
+     * 
+     * This method skips the header line, reads each row, and extracts the product
+     * name
+     * from the first column. The results are returned as a LinkedHashSet to
+     * preserve
+     * insertion order and ensure uniqueness.
+     * 
+     * 
+     * @param filepath the path to the CSV file containing the grocery items
+     * 
+     * @return a Set of unique product names from the CSV file
+     */
     public static Set<String> loadUniqueProductNames(String filepath) {
         Set<String> items = new LinkedHashSet<>();
         try (BufferedReader reader = new BufferedReader(new FileReader(filepath))) {
@@ -122,9 +161,9 @@ public class GroceryListController {
      * Stores the checkboxed grocery stores data via setting enums.
      * 
      * @param groceryTable JTable with the grocery list.
-     * @return e
-     * @return selectedStores
-     * @return groceryList
+     * @return ActionListener that processes and forwards the data to the comparison
+     *         engine
+     * 
      */
     public static ActionListener savePreferredStoresForAlgorithm(
             Map<StoreType, JCheckBox> checkboxes,
@@ -133,9 +172,9 @@ public class GroceryListController {
         return e -> {
             // Get selected store types
             Set<StoreType> selectedStores = checkboxes.entrySet().stream()
-                .filter(entry -> entry.getValue().isSelected())
-                .map(Map.Entry::getKey)
-                .collect(Collectors.toSet());
+                    .filter(entry -> entry.getValue().isSelected())
+                    .map(Map.Entry::getKey)
+                    .collect(Collectors.toSet());
 
             // Build the grocery list from the table
             Map<String, Integer> groceryList = new HashMap<>();
@@ -154,7 +193,8 @@ public class GroceryListController {
 
             ItemRepository repo = new DatabaseAccessor();
             PriceComparisonEngine engine = new PriceComparisonEngine(repo);
-            Map<StoreType, Map<Item, Integer>> byStore = engine.distributeAmongStores(selectedStores, groceryList);
+            Map<StoreType, Map<Item, Integer>> byStore = engine.distributeAmongStores(
+                    selectedStores, groceryList);
 
             App.loadGroceryOutput(byStore);
         };
