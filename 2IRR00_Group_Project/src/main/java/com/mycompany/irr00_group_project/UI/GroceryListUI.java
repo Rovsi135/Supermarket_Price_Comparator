@@ -38,9 +38,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
     private DefaultTableModel tableModel;
     private JTable groceryTable;
 
-    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54", "#f3fffb"); 
-
-    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54", "#f3fffb"); 
+    private RoundedButton signOutButton = new RoundedButton("Sign Out", "#004e54", "#f3fffb");
 
     private JPanel checkboxPanel;
     private Map<StoreType, JCheckBox> storeCheckboxes;
@@ -57,7 +55,8 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         setPreferredSize(new Dimension(400, 750));
         setOpaque(false);
 
-        //setBackground(new java.awt.Color(0, 78, 84));
+        setupStoreSelector();
+        // setBackground(new java.awt.Color(0, 78, 84));
 
         // Table column names
         String[] columnNames = { "Product Name", "Quantity" };
@@ -148,7 +147,6 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         // checkboxPanel.setBackground(new java.awt.Color(0, 78, 84));
         checkboxPanel.setOpaque(false);
 
-
         // Add checkboxes for stores using StoreType
         storeCheckboxes = new LinkedHashMap<>();
         storeCheckboxes.put(StoreType.JUMBO, new JCheckBox("Jumbo"));
@@ -171,7 +169,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         }
 
         for (JCheckBox checkbox : storeCheckboxes.values()) {
-            //checkbox.setBackground(new java.awt.Color(0, 78, 84));
+            // checkbox.setBackground(new java.awt.Color(0, 78, 84));
             checkbox.setOpaque(false);
             checkbox.setForeground(new java.awt.Color(0, 78, 84));
 
@@ -212,7 +210,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         // read grocery list from csv logic
         Set<String> groceryItemsSet = GroceryListController
                 .loadUniqueProductNames(
-                    "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\groceryAPI.csv");
+                        "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\groceryAPI.csv");
 
         // creating dropdown combobox
         itemDropdown = new JComboBox<>(groceryItemsSet.toArray(String[]::new));
@@ -270,10 +268,59 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         // calculate button
         calculateButton.addActionListener(
                 GroceryListController.savePreferredStoresForAlgorithm(
-                    storeCheckboxes, groceryTable, this));
+                        storeCheckboxes, groceryTable, this));
 
         setComponents();
     }
+
+    // Method to create the dropdown item menu
+    private void setupItemDropdownMenu(Set<String> groceryItemsSet) {
+        // creating dropdown combobox
+        itemDropdown = new JComboBox<>(groceryItemsSet.toArray(String[]::new));
+        // Add to panel using a scroll pane
+        JLabel selectItems = new JLabel("Selected Items:");
+        selectItems.setForeground(new java.awt.Color(243, 255, 251));
+
+        checkboxPanel.add(selectItems);
+
+        JScrollPane scrollPane = new JScrollPane(groceryTable);
+
+        checkboxPanel.add(scrollPane);
+
+        // Add an ActionListener to track selections
+        itemDropdown.addActionListener(e -> {
+            String selectedItem = (String) itemDropdown.getSelectedItem();
+
+            // Check if the item already exists in the table
+            boolean found = false;
+            for (int i = 0; i < tableModel.getRowCount(); i++) {
+                if (tableModel.getValueAt(i, 0).equals(selectedItem)) {
+                    found = true;
+                    // Optional: increment quantity by 1 (capped at 99)
+                    int currentQty = (int) tableModel.getValueAt(i, 1);
+                    if (currentQty < 99) {
+                        tableModel.setValueAt(currentQty + 1, i, 1);
+                    }
+                    break;
+                }
+            }
+
+            // If item is not already in the table, add it with quantity 1
+            if (!found && selectedItem != null) {
+                tableModel.addRow(new Object[] { selectedItem, 1 });
+            }
+        });
+
+        // Size and alignment for dropdown menu
+        Dimension dropdownSize = new Dimension(200, 25);
+        itemDropdown.setMaximumSize(dropdownSize);
+        itemDropdown.setPreferredSize(dropdownSize);
+        itemDropdown.setAlignmentX(Component.LEFT_ALIGNMENT);
+
+        dropdownRow = new JPanel();
+        dropdownRow.setLayout(new BoxLayout(dropdownRow, BoxLayout.X_AXIS));
+        dropdownRow.setBackground(new java.awt.Color(0, 78, 81));
+    }
 
     private void setComponents() {
 
@@ -304,16 +351,15 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         return tableModel;
     }
 
-     @Override
+    @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == signOutButton) {
             int choice = JOptionPane.showConfirmDialog(
-                this,
-                "Are you sure you want to sign out?",
-                "Confirm Action",
-                JOptionPane.YES_NO_OPTION,
-                JOptionPane.QUESTION_MESSAGE
-            );
+                    this,
+                    "Are you sure you want to sign out?",
+                    "Confirm Action",
+                    JOptionPane.YES_NO_OPTION,
+                    JOptionPane.QUESTION_MESSAGE);
 
             if (choice == JOptionPane.YES_OPTION) {
                 App.loadLoginPage();
