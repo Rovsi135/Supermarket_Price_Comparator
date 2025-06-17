@@ -25,7 +25,7 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
     private JTextField usernameFld = new JTextField();
     private JPasswordField passwordFld = new JPasswordField();
     
-    private JLabel titleLabel = new JLabel("Log In");
+    private JLabel titleLabel = new JLabel("Login");
     private JLabel messageLabel = new JLabel();
 
     HashMap<String, String> logininfo = new HashMap<String, String>();

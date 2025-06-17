@@ -17,7 +17,7 @@ import com.mycompany.irr00_group_project.App;
 
 public class SignupUI extends BackgroundPanel implements ActionListener {
 
-    private RoundedButton backBtn = new RoundedButton("Sign In", "#004e54", "#f3fffb");
+    private RoundedButton backBtn = new RoundedButton("Login", "#004e54", "#f3fffb");
     private RoundedButton signupBtn = new RoundedButton("Sign Up", "#004e54", "#f3fffb");
 
     private JTextField usernameFld = new JTextField();
