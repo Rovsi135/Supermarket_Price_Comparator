@@ -12,12 +12,23 @@ import javax.swing.JPanel;
 import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
 
-//this class takes over when cell is being edited
-//it is what lets the user actually interact with what is being shown
-//when the user clicks the quantity cell, the renderer is replaced with the editor
-
-// AbstractCellEditor gives default logic for stopping and cancelling editing
-
+/**
+ * Custom cell editor for handling quantity input in a JTable.
+ *
+ * This class takes over when cell is being edited
+ * It is what lets the user actually interact with what is being shown
+ * When the user clicks the quantity cell, the renderer is replaced with the
+ * editor
+ *
+ * This editor replaces a quantity cell with a panel containing decrement ("-"),
+ * increment ("+"), and delete ("x") buttons, along with a quantity label.
+ * It allows users to directly modify the quantity or remove the item entirely.
+ *
+ *
+ * AbstractCellEditor gives default logic for stopping and cancelling editing
+ *
+ * {@link TableCellEditor} to integrate with the JTable component.
+ */
 public class QuantityCellEditor extends AbstractCellEditor implements TableCellEditor {
 
     // actually clickable components
@@ -31,10 +42,11 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
     private int editingRow;
     private final JTable table;
 
-    // We keep a reference to the JTable so that when the user clicks "+" or "-",
-    // we can immediately update the quantity value in the correct row of the table
-    // model.
-    // Without this reference, we wouldn't know which table or which row to update.
+    /**
+     * Constructs a QuantityCellEditor for the given JTable.
+     *
+     * @param table the JTable to which this editor is attached
+     */
     public QuantityCellEditor(JTable table) {
         this.table = table;
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
@@ -104,3 +116,4 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
         return panel;
     }
 }
+
