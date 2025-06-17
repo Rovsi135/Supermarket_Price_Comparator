@@ -2,12 +2,14 @@ package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Color;
 import java.awt.Dimension;
+import java.awt.BorderLayout;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
 
+import javax.swing.JButton;
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
 import javax.swing.JPanel;
@@ -16,11 +18,18 @@ import javax.swing.JSpinner;
 import javax.swing.JTable;
 import javax.swing.JTextField;
 import javax.swing.SpinnerDateModel;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 
 import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.Model.HomeBar;
+
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 
 public class InventoryUI extends BackgroundPanel implements ActionListener {
 
@@ -32,6 +41,10 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
     private JTable jtable;
     private DefaultTableModel tableModel;
+    DefaultTableCellRenderer centerRenderer;
+
+    // To prevent saving table to text file upon loading
+    boolean loading = false; 
 
     public InventoryUI() {
 
@@ -50,7 +63,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         add(homeBar);
 
         // Table column names
-        String[] columnNames = { "Item", "Quantity", "Expiration Date", "Near Expiry" };
+        String[] columnNames = { "Item", "Quantity", "Expiration Date", "Near Expiry?" };
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -58,11 +71,21 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
             }
         };
 
+        // Action listener that saves any changes in the table to Inventory.txt
+        tableModel.addTableModelListener(e -> {
+            if(!loading) saveToFile(); });
+
         jtable = new JTable(tableModel);
+
+        loadFromFile();
         
         // Add buttons to GUI
         add(signOutButton);
         add(addItemButton);
+
+        // Create a center-aligned cell renderer
+        centerRenderer = new DefaultTableCellRenderer();
+        centerRenderer.setHorizontalAlignment(JLabel.CENTER);
 
         // Set components after screenWidth and screenHeight are defined
         setComponents();
@@ -79,9 +102,14 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         jtable.setPreferredScrollableViewportSize(new Dimension(360, 300));
         jtable.setFillsViewportHeight(true);
 
-        // Create and render add/subtract/delete buttons for items
+        // Create and render add/subtract/delete buttons for quantity column
         jtable.getColumnModel().getColumn(1).setCellRenderer(new QuantityCellRenderer());
         jtable.getColumnModel().getColumn(1).setCellEditor(new QuantityCellEditor(jtable));
+
+        // Center-align the other columns
+        jtable.getColumnModel().getColumn(0).setCellRenderer(centerRenderer); 
+        jtable.getColumnModel().getColumn(2).setCellRenderer(centerRenderer); 
+        jtable.getColumnModel().getColumn(3).setCellRenderer(centerRenderer); 
 
         // Set column widths so all buttons/text in the columns have space to appear
         TableColumn quantityColumn = jtable.getColumnModel().getColumn(1);
@@ -180,13 +208,57 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
         // "Near expiry" if expiration date is closer than 5 days
         String nearExpiryStatus = expirationDate.isBefore(today) ? "⚠ EXPIRED ⚠"
-                : (!expirationDate.isAfter(expirationDate.plusDays(5)) ? "⚠ NEAR EXPIRY ⚠" : "No");
+                : (!expirationDate.isAfter(today.plusDays(5)) ? "⚠ NEAR EXPIRY ⚠" : "No");
 
         if (!found || differentDates) {
             tableModel.addRow(new Object[] { itemName, 1, expirationDate, nearExpiryStatus });
-
         }
     }
+
+    /**
+     * Load saved table data from Inventory.txt, every line there is a row on the table.
+     */
+    private void loadFromFile() {
+        loading = true;
+        try (BufferedReader reader = new BufferedReader(new FileReader("C:\\Users\\Alper\\Desktop\\Software_dev\\2irr00-2025-group-assignment-ga-2irr00-group-25\\2IRR00_Group_Project\\data\\Inventory.txt"))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // Split different columns' data with commas
+                String[] parts = line.split(",", -1);
+                if (parts.length == 4) {
+                    String itemName = parts[0];
+                    int quantity = Integer.parseInt(parts[1]);
+                    String expirationDate = parts[2];
+                    String nearExpiry = parts[3]; 
+
+                    // Add this row to the table
+                    tableModel.addRow(new Object[]{itemName, quantity, expirationDate, nearExpiry});
+                }
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+        loading = false;
+    }
+
+    private void saveToFile() {
+        // Overrite all in ınventory.txt every time this is called
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter("C:\\Users\\Alper\\Desktop\\Software_dev\\2irr00-2025-group-assignment-ga-2irr00-group-25\\2IRR00_Group_Project\\data\\Inventory.txt"))) {
+            // Iterate through the rows of the table and write a new text line in Inventory.txt for each
+            for (int i = 0; i < tableModel.getRowCount(); i++) {
+                String itemName = tableModel.getValueAt(i, 0).toString();
+                int quantity = (int) tableModel.getValueAt(i, 1);
+                String expirationDate = tableModel.getValueAt(i, 2).toString();
+                String nearExpiry = tableModel.getValueAt(i, 3).toString();
+                writer.write(itemName + "," + quantity + "," + expirationDate + "," + nearExpiry);
+                writer.newLine();
+            }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
+
 
     @Override
     public void actionPerformed(ActionEvent e) {
@@ -205,10 +277,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         }
     }
 
-   
-
     /**
-     * @return table model
+     * @return table model of this instance
      */
     public DefaultTableModel getTableModel() {
         return this.tableModel;
