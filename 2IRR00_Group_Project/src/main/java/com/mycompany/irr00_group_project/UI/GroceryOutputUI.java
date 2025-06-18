@@ -26,6 +26,7 @@ import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 
+import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.Controller.PriceComparisonEngine;
 import com.mycompany.irr00_group_project.Model.HomeBar;
 import com.mycompany.irr00_group_project.Model.Item;
@@ -434,7 +435,9 @@ public class GroceryOutputUI extends BackgroundPanel {
                 if (bought && exportedItems.add(itemName)) {
                     // 1) export to file
                     int qty = (Integer) model.getValueAt(row, 1);
-                    // InventoryUI.addItemToFile(itemName, qty, "Inventory.txt");
+                    System.out.println("Grocery calls Inventory method");
+                    InventoryUI.addItemToFile(itemName, qty, 
+                        "2IRR00_Group_Project/src/main/resources/Inventory.txt", App.loggedInUserID);
 
                     // 2) make this store the highlighted one for that item
                     highlightedItems.put(itemName, currStore);

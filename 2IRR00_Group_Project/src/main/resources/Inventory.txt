@@ -7,3 +7,6 @@ melisa,sdadas,1,2025-06-17,⚠ EXPIRED ⚠
 l,Cola,1,2025-06-18,⚠ NEAR EXPIRY ⚠
 l,Cola,1,2025-06-18,⚠ NEAR EXPIRY ⚠
 l,tori,1,2026-06-18,No
+a,jumboCheapest,1,2025-06-18,No date given
+a,ahCheapest,1,2025-06-18,No date given
+a,plusCheapest,1,2025-06-18,No date given
