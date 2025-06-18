@@ -321,26 +321,6 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         } catch (IOException e) {
             e.printStackTrace();
         }
-       
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
     }
 
     /**
@@ -370,7 +350,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      */
     @Override
     public void actionPerformed(ActionEvent e) {
-        if (e.getSource() == signOutButton) {
+        if (e.getSource() == signOutButton) { 
             int choice = JOptionPane.showConfirmDialog(
                 this,
                 "Are you sure you want to sign out?",
