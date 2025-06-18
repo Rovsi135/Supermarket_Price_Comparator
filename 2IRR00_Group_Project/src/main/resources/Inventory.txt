@@ -1,5 +1,7 @@
 aaa,soy,5,2026-06-18,No
 zparikan,deneme,2,2028-06-18,No
-l,Cola,1,2025-06-18,⚠ NEAR EXPIRY ⚠
 melisa,asd,4,2022-06-18,⚠ EXPIRED ⚠
 l,Cola,1,2025-06-18,⚠ NEAR EXPIRY ⚠
+l,Cola,1,2025-06-18,⚠ NEAR EXPIRY ⚠
+l,rovsi,1,2025-06-18,⚠ NEAR EXPIRY ⚠
+23,wefjk,1,2025-06-18,⚠ NEAR EXPIRY ⚠

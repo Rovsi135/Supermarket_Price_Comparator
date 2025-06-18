@@ -51,9 +51,6 @@ public class DatabaseAccessor implements ItemRepository {
      * Each Item contains the product's prices across different stores.
      */
     private final Map<String, Item> stringToItemMap;
-    
-    // fallback path
-    private String databasePath = "default-database.csv"; 
 
     /**
      * Set of available store types in the system.
@@ -126,7 +123,6 @@ public class DatabaseAccessor implements ItemRepository {
                 if (parts.length == storeTypes.size() + 2) { 
                     // Product Name + Quantity + number of stores
                     String productName = parts[0].trim();
-                    String quantity = parts[1].trim();
 
                     // Use EnumMap for efficient enum-keyed map
                     EnumMap<StoreType, Double> storePrices = new EnumMap<>(StoreType.class);
@@ -167,7 +163,6 @@ public class DatabaseAccessor implements ItemRepository {
                 String[] parts = line.split(",");
                 if (parts.length == storeTypes.size() + 2) {
                     String productName = parts[0].trim();
-                    String quantity = parts[1].trim();
 
                     EnumMap<StoreType, Double> storePrices = new EnumMap<>(StoreType.class);
                     int i = 2;
@@ -248,8 +243,4 @@ public class DatabaseAccessor implements ItemRepository {
         return stringToItemMap;
     }
     
-    // Call this during tests to override the path
-    public void setDatabasePath(String path) {
-        this.databasePath = path;
-    }
 }
