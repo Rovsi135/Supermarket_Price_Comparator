@@ -63,7 +63,8 @@ public class GroceryOutputUI extends JPanel {
     private final int screenHeight = 750;
     private int numberOfStores;
     private final List<StoreType> storeList;
-    private final Map<String, StoreType> highlightedItems = new HashMap<>(); // Track which store has each item
+    private final Map<String, StoreType> highlightedItems 
+        = new HashMap<>(); // Track which store has each item
                                                                              // highlighted
 
     private DefaultTableModel tableModel;
@@ -323,7 +324,8 @@ public class GroceryOutputUI extends JPanel {
                                     highlightedItems.remove(itemName);
                                     // Re-run the distribution algorithm to update byStore
                                     Map<String, Integer> newGroceryList = new java.util.HashMap<>();
-                                    for (Map.Entry<Item, Integer> e : selectedItemsAndQuantities.entrySet()) {
+                                    for (Map.Entry<Item, Integer> e : 
+                                        selectedItemsAndQuantities.entrySet()) {
 
                                         newGroceryList.put(e.getKey().getName(), e.getValue());
                                     }
@@ -383,7 +385,7 @@ public class GroceryOutputUI extends JPanel {
             if (price != null) {
                 Boolean bought = storeBought.getOrDefault(name, Boolean.FALSE);
                 model.addRow(new Object[] {
-                        name, quantity, euro + String.format("%.2f", price), bought
+                    name, quantity, euro + String.format("%.2f", price), bought
                 });
             }
         }
