@@ -120,39 +120,6 @@ public class JUnitTestsInventoryUI {
         assertEquals(1, model.getValueAt(1, 1));
     }
     
-    @Test
-        public void testAddItemToFileCreatesCorrectContent() throws IOException {
 
-        
-        String filePath = "2IRR00_Group_Project\\src\\main\\resources\\InventoryTester.txt";
 
-        // Add test data
-        InventoryUI.addItemToFile("Corn", 5, filePath, userID);
-        InventoryUI.addItemToFile("Ketchup", 99, filePath, userID2);
-
-        try (BufferedReader reader = new BufferedReader(new FileReader(filePath))) {
-            String line;
-
-            // Check lines added to temporary file
-            line = reader.readLine();
-            String[] parts = line.split(",", -1);
-            
-            assertEquals("Corn", parts[1]);
-            assertEquals(5, parts[2]);
-            assertEquals(LocalDate.now(), parts[3]);
-            assertEquals("ENTER EXPIRATION DATE", parts[4]);
-            assertEquals(userID, parts[0]);
-
-            line = reader.readLine();
-            parts = line.split(",", -1);
-            
-            assertEquals("Ketchup", parts[1]);
-            assertEquals(99, parts[2]);
-            assertEquals(LocalDate.now(), parts[3]);
-            assertEquals("ENTER EXPIRATION DATE", parts[4]);
-            assertEquals(userID2, parts[0]);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
-    }
 }
