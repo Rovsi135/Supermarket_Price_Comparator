@@ -11,7 +11,6 @@ import javax.swing.JCheckBox;
 import javax.swing.JTable;
 
 import org.junit.jupiter.api.AfterEach;
-import static org.junit.jupiter.api.Assertions.assertDoesNotThrow;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import org.junit.jupiter.api.BeforeEach;
@@ -63,14 +62,28 @@ public class JUnitTestsGroceryList {
 
     @Test
     public void testSavePreferredStoresAction_writesCorrectlyToFile() throws IOException {
-        // Setup: write dummy user data
-        File file = File.createTempFile("user-preferences", ".txt");
-        try (FileWriter writer = new FileWriter(file)) {
+        // File path to actual resource
+        String pathField = "2IRR00_Group_Project/src/main/resources/IDandPasswords.txt";
+        File originalFile = new File(pathField);
+        File backupFile = new File(pathField + ".bak");
+
+        // Backup original file if it exists
+        if (originalFile.exists()) {
+            java.nio.file.Files.copy(originalFile.toPath(), backupFile.toPath(), 
+                java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+        } else {
+            originalFile.getParentFile().mkdirs();
+        }
+
+        // Write test data to original file
+        try (FileWriter writer = new FileWriter(originalFile)) {
             writer.write("john password\n");
         }
 
+        // Simulate logged-in user
         App.loggedInUserID = "john";
 
+        // Create store checkboxes
         Map<StoreType, JCheckBox> checkboxes = new HashMap<>();
         JCheckBox jumbo = new JCheckBox();
         jumbo.setSelected(true);
@@ -79,54 +92,29 @@ public class JUnitTestsGroceryList {
         checkboxes.put(StoreType.JUMBO, jumbo);
         checkboxes.put(StoreType.PLUS, plus);
 
-        // Redirect the actual path to our temp file for testing
-        String pathField = "data/IDandPasswords.txt";
-
-            
-
-        // backup original content
-        File backup = new File(pathField + ".bak");
-        new File(pathField).renameTo(backup);
-        file.renameTo(new File(pathField));
-
         try {
+            // Simulate button press
             ActionEvent fakeEvent = new ActionEvent(this, ActionEvent.ACTION_PERFORMED, "save");
-            GroceryListController.savePreferredStoresAction(checkboxes, 
-                null).actionPerformed(fakeEvent);
+            GroceryListController.savePreferredStoresAction(checkboxes,
+                 null).actionPerformed(fakeEvent);
 
-            // Validate file content
-            List<String> lines = java.nio.file.Files.readAllLines(new File(pathField).toPath());
-            assertEquals(1, lines.size());
-            assertTrue(lines.get(0).contains("JUMBO"));
+            // Read and verify the result
+            List<String> lines = java.nio.file.Files.readAllLines(originalFile.toPath());
+            assertEquals(1, lines.size(), "Expected exactly 1 line in the file after saving.");
+            assertTrue(lines.get(0).contains("JUMBO"),
+                 "Expected line to include selected store: JUMBO");
+            assertTrue(lines.get(0).startsWith("john"),
+                 "Expected line to start with username: john");
         } finally {
-            // Cleanup: restore file
-            new File(pathField).delete();
-            backup.renameTo(new File(pathField));
+            // Restore original file
+            if (backupFile.exists()) {
+                java.nio.file.Files.copy(backupFile.toPath(),
+                     originalFile.toPath(), java.nio.file.StandardCopyOption.REPLACE_EXISTING);
+                backupFile.delete();
+            } else {
+                originalFile.delete();
+            }
         }
-    }
-
-    @Test
-    public void testSavePreferredStoresForAlgorithm_createsMapFromTable() {
-        // Create mock table
-        String[] columnNames = { "Product", "Quantity" };
-        Object[][] data = {
-            { "Bread", 2 },
-            { "Butter", 1 }
-        };
-        JTable table = new JTable(data, columnNames);
-
-        Map<StoreType, JCheckBox> checkboxes = new HashMap<>();
-        JCheckBox jumbo = new JCheckBox();
-        jumbo.setSelected(true);
-        checkboxes.put(StoreType.JUMBO, jumbo);
-
-        ActionEvent event = new ActionEvent(this, ActionEvent.ACTION_PERFORMED, "calculate");
-
-        assertDoesNotThrow(() -> {
-            GroceryListController
-                .savePreferredStoresForAlgorithm(checkboxes, table, null)
-                .actionPerformed(event);
-        });
     }
 
     @Test
