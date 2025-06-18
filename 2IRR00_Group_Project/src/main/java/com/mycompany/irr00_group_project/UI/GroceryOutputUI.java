@@ -217,7 +217,7 @@ public class GroceryOutputUI extends BackgroundPanel {
         int padding = (w - n * tableWidth) / (n + 1);
 
         // Add a single Minimum Total label above the top tables, aligned with the
-        // Budgy's List header and top right
+        // Budgy's Optimal List header and top right
         int minTotalLabelWidth = 200;
         int minTotalLabelHeight = 30;
         int minTotalLabelY = 15;
@@ -627,7 +627,7 @@ public class GroceryOutputUI extends BackgroundPanel {
             StoreType highlightedStore = highlightedItems.get(itemName);
 
             if (highlightedStore == currentStore) {
-                c.setBackground(new Color(180, 236, 206)); // light cyan
+                c.setBackground(new Color(180, 236, 206)); // Teal
             } else {
                 c.setBackground(Color.WHITE);
             }
@@ -650,7 +650,7 @@ public class GroceryOutputUI extends BackgroundPanel {
 
             if (comp instanceof JLabel lbl) {
                 if (lbl != selectedTotalCenterLabel && lbl != minimumTotalLabel
-                        && !"Budgy's List".equals(lbl.getText())
+                        && !"Budgy's Optimal List".equals(lbl.getText())
                         && !"Stores".equals(lbl.getText())) {
                     toRemove.add(comp);
                 }
