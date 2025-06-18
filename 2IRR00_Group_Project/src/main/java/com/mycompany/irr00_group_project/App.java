@@ -1,8 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses
- * /license-default.txt to change this license
- */
-
 package com.mycompany.irr00_group_project;
 
 import java.util.Map;
@@ -19,24 +14,9 @@ import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
 
 /**
- * The main application entry point for the Irr00 Grocery Comparison tool.
- * <p>
- * Manages the single {@link javax.swing.JFrame} used throughout the app and
- * orchestrates navigation between the various UI screens:
- * <ul>
- *   <li>Login</li>
- *   <li>Signup</li>
- *   <li>Pantry Inventory</li>
- *   <li>Grocery List</li>
- *   <li>Price Comparison Output</li>
- * </ul>
- * <p>
- * Also holds global state such as the currently logged-in user ID and any
- * preferred store settings.
- *
- * @author YourName
- * @version 1.0
- * @since 2025-06-18
+ * Main class for launching the Grocery comparison application GUI.
+ * It handles transitions between screens such as login, signup,
+ * pantry inventory, grocery list creation, and output display.
  */
 public class App {
 

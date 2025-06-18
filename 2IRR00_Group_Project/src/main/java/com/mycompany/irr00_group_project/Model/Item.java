@@ -4,45 +4,33 @@ import java.util.Map;
 import java.util.Set;
 
 /**
- * Represents a grocery item, encapsulating its name, per-store pricing,
- * and the quantity requested by the user.
- * <p>
- * Price data is stored in a map from {@link StoreType} to price, and
- * convenience methods allow querying for the cheapest store or price
- * among a subset of stores.
+ * Represents a grocery item with a name, prices per store, and quantity.
  */
 public class Item {
 
-    /** Unique name of this grocery item. */
     private final String name;
-
-    /** Number of units requested; mutable via setter. */
     private int quantity;
-
-    /** Map holding the price of this item at each available store. */
     private final Map<StoreType, Double> priceMap;
 
     /**
-     * Constructs a new Item with the given name and pricing information.
+     * Creates a new Item with the given name and store prices.
      *
-     * @param name     the product name
-     * @param priceMap a mapping from each {@link StoreType} to this item's price
+     * @param name the item's name
+     * @param priceMap map of stores and their prices for this item
      */
     public Item(String name, Map<StoreType, Double> priceMap) {
         this.name = name;
-        // Defensive copy or unmodifiable wrapper could be applied here if desired
         this.priceMap = priceMap;
         this.quantity = 0;
     }
 
     /**
-     * Finds the store offering the lowest price for this item among the given set.
+     * Returns the store with the lowest price from the given set.
      *
-     * @param storesSelected the subset of stores to consider
-     * @return the {@link StoreType} where the price is minimal
+     * @param storesSelected stores to check
+     * @return the cheapest store, or null if none are found
      */
     public StoreType getCheapestStoreInSet(Set<StoreType> storesSelected) {
-        // Initialize to +∞ so any real price is lower
         double cheapestPrice = Double.POSITIVE_INFINITY;
         StoreType cheapestStore = null;
 
@@ -57,13 +45,14 @@ public class Item {
     }
 
     /**
-     * Returns the lowest price for this item among the given subset of stores.
+     * Returns the cheapest price among the selected stores.
      *
-     * @param storesSelected the subset of stores to consider
-     * @return the minimal price found, or +∞ if the set is empty or no prices
+     * @param storesSelected stores to check
+     * @return the lowest price found, or Double.POSITIVE_INFINITY
      */
     public double getCheapestPriceInSet(Set<StoreType> storesSelected) {
         double cheapestPrice = Double.POSITIVE_INFINITY;
+
         for (StoreType store : storesSelected) {
             Double currPrice = priceMap.get(store);
             if (currPrice != null && currPrice < cheapestPrice) {
@@ -74,9 +63,9 @@ public class Item {
     }
 
     /**
-     * Retrieves the price of this item at a specific store.
+     * Returns the price of this item at a specific store.
      *
-     * @param store the {@link StoreType} to query
+     * @param store the store to look up
      * @return the price at that store, or null if not available
      */
     public Double getPriceAt(StoreType store) {
@@ -84,26 +73,36 @@ public class Item {
     }
 
     /**
-     * Exposes the full map of store-to-price entries.
+     * Returns the full store-to-price map.
      *
-     * @return map from {@link StoreType} to this item's price
+     * @return the price map
      */
     public Map<StoreType, Double> getPriceMap() {
         return priceMap;
     }
 
+    /**
+     * Returns the name of the item.
+     *
+     * @return item name
+     */
     public String getName() {
         return name;
     }
 
+    /**
+     * Returns the quantity requested.
+     *
+     * @return quantity
+     */
     public int getQuantity() {
         return quantity;
     }
 
     /**
-     * Sets the quantity requested for this item.
+     * Sets the quantity requested.
      *
-     * @param quantity the desired quantity (must be non-negative)
+     * @param quantity must be non-negative
      */
     public void setQuantity(int quantity) {
         if (quantity < 0) {
@@ -113,16 +112,14 @@ public class Item {
     }
 
     /**
-     * Returns a string representation including name, quantity, and prices at each
-     * store.
+     * Returns a string showing name, quantity, and store prices.
      *
-     * @return formatted summary of this item
+     * @return formatted string
      */
     @Override
     public String toString() {
         StringBuilder sb = new StringBuilder(name)
                 .append(" (qty: ").append(quantity).append(")");
-        // Append each store's price
         priceMap.forEach((store, price) -> sb.append(" | ")
                 .append(store)
                 .append(": ")

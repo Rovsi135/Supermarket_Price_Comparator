@@ -79,7 +79,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         tableModel = new DefaultTableModel(columnNames, 0) {
             @Override
             public boolean isCellEditable(int row, int column) {
-                return column == 1; // Only Quantity col is editable
+                return column == 1;
             }
         };
 
@@ -102,7 +102,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         JLabel title = new JLabel("Select Your Preferred Stores:");
         title.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 16f));
         title.setHorizontalAlignment(JLabel.CENTER);
-        title.setBorder(BorderFactory.createEmptyBorder(60, 10, 20, 120)); // Padding
+        title.setBorder(BorderFactory.createEmptyBorder(60, 10, 20, 120));
         title.setForeground(new java.awt.Color(0, 78, 84));
         add(title, BorderLayout.NORTH);
 
@@ -110,7 +110,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         checkboxPanel = new JPanel();
         checkboxPanel.setLayout(new BoxLayout(checkboxPanel, BoxLayout.Y_AXIS));
         checkboxPanel.setBorder(BorderFactory.createEmptyBorder(
-                10, 20, 10, 20)); // Margin around content
+                10, 20, 10, 20));
         // checkboxPanel.setBackground(new java.awt.Color(0, 78, 84));
         checkboxPanel.setOpaque(false);
 
@@ -171,7 +171,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         leftAlignedSaveRow.add(Box.createHorizontalGlue());
 
         checkboxPanel.add(leftAlignedSaveRow);
-        checkboxPanel.add(Box.createVerticalStrut(10)); // spacing after button
+        checkboxPanel.add(Box.createVerticalStrut(10));
 
         add(checkboxPanel, BorderLayout.CENTER);
 

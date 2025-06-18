@@ -65,7 +65,6 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
         super("2IRR00_Group_Project/src/main/resources/bg2.PNG");
 
-        // this.setBackground(Color.WHITE);
         this.setPreferredSize(new Dimension(400, 750));
         this.setLayout(null);
         this.setOpaque(false);
@@ -190,8 +189,4 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
     public JLabel getMsgLabel() {
         return messageLabel;
     }
-
-    // public JButton getResetButton() {
-    // return resetButton;
-    // }
 }

@@ -16,15 +16,9 @@ import javax.swing.JTextField;
 import com.mycompany.irr00_group_project.App;
 
 /**
- * This class represents the Sign-Up UI screen of the grocery comparison app.
- * <p>
- * Users can input their username, password, and confirm their password to
- * create an account. This screen also handles writing the account data to a
- * file and basic input validation.
- * <p>
- * Extends {@link BackgroundPanel} to apply a custom background image.
- * <p>
- * This class implements {@link ActionListener} to respond to button clicks.
+ * SignupUI is the sign-up screen of the application.
+ * It allows new users to register by providing a username and password,
+ * and handles input validation, password confirmation, and writing to file.
  */
 public class SignupUI extends BackgroundPanel implements ActionListener {
 
@@ -87,7 +81,7 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
         add(backBtn);
 
         // Output label
-        outputLbl.setBounds(50, 480, 300, 40); // shift below confirm password
+        outputLbl.setBounds(50, 480, 300, 40); 
         outputLbl.setFont(fieldFont);
         outputLbl.setForeground(Color.RED);
         add(outputLbl);
@@ -95,7 +89,7 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
     }
 
     /**
-     * Handles button events for "Sign Up" and "Login" buttons.
+     * Handles button events for Sign Up and Login buttons.
      *
      * @param e the ActionEvent triggered by the button press
      */
@@ -108,7 +102,6 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
         if (e.getSource() == signupBtn) {
 
             if (passwordFld.getPassword().length == 0) {
-                // TODO: instead of Sout, output this in a textField
                 outputLbl.setText("Please enter a password.");
                 return;
             }
@@ -145,7 +138,6 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
                         + " or your passwords don't match.</html>");
 
             }
-            // write new account to the txt file
 
         }
 
