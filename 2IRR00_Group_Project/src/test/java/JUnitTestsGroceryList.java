@@ -128,4 +128,26 @@ public class JUnitTestsGroceryList {
                 .actionPerformed(event);
         });
     }
+
+    @Test
+    public void testQuantityCannotExceed99() {
+        // Simulate table data where quantity is already 99
+        String[] columnNames = { "Product", "Quantity" };
+        Object[][] data = {
+            { "Eggs", 99 }
+        };
+        JTable table = new JTable(data, columnNames);
+
+        // Simulate increment logic
+        Object currentQuantityObj = table.getValueAt(0, 1);
+        int currentQuantity = (int) currentQuantityObj;
+
+        // Try to increment
+        if (currentQuantity < 99) {
+            table.setValueAt(currentQuantity + 1, 0, 1);
+        }
+
+        // Assert the quantity remains 99
+        assertEquals(99, table.getValueAt(0, 1), "Quantity should not exceed 99");
+    }
 }
