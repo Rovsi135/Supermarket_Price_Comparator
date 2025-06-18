@@ -10,6 +10,7 @@ import java.awt.Graphics2D;
 import java.awt.RenderingHints;
 import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -20,6 +21,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.event.TableModelEvent;
 import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
@@ -63,8 +65,7 @@ public class GroceryOutputUI extends BackgroundPanel {
     private final int screenHeight = 750;
     private int numberOfStores;
     private final List<StoreType> storeList;
-    private final Map<String, StoreType> highlightedItems 
-        = new HashMap<>(); // Track which store has each item
+    private final Map<String, StoreType> highlightedItems = new HashMap<>(); // Track which store has each item
     // highlighted
 
     private DefaultTableModel tableModel;
@@ -81,8 +82,10 @@ public class GroceryOutputUI extends BackgroundPanel {
 
     // Add this field to store bought state for each item per store
     private Map<StoreType, Map<String, Boolean>> boughtState = new HashMap<>();
+    // at top of class
+    private final Set<String> exportedItems = new HashSet<>();
 
-    public GroceryOutputUI(        
+    public GroceryOutputUI(
             Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList) {
 
         super("2IRR00_Group_Project/src/main/resources/bg1.PNG");
@@ -255,6 +258,12 @@ public class GroceryOutputUI extends BackgroundPanel {
             configureTable(tbl);
             populateTopTable(store);
 
+            HighlightRenderer topRenderer = new HighlightRenderer(
+                    highlightedItems, exportedItems, store);
+            for (int col = 0; col < tbl.getColumnCount(); col++) {
+                tbl.getColumnModel().getColumn(col).setCellRenderer(topRenderer);
+            }
+
             JScrollPane scroll = new JScrollPane(tbl);
             scroll.setBounds(x, tableY, tableWidth, tableHeight);
             add(scroll);
@@ -270,13 +279,32 @@ public class GroceryOutputUI extends BackgroundPanel {
             lbl.setBounds(x, tableY2 - labelHeight, tableWidth, labelHeight);
             add(lbl);
 
-            JTable tbl = new JTable() {
+            DefaultTableModel model = new DefaultTableModel(
+                    new String[] { "Item", "Q", "P", "B" }, 0) {
                 @Override
-                public boolean isCellEditable(int row, int column) {
-                    // Make the checkbox column editable
-                    return column == 3 || super.isCellEditable(row, column);
+                public Class<?> getColumnClass(int columnIndex) {
+                    return switch (columnIndex) {
+                        case 1 -> Integer.class;
+                        case 2 -> String.class;
+                        case 3 -> Boolean.class;
+                        default -> String.class;
+                    };
                 }
             };
+
+            JTable tbl = new JTable(model) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    // only the "B" column (index 3) can ever be clicked
+                    if (column == 3) {
+                        String itemName = getValueAt(row, 0).toString();
+                        // once exported, lock it
+                        return !exportedItems.contains(itemName);
+                    }
+                    return false;
+                }
+            };
+
             configureTable(tbl);
             populateBottomTableNoTotal(store, tbl);
             // Add mouse listener for highlighting
@@ -328,8 +356,7 @@ public class GroceryOutputUI extends BackgroundPanel {
                                     highlightedItems.remove(itemName);
                                     // Re-run the distribution algorithm to update byStore
                                     Map<String, Integer> newGroceryList = new java.util.HashMap<>();
-                                    for (Map.Entry<Item, Integer> e : 
-                                        selectedItemsAndQuantities.entrySet()) {
+                                    for (Map.Entry<Item, Integer> e : selectedItemsAndQuantities.entrySet()) {
 
                                         newGroceryList.put(e.getKey().getName(), e.getValue());
                                     }
@@ -347,7 +374,9 @@ public class GroceryOutputUI extends BackgroundPanel {
                     }
                 }
             });
-            HighlightRenderer highlightRenderer = new HighlightRenderer(highlightedItems, store);
+            HighlightRenderer highlightRenderer = new HighlightRenderer(
+                    highlightedItems, exportedItems, store);
+
             for (int col = 0; col < tbl.getColumnCount(); col++) {
                 tbl.getColumnModel().getColumn(col).setCellRenderer(highlightRenderer);
             }
@@ -387,19 +416,38 @@ public class GroceryOutputUI extends BackgroundPanel {
             Integer quantity = entry.getValue();
             Double price = entry.getKey().getPriceMap().get(currStore);
             if (price != null) {
-                Boolean bought = storeBought.getOrDefault(name, Boolean.FALSE);
                 model.addRow(new Object[] {
-                    name, quantity, euro + String.format("%.2f", price), bought
+                        name, quantity, euro + String.format("%.2f", price), Boolean.FALSE
                 });
             }
         }
         // Add a TableModelListener to update bought state when checkbox is clicked
         model.addTableModelListener(e -> {
-            if (e.getType() == javax.swing.event.TableModelEvent.UPDATE && e.getColumn() == 3) {
+            if (e.getType() == TableModelEvent.UPDATE && e.getColumn() == 3) {
                 int row = e.getFirstRow();
                 String itemName = model.getValueAt(row, 0).toString();
                 Boolean bought = (Boolean) model.getValueAt(row, 3);
-                storeBought.put(itemName, bought);
+
+                // update your in-memory state
+                boughtState.get(currStore).put(itemName, bought);
+
+                if (bought && exportedItems.add(itemName)) {
+                    // 1) export to file
+                    int qty = (Integer) model.getValueAt(row, 1);
+                    // InventoryUI.addItemToFile(itemName, qty, "Inventory.txt");
+
+                    // 2) make this store the highlighted one for that item
+                    highlightedItems.put(itemName, currStore);
+
+                    // 3) repaint all tables so
+                    // - the B checkbox stays checked/disabled
+                    // - all matching rows across top and bottom turn RED (or YELLOW if also
+                    // cheapest)
+                    repaintAllTables();
+
+                    // 4) refresh totals if you want the selected‐total view to update
+                    updateTotals();
+                }
             }
         });
     }
@@ -537,7 +585,6 @@ public class GroceryOutputUI extends BackgroundPanel {
         TableColumn qtyCol = jtable.getColumnModel().getColumn(1);
         qtyCol.setCellEditor(null);
         TableColumn boughtCol = jtable.getColumnModel().getColumn(3);
-        boughtCol.setCellEditor(null);
 
         for (int c = 0; c < 3; c++) {
             TableColumn col = jtable.getColumnModel().getColumn(c);
@@ -608,26 +655,36 @@ public class GroceryOutputUI extends BackgroundPanel {
      */
     private static class HighlightRenderer extends DefaultTableCellRenderer {
         private final Map<String, StoreType> highlightedItems;
+        private final Set<String> exportedItems;
         private final StoreType currentStore;
 
-        public HighlightRenderer(Map<String, StoreType> highlightedItems, StoreType currentStore) {
+        public HighlightRenderer(Map<String, StoreType> highlightedItems,
+                Set<String> exportedItems,
+                StoreType currentStore) {
             this.highlightedItems = highlightedItems;
+            this.exportedItems = exportedItems;
             this.currentStore = currentStore;
         }
 
         @Override
-        public java.awt.Component getTableCellRendererComponent(
-                JTable table, Object value, boolean isSelected,
-                boolean hasFocus, int row, int column) {
-
-            java.awt.Component c = super.getTableCellRendererComponent(
+        public Component getTableCellRendererComponent(JTable table,
+                Object value,
+                boolean isSelected,
+                boolean hasFocus,
+                int row, int column) {
+            Component c = super.getTableCellRendererComponent(
                     table, value, isSelected, hasFocus, row, column);
 
             String itemName = table.getValueAt(row, 0).toString();
-            StoreType highlightedStore = highlightedItems.get(itemName);
+            boolean isExp = exportedItems.contains(itemName);
+            boolean isHl = highlightedItems.get(itemName) == currentStore;
 
-            if (highlightedStore == currentStore) {
-                c.setBackground(new Color(180, 236, 206)); // Teal
+            if (isExp && isHl) {
+                c.setBackground(new Color(180, 236, 206));
+            } else if (isExp) {
+                c.setBackground(Color.LIGHT_GRAY);
+            } else if (isHl) {
+                c.setBackground(Color.decode("#29FF8D")); // teal
             } else {
                 c.setBackground(Color.WHITE);
             }
@@ -661,5 +718,17 @@ public class GroceryOutputUI extends BackgroundPanel {
         }
 
         storeTableTotalLabels.clear();
+    }
+
+    private void repaintAllTables() {
+        for (Component comp : getComponents()) {
+            if (comp instanceof JScrollPane) {
+                JScrollPane scroll = (JScrollPane) comp;
+                Component view = scroll.getViewport().getView();
+                if (view instanceof JTable) {
+                    ((JTable) view).repaint();
+                }
+            }
+        }
     }
 }

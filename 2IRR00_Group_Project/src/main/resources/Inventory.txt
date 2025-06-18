@@ -1,3 +1,4 @@
 aaa,soy,5,2026-06-18,No
 zparikan,deneme,2,2028-06-18,No
 melisa,asd,4,2022-06-18,⚠ EXPIRED ⚠
+a,a,1,2029-06-18,No

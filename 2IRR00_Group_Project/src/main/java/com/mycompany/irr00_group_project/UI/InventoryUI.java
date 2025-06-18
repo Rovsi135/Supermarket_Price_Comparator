@@ -351,7 +351,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * file path parameter allows different files than Inventory.txt to be used for testing.
      *  */ 
     public void addItemToFile(String itemName, int quantity, String relFilePath) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePat)) {
             // Allows adding a row to pantry from outside InventoryUI
             // Use today as a placeholder expiration date since groceryList doesnt have exp dates
             writer.write(itemName + "," + quantity + "," 
