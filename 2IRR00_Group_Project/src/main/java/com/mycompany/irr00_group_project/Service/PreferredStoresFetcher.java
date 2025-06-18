@@ -7,20 +7,12 @@ import java.io.IOException;
 import com.mycompany.irr00_group_project.App;
 
 /**
- * The {@code PreferredStoresFetcher} class provides a utility method for
- * retrieving
- * a user's preferred store configuration from the ID and password file.
- * <p>
- * It reads from the file {@code IDandPasswords.txt}, identifies the matching
- * line for
- * the given username and password, and updates the
- * {@link App#preferredStoreLine} field
- * accordingly.
- * <p>
- * This class is intended for static access only and does not maintain any
- * internal state.
- *
+ * This class reads the login file to find a user’s preferred store.
  * 
+ * It looks for the matching user ID and password,
+ * then sets the preferred store value in the preferredStoreLine field.
+ * 
+ * The class only has static methods and doesn’t store any data itself.
  */
 public class PreferredStoresFetcher {
     /**
@@ -44,7 +36,7 @@ public class PreferredStoresFetcher {
                 }
             }
         } catch (IOException ex) {
-            ex.printStackTrace(); // Optional: show in GUI instead
+            ex.printStackTrace();
         }
     }
 }

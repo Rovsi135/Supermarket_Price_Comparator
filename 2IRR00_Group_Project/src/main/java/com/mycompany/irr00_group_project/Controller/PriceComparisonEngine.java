@@ -10,18 +10,13 @@ import com.mycompany.irr00_group_project.Model.StoreType;
 import com.mycompany.irr00_group_project.Service.ItemRepository;
 
 /**
- * The {@code PriceComparisonEngine} is responsible for distributing grocery
- * items
- * among the selected stores based on which store offers the lowest price for
- * each item.
- * <p>
- * It works with a given {@link ItemRepository} to fetch item data and uses
- * store-specific pricing to determine the most cost-effective distribution.
- * <p>
- * Output is structured as a {@code Map<StoreType, Map<Item, Integer>>}, which
- * maps
- * each store to its assigned items and their respective quantities.
+ * This class distributes grocery items to the stores where they are cheapest.
  * 
+ * It gets item data from an ItemRepository and assigns each item to the store
+ * with the lowest price among the user's selected stores.
+ * 
+ * The result is a map showing which items and quantities should be bought from
+ * each store.
  */
 public class PriceComparisonEngine {
 
@@ -30,11 +25,8 @@ public class PriceComparisonEngine {
     private ItemRepository repo;
 
     /**
-     * Constructs a new {@code PriceComparisonEngine} using the provided item
-     * repository.
-     * Loads all items into memory for use in future comparisons.
-     *
-     * @param repo the {@link ItemRepository} that supplies item data and prices
+     * Constructs the engine with the given item repository.
+     * Loads all items into memory.
      */
     public PriceComparisonEngine(ItemRepository repo) {
         this.repo = repo;
@@ -42,12 +34,12 @@ public class PriceComparisonEngine {
     }
 
     /**
-     * Distributes the user's preferred grocery items across the selected stores
-     * based on where each item is cheapest.
+     * Distributes preferred items among the selected stores,
+     * assigning each item to the store where it is cheapest.
      *
-     * @param preferredStores the set of stores the user wants to compare
-     * @param preferredItems  a map of item names to quantities selected by the user
-     * @return a mapping from each store to its assigned items and their quantities
+     * @param preferredStores stores the user wants to compare
+     * @param preferredItems map of item names to quantities
+     * @return map of each store to its assigned items and quantities
      */
     public Map<StoreType, Map<Item, Integer>> distributeAmongStores(Set<StoreType> preferredStores,
             Map<String, Integer> preferredItems) {
@@ -60,23 +52,25 @@ public class PriceComparisonEngine {
         return byStore;
     }
 
+    // Initialize empty item maps for each preferred store
     private void initializeMapByStore(Set<StoreType> preferredStores) {
         for (StoreType s : preferredStores) {
             byStore.put(s, new HashMap<>());
         }
     }
 
+    // Assign each preferred item to the store with the lowest price
     private void constructStoreToItemHashmap(Set<StoreType> preferredStores,
             Map<String, Integer> preferredItems) {
 
         for (Map.Entry<String, Integer> entry : preferredItems.entrySet()) {
-            // Find the item given the string query.
+            // Get item by name
             Item currItem = allItemsByName.get(entry.getKey());
-            // Find the store that the item is cheapest at.
+            // Find cheapest store for this item among preferred stores
             StoreType currCheapestStore = currItem.getCheapestStoreInSet(preferredStores);
-            // Get the quantity
             int quantity = entry.getValue();
 
+            // Add item and quantity to the cheapest store's map
             byStore.get(currCheapestStore).put(currItem, quantity);
         }
     }

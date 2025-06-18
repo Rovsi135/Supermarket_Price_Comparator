@@ -23,7 +23,6 @@ import com.mycompany.irr00_group_project.Model.StoreType;
 
 /**
  * Controller class for managing grocery list functionality in the UI.
- * 
  * This class provides ActionListeners for UI buttons, handles loading
  * product names from a CSV file, saving user store preferences, and
  * preparing data for the price comparison algorithm.
@@ -34,16 +33,12 @@ public class GroceryListController {
      * Creates an ActionListener that saves the user's selected preferred grocery
      * stores to a local file (`IDandPasswords.txt`), updating their preferences
      * next to their credentials.
-     * 
      * This ensures that the next time the user logs in, their previously selected
      * stores are automatically pre-checked in the UI.
      * 
-     * * @param checkboxes a mapping of StoreType enums to their corresponding
-     * JCheckBox
-     * 
-     * @param parent the UI component used as a parent for any popup dialogs
-     * 
-     * @return ActionListener that performs the save operation on click
+     * @param checkboxes a mapping of StoreType enums to their corresponding JCheckBox.
+     * @param parent the UI component used as a parent for any popup dialogs.
+     * @return ActionListener that performs the save operation on click.
      */
     public static ActionListener savePreferredStoresAction(
             Map<StoreType, JCheckBox> checkboxes, Component parent) {
@@ -111,24 +106,14 @@ public class GroceryListController {
     }
 
     /**
-     * Loads a set of unique product names from groceryAPI.csv
-     * 
-     * loadUniqueProductNames allows the appropriate items are loaded in the grocery
-     * item list
-     * dropdown menu. The list is read from the csv file, the items selected by the
-     * user gets added
-     * to the items LinkedHashSet.
-     * 
+     * Loads a set of unique product names from groceryAPI.csv.
      * This method skips the header line, reads each row, and extracts the product
-     * name
-     * from the first column. The results are returned as a LinkedHashSet to
-     * preserve
-     * insertion order and ensure uniqueness.
+     * name from the first column.
+     * The results are returned as a LinkedHashSet 
+     * to preserve insertion order and ensure uniqueness.
      * 
-     * 
-     * @param filepath the path to the CSV file containing the grocery items
-     * 
-     * @return a Set of unique product names from the CSV file
+     * @param filepath the path to the CSV file containing the grocery items.
+     * @return a Set of unique product names from the CSV file.
      */
     public static Set<String> loadUniqueProductNames(String filepath) {
         Set<String> items = new LinkedHashSet<>();
@@ -152,15 +137,14 @@ public class GroceryListController {
     }
 
     /**
-     * Action listener for calculate button, prepares the inputs for price
-     * comparison algorithm.
-     * Converts grocery list to Hashmap.
+     * Action listener for calculate button, prepares the inputs for price comparison algorithm.
+     * Converts grocery list to HashMap.
      * Stores the checkboxed grocery stores data via setting enums.
      * 
+     * @param checkboxes Map of StoreType enums to JCheckBox representing store selection.
      * @param groceryTable JTable with the grocery list.
-     * @return ActionListener that processes and forwards the data to the comparison
-     *         engine
-     * 
+     * @param parent UI component used as parent for dialogs.
+     * @return ActionListener that processes and forwards the data to the comparison engine.
      */
     public static ActionListener savePreferredStoresForAlgorithm(
             Map<StoreType, JCheckBox> checkboxes,
@@ -182,14 +166,11 @@ public class GroceryListController {
                 groceryList.put(product, quantity);
             }
 
-            // Pass to price comparison
-            // PriceComparisonEngine engine = new PriceComparisonEngine();
-            // engine.comparePrices(groceryList, selectedStores);
-
             if (selectedStores.isEmpty()) {
                 JOptionPane.showMessageDialog(parent, "Please select stores.");
                 return;
             }
+
             System.out.println(selectedStores);
             System.out.println(groceryList);
 

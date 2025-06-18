@@ -70,7 +70,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
         setPreferredSize(new Dimension(screenWidth, screenHeight));
         setBackground(Color.WHITE);
-        setFocusable(true); // Only needed if keyboard inputs are going to be used
+        setFocusable(true);
         setLayout(null);
 
         HomeBar homeBar = new HomeBar();
@@ -146,7 +146,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
         // Wrap jtable in JScrollPane
         JScrollPane scrollPane = new JScrollPane(jtable);
-        scrollPane.setBounds(20, 80, 360, 300); // Adjust as needed
+        scrollPane.setBounds(20, 80, 360, 300);
         add(scrollPane);
 
 

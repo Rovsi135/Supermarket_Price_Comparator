@@ -7,38 +7,23 @@ import com.mycompany.irr00_group_project.Model.Item;
 import com.mycompany.irr00_group_project.Model.StoreType;
 
 /**
- * Repository interface for retrieving grocery item data and available store
- * types.
+ * Interface to get grocery items and store types.
  * 
- * Implementations of this interface should provide methods to fetch the full
- * catalog of {@link Item} instances keyed by product name as string, as well as the set of all
- * {@link StoreType} values encountered in the data source.
- * 
- * Beyond file-based sources like
- * {@code DatabaseAccessor}, future implementations may fetch live pricing
- * data by calling public store APIs.
- * This design allows swapping data sources without modifying the business
- * logic.
- *
- * 
+ * Different implementations can load data from files or online sources.
  */
 public interface ItemRepository {
 
     /**
-     * Fetches the full catalog of items, accessible by their unique product name.
-     *
-     * @return an unmodifiable map where each key is an item name and each value is
-     *         the corresponding {@link Item}
+     * Gets all grocery items by their name.
+     * 
+     * @return a map of item names to their {@link Item} objects
      */
     Map<String, Item> getAllItemsByName();
 
     /**
-     * Retrieves the set of all store types available in the repository.
-     * <p>
-     * Allows clients to discover which stores have pricing data.
-     *
-     * @return an unmodifiable set of {@link StoreType} values supported by this
-     *         repository
+     * Gets all store types available.
+     * 
+     * @return a set of all {@link StoreType} values
      */
     Set<StoreType> getAvailableStores();
 }
