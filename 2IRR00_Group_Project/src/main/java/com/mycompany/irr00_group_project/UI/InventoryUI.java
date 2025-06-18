@@ -321,6 +321,26 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         } catch (IOException e) {
             e.printStackTrace();
         }
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
