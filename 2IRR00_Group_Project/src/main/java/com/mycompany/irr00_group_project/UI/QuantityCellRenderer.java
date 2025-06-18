@@ -13,20 +13,13 @@ import javax.swing.JTable;
 import javax.swing.table.TableCellRenderer;
 
 /**
- * Visual-only cell renderer for displaying quantity controls in a JTable cell.
- *
- * This renderer shows a quantity value flanked by minus ("-"), plus ("+"), and
- * delete ("x") buttons to create a consistent UI appearance with
- * {@link QuantityCellEditor},
- * but without allowing user interaction. The buttons here are purely
- * decorative.
- *
- * Implements {@link TableCellRenderer} to define how the cell is rendered.
+ * QuantityCellRenderer provides a custom visual renderer for table cells 
+ * representing quantity controls in a JTable. 
+ * They visually suggest increment, decrement, and delete actions.
  */
 public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
 
-    // these components are there to show and visualize, but they are not actually
-    // clickable
+    // non-clickable components
     private final JButton minus = new JButton("-");
     private final JLabel quantityLabel = new JLabel();
     private final JButton plus = new JButton("+");
@@ -62,12 +55,15 @@ public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
         setOpaque(true);
     }
 
-    // called for each row in the quantity column
-    // it is given the quantity value and displays it
 
-    // Object value: the actual quantity data of the cell
-    // boolean isSelected: the row is selected
-    // boolean hasFocus: the specific cell is focused
+    /** 
+    * Called for each row in the quantity column
+    * it is given the quantity value and displays it.
+    *
+    * Object value: the actual quantity data of the cell
+    * boolean isSelected: the row is selected
+    * boolean hasFocus: the specific cell is focused
+    */ 
 
     @Override
     public Component getTableCellRendererComponent(JTable table, Object value,

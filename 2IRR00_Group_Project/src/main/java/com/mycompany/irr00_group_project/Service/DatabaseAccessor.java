@@ -31,6 +31,7 @@ public class DatabaseAccessor implements ItemRepository {
 
     /**
      * Creates a DatabaseAccessor with a custom file path. Useful for testing.
+     * 
      * @param filePath Path to CSV file.
      */
     public DatabaseAccessor(String filePath) {
@@ -84,6 +85,7 @@ public class DatabaseAccessor implements ItemRepository {
 
     /**
      * Loads grocery data from the specified CSV file path.
+     * 
      * @param filePath Path to CSV file.
      */
     private void loadGroceryData(String filePath) {
@@ -147,6 +149,7 @@ public class DatabaseAccessor implements ItemRepository {
 
     /**
      * Gets the set of available store types parsed from the CSV.
+     * 
      * @return Set of StoreType enums.
      */
     @Override
@@ -156,6 +159,7 @@ public class DatabaseAccessor implements ItemRepository {
 
     /**
      * Gets a map of all grocery items by name.
+     * 
      * @return Map with product name as key and Item as value.
      */
     @Override
@@ -165,6 +169,7 @@ public class DatabaseAccessor implements ItemRepository {
 
     /**
      * Gets the internal map of item names to Item objects.
+     * 
      * @return Map of item names to Item instances.
      */
     public Map<String, Item> getNameToItemMap() {

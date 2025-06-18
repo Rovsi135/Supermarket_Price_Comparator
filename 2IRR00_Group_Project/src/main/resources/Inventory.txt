@@ -1,8 +1,9 @@
 aaa,soy,5,2026-06-18,No
 zparikan,deneme,2,2028-06-18,No
-melisa,asd,4,2022-06-18,⚠ EXPIRED ⚠
+melisa,aaa,1,2025-06-15,⚠ EXPIRED ⚠
+melisa,a,1,2025-06-18,⚠ NEAR EXPIRY ⚠
+melisa,aaaaa,1,2025-06-19,⚠ NEAR EXPIRY ⚠
+melisa,sdadas,1,2025-06-17,⚠ EXPIRED ⚠
 l,Cola,1,2025-06-18,⚠ NEAR EXPIRY ⚠
 l,Cola,1,2025-06-18,⚠ NEAR EXPIRY ⚠
-melisa,asd,8,2022-06-18,⚠ EXPIRED ⚠
-melisa,asda,2,2025-06-18,⚠ NEAR EXPIRY ⚠
-melisa,asda,1,2027-06-18,No
+l,tori,1,2026-06-18,No
