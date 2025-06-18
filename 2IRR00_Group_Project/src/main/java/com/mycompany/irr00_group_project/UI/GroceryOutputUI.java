@@ -2,6 +2,7 @@ package com.mycompany.irr00_group_project.UI;
 
 import java.awt.BorderLayout;
 import java.awt.Color;
+import java.awt.Component;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.Graphics;
@@ -19,6 +20,7 @@ import javax.swing.JPanel;
 import javax.swing.JScrollPane;
 import javax.swing.JTable;
 import javax.swing.SwingConstants;
+import javax.swing.table.DefaultTableCellRenderer;
 import javax.swing.table.DefaultTableModel;
 import javax.swing.table.TableColumn;
 
@@ -26,45 +28,120 @@ import com.mycompany.irr00_group_project.Controller.PriceComparisonEngine;
 import com.mycompany.irr00_group_project.Model.HomeBar;
 import com.mycompany.irr00_group_project.Model.Item;
 import com.mycompany.irr00_group_project.Model.StoreType;
+import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.ItemRepository;
 
+/**
+ * {@code GroceryOutputUI} represents the final output screen of the grocery
+ * comparison app.
+ * <p>
+ * It displays tables per store showing how items are distributed, enables user
+ * interaction
+ * through clicking (to highlight preferred store or remove items), and
+ * dynamically updates
+ * both the individual and total prices based on selections.
+ * <p>
+ * The layout is custom-built using null layout with absolute positioning, and
+ * includes:
+ * <ul>
+ * <li>Tables per store for comparison</li>
+ * <li>Highlighting of the cheapest or selected store for each item</li>
+ * <li>Check boxes to mark items as "bought"</li>
+ * <li>Per-store and total cost summaries</li>
+ * </ul>
+ * 
+ * This class relies on {@link PriceComparisonEngine} to compute optimized
+ * distribution
+ * across the selected stores and integrates UI rendering with business logic.
+ *
+ * @author Rovshan Ayyubov
+ * @author Ege Uyguner
+ */
 public class GroceryOutputUI extends JPanel {
 
     private final int screenWidth = 400;
     private final int screenHeight = 750;
     private int numberOfStores;
     private final List<StoreType> storeList;
+    private final Map<String, StoreType> highlightedItems = new HashMap<>(); // Track which store has each item
+                                                                             // highlighted
 
     private DefaultTableModel tableModel;
     Map<StoreType, Map<Item, Integer>> byStore;
     Map<Item, Integer> selectedItemsAndQuantities;
 
-    public GroceryOutputUI(Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList,
-            ItemRepository itemRepo, PriceComparisonEngine compEngine) {
+    private JLabel selectedTotalCenterLabel;
 
+    private Map<StoreType, JLabel> storeTableTotalLabels = new HashMap<>();
+    private JLabel minimumTotalLabel;
+
+    private Set<StoreType> selectedStoresRef;
+    private PriceComparisonEngine compEngineRef;
+
+    // Add this field to store bought state for each item per store
+    private Map<StoreType, Map<String, Boolean>> boughtState = new HashMap<>();
+
+    public GroceryOutputUI(
+            Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList) {
+
+        // Initialize repository and price engine to compute optimized item distribution
+        ItemRepository itemRepo = new DatabaseAccessor();
+        PriceComparisonEngine compEngine = new PriceComparisonEngine(itemRepo);
+
+        // Distribute items optimally across selected stores
         byStore = compEngine.distributeAmongStores(
                 selectedStores,
                 selectedGroceryList);
 
+        // Convert item names to Item objects with quantities
         selectedItemsAndQuantities = convertStringToIntegerMapToItemToIntegerMap(
                 selectedGroceryList,
                 itemRepo.getAllItemsByName());
 
+        // Keep store references as List for layout and updates
         this.storeList = new ArrayList<>(selectedStores);
-
         numberOfStores = selectedStores.size();
+        this.selectedStoresRef = selectedStores;
+        this.compEngineRef = compEngine;
 
+        // Initialize highlighting with cheapest items
+        for (Map.Entry<Item, Integer> entry : selectedItemsAndQuantities.entrySet()) {
+            Item item = entry.getKey();
+            StoreType cheapestStore = null;
+            double cheapestPrice = Double.MAX_VALUE;
+
+            for (StoreType store : selectedStores) {
+                Double price = item.getPriceMap().get(store);
+                if (price != null && price < cheapestPrice) {
+                    cheapestPrice = price;
+                    cheapestStore = store;
+                }
+            }
+
+            if (cheapestStore != null) {
+                highlightedItems.put(item.getName(), cheapestStore);
+            }
+        }
+
+        // init layout
         setLayout(null);
         setPreferredSize(new Dimension(400, 750));
+        // build ui
         setComponents();
 
     }
 
+    /**
+     * Initializes and adds all UI components to the panel.
+     * <p>
+     * This includes the header, store labels, tables, cost totals, and home bar.
+     */
     private void setComponents() {
         initHeaderAndStores();
         initTables();
         initTotal();
         initHomeBar();
+        updateTotals();
     }
 
     // Header and "Stores" grouped together
@@ -112,11 +189,19 @@ public class GroceryOutputUI extends JPanel {
         add(storesPanel);
     }
 
-    // Create tables per store
+    /**
+     * Creates two rows of tables:
+     * <ul>
+     * <li>Top row: optimal distribution per store</li>
+     * <li>Bottom row: user-interactive selection per store</li>
+     * </ul>
+     * Adds per-store labels and handles mouse interactions for highlighting and
+     * removing items.
+     */
     private void initTables() {
         int tableWidth = 125;
-        int tableHeight = 200;
-        int tableY = 75;
+        int tableHeight = 220;
+        int tableY = 100; // Move tables lower
         int labelHeight = 20;
         int w = screenWidth;
         int n = numberOfStores;
@@ -125,6 +210,33 @@ public class GroceryOutputUI extends JPanel {
             return;
         }
         int padding = (w - n * tableWidth) / (n + 1);
+
+        // Add a single Minimum Total label above the top tables, aligned with the
+        // Budgy's List header and top right
+        int minTotalLabelWidth = 200;
+        int minTotalLabelHeight = 30;
+        int minTotalLabelY = 15;
+        int minTotalLabelX = screenWidth - minTotalLabelWidth - 10;
+        if (minimumTotalLabel == null) {
+            minimumTotalLabel = new JLabel();
+            minimumTotalLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+            minimumTotalLabel.setHorizontalAlignment(SwingConstants.RIGHT);
+            minimumTotalLabel.setBounds(
+                    minTotalLabelX, minTotalLabelY, minTotalLabelWidth, minTotalLabelHeight);
+            minimumTotalLabel.setOpaque(false);
+            add(minimumTotalLabel);
+        }
+
+        // Add a single Selected Total label under the store totals, centered
+        if (selectedTotalCenterLabel == null) {
+            selectedTotalCenterLabel = new JLabel();
+            selectedTotalCenterLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+            selectedTotalCenterLabel.setHorizontalAlignment(SwingConstants.CENTER);
+            selectedTotalCenterLabel.setBounds(
+                    0, tableY + tableHeight * 2 + 60 + labelHeight + 20, screenWidth, 30);
+            add(selectedTotalCenterLabel);
+        }
+
         // Tables at the top
         for (int i = 0; i < n; i++) {
             StoreType store = storeList.get(i);
@@ -143,9 +255,8 @@ public class GroceryOutputUI extends JPanel {
             add(scroll);
         }
 
-        // Tables at the bottom
-        int tableY2 = tableY + tableHeight + 100;
-        tableHeight += 100;
+        // Restore bottom tables Y position and height
+        int tableY2 = tableY + tableHeight + 60;
         for (int i = 0; i < n; i++) {
             StoreType store = storeList.get(i);
             int x = padding + i * (tableWidth + padding);
@@ -154,60 +265,246 @@ public class GroceryOutputUI extends JPanel {
             lbl.setBounds(x, tableY2 - labelHeight, tableWidth, labelHeight);
             add(lbl);
 
-            JTable tbl = new JTable();
+            JTable tbl = new JTable() {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    // Make the checkbox column editable
+                    return column == 3 || super.isCellEditable(row, column);
+                }
+            };
             configureTable(tbl);
-            populateBottomTable(store);
+            populateBottomTableNoTotal(store, tbl);
+            // Add mouse listener for highlighting
+            tbl.addMouseListener(new java.awt.event.MouseAdapter() {
+                @Override
+                public void mouseClicked(java.awt.event.MouseEvent evt) {
+                    int row = tbl.rowAtPoint(evt.getPoint());
+                    int col = tbl.columnAtPoint(evt.getPoint());
+                    // Left click: highlight
+                    if (evt.getButton() == java.awt.event.MouseEvent.BUTTON1) {
+                        if (row >= 0 && col == 0) {
+                            String itemName = tbl.getValueAt(row, 0).toString();
+                            if (highlightedItems.get(itemName) != store) {
+                                highlightedItems.put(itemName, store);
+                                for (Component comp : getComponents()) {
+                                    if (comp instanceof JScrollPane) {
+                                        JScrollPane scroll = (JScrollPane) comp;
+                                        if (scroll.getViewport().getView() instanceof JTable) {
+                                            JTable table = (JTable) scroll.getViewport().getView();
+                                            table.repaint();
+                                        }
+                                    }
+                                }
+                                updateTotals();
+                            }
+                        }
+                    }
+                    // Right click: remove item
+                    if (evt.getButton() == java.awt.event.MouseEvent.BUTTON3) {
+                        if (row >= 0 && col == 0) {
+                            String itemName = tbl.getValueAt(row, 0).toString();
+                            int confirm = javax.swing.JOptionPane.showConfirmDialog(
+                                    GroceryOutputUI.this,
+                                    "Are you sure you want to remove the item?",
+                                    "Remove Item",
+                                    javax.swing.JOptionPane.YES_NO_OPTION);
+                            if (confirm == javax.swing.JOptionPane.YES_OPTION) {
+                                // Remove from selectedItemsAndQuantities
+                                Item toRemove = null;
+                                for (Item item : selectedItemsAndQuantities.keySet()) {
+                                    if (item.getName().equals(itemName)) {
+                                        toRemove = item;
+                                        break;
+                                    }
+                                }
+                                if (toRemove != null) {
+                                    selectedItemsAndQuantities.remove(toRemove);
+                                    // Also remove from highlights
+                                    highlightedItems.remove(itemName);
+                                    // Re-run the distribution algorithm to update byStore
+                                    Map<String, Integer> newGroceryList = new java.util.HashMap<>();
+                                    for (Map.Entry<Item, Integer> e : selectedItemsAndQuantities.entrySet()) {
 
+                                        newGroceryList.put(e.getKey().getName(), e.getValue());
+                                    }
+                                    byStore = compEngineRef.distributeAmongStores(
+                                            selectedStoresRef, newGroceryList);
+                                    // Rebuild all tables
+                                    removeAllTablesAndTotals();
+                                    initTables();
+                                    updateTotals();
+                                    revalidate();
+                                    repaint();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            HighlightRenderer highlightRenderer = new HighlightRenderer(highlightedItems, store);
+            for (int col = 0; col < tbl.getColumnCount(); col++) {
+                tbl.getColumnModel().getColumn(col).setCellRenderer(highlightRenderer);
+            }
             JScrollPane scroll = new JScrollPane(tbl);
             scroll.setBounds(x, tableY2, tableWidth, tableHeight);
             add(scroll);
-        }
 
+            // Add store total label under the table
+            JLabel storeTotalLabel = new JLabel();
+            storeTotalLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
+            storeTotalLabel.setHorizontalAlignment(SwingConstants.CENTER);
+            storeTotalLabel.setBounds(x, tableY2 + tableHeight + 2, tableWidth, 18);
+            add(storeTotalLabel);
+            storeTableTotalLabels.put(store, storeTotalLabel);
+        }
     }
 
-    private void populateBottomTable(StoreType currStore) {
-
-        // populate rows if data exists
-
+    /**
+     * Fills the bottom (interactive) table for a given store with items that can be
+     * selected or marked as bought.
+     * <p>
+     * This table includes a checkbox column that is tied to the internal bought
+     * state.
+     *
+     * @param currStore the store for which this table is rendered
+     * @param tbl       the table instance to populate
+     */
+    private void populateBottomTableNoTotal(StoreType currStore, JTable tbl) {
+        DefaultTableModel model = (DefaultTableModel) tbl.getModel();
+        model.setRowCount(0);
+        String euro = new String(Character.toChars(0x20AC));
+        // Initialize bought state map for this store if needed
+        boughtState.putIfAbsent(currStore, new HashMap<>());
+        Map<String, Boolean> storeBought = boughtState.get(currStore);
         for (Map.Entry<Item, Integer> entry : selectedItemsAndQuantities.entrySet()) {
             String name = entry.getKey().getName();
             Integer quantity = entry.getValue();
             Double price = entry.getKey().getPriceMap().get(currStore);
-            String euro = new String(Character.toChars(0x20AC));
-            tableModel.addRow(
-                    new Object[] { name, quantity, euro + price.toString(), Boolean.FALSE
-                    });
-
+            if (price != null) {
+                Boolean bought = storeBought.getOrDefault(name, Boolean.FALSE);
+                model.addRow(new Object[] {
+                        name, quantity, euro + String.format("%.2f", price), bought
+                });
+            }
         }
-
+        // Add a TableModelListener to update bought state when checkbox is clicked
+        model.addTableModelListener(e -> {
+            if (e.getType() == javax.swing.event.TableModelEvent.UPDATE && e.getColumn() == 3) {
+                int row = e.getFirstRow();
+                String itemName = model.getValueAt(row, 0).toString();
+                Boolean bought = (Boolean) model.getValueAt(row, 3);
+                storeBought.put(itemName, bought);
+            }
+        });
     }
 
-    // Total cost
+    /**
+     * Calculates and updates all totals displayed on the screen.
+     * <ul>
+     * <li>Total for each store (under each bottom table)</li>
+     * <li>Selected total: based on highlighted store for each item</li>
+     * <li>Minimum total: optimal distribution across all stores</li>
+     * </ul>
+     */
+    private void updateTotals() {
+        String euroSign = new String(Character.toChars(0x20AC));
+        String euro = euroSign;
+        double grandSelectedTotal = 0.0;
+        for (Map.Entry<Item, Integer> entry : selectedItemsAndQuantities.entrySet()) {
+            Item item = entry.getKey();
+            int quantity = entry.getValue();
+            StoreType highlightedStore = highlightedItems.get(item.getName());
+            if (highlightedStore != null) {
+                Double price = item.getPriceMap().get(highlightedStore);
+                if (price != null) {
+                    grandSelectedTotal += price * quantity;
+                }
+            }
+        }
+        if (selectedTotalCenterLabel != null) {
+            selectedTotalCenterLabel.setText(
+                    "Selected Total: " + euroSign + String.format("%.2f", grandSelectedTotal));
+        }
+
+        // Update the store total labels under each table
+        for (StoreType store : storeList) {
+            double storeTotal = 0.0;
+            for (Map.Entry<Item, Integer> e : selectedItemsAndQuantities.entrySet()) {
+                Double price = e.getKey().getPriceMap().get(store);
+                if (price != null) {
+                    int qty = e.getValue();
+                    storeTotal += price * qty;
+                }
+            }
+            JLabel label = storeTableTotalLabels.get(store);
+            if (label != null) {
+                label.setText("Total: " + euro + String.format("%.2f", storeTotal));
+            }
+        }
+        // Calculate and update the Minimum Total (sum of all items in all top tables)
+        double minimumTotal = 0.0;
+        for (StoreType store : storeList) {
+            Map<Item, Integer> itemsAndQuantitiesPerStore = byStore.get(store);
+            if (itemsAndQuantitiesPerStore != null) {
+                for (Map.Entry<Item, Integer> entry : itemsAndQuantitiesPerStore.entrySet()) {
+                    Double price = entry.getKey().getPriceMap().get(store);
+                    if (price != null) {
+                        int qty = entry.getValue();
+                        minimumTotal += price * qty;
+                    }
+                }
+            }
+        }
+        if (minimumTotalLabel != null) {
+            minimumTotalLabel.setText("Budgy's Total: "
+                    + euro + String.format("%.2f", minimumTotal));
+        }
+    }
+
+    private JLabel totalLabel;
+    private JLabel selectedTotalLabel;
+
+    /**
+     * Initializes labels for showing grand total and selected total at the bottom
+     * of the screen.
+     * These are positioned underneath the second row of tables.
+     */
     private void initTotal() {
         int tableY = 75;
         int tableHeight = 200;
-        double totalPrice = 0.0;
-        for (StoreType store : storeList) {
-            Map<Item, Integer> items = byStore.get(store);
-            for (Map.Entry<Item, Integer> entry : items.entrySet()) {
-                double price = entry.getKey().getPriceMap().get(store);
-                totalPrice += price * entry.getValue();
-            }
-        }
-        String euroSign = new String(Character.toChars(0x20AC));
-        JLabel totalLabel = new JLabel("Total: " + euroSign + String.format("%.2f", totalPrice));
+
+        // Create labels for grand totals
+        totalLabel = new JLabel();
+        selectedTotalLabel = new JLabel();
+
         totalLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
-        totalLabel.setBounds(10, tableY + tableHeight, 200, 25);
+        selectedTotalLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+
+        // Position grand totals below the store totals
+        totalLabel.setBounds(10, tableY + tableHeight + 400, 200, 25);
+        selectedTotalLabel.setBounds(10, tableY + tableHeight + 425, 200, 25);
+
         add(totalLabel);
+        add(selectedTotalLabel);
     }
 
-    // Bottom HomeBar
+    /**
+     * Initializes the {@link HomeBar} navigation component displayed at the bottom.
+     */
     private void initHomeBar() {
         HomeBar homeBar = new HomeBar();
         homeBar.setBounds(0, screenHeight - 50, screenWidth, 50);
         add(homeBar);
     }
 
+    /**
+     * Applies consistent styling, column widths, and editors to the provided
+     * JTable.
+     * <p>
+     * This includes configuring column widths and setting up data types.
+     *
+     * @param jtable the table to configure
+     */
     private void configureTable(JTable jtable) {
         // create a fresh local tableModel for each table
         tableModel = new DefaultTableModel(
@@ -219,16 +516,12 @@ public class GroceryOutputUI extends JPanel {
 
             @Override
             public Class<?> getColumnClass(int columnIndex) {
-                switch (columnIndex) {
-                    case 1:
-                        return Integer.class;
-                    case 2:
-                        return String.class;
-                    case 3:
-                        return Boolean.class;
-                    default:
-                        return String.class;
-                }
+                return switch (columnIndex) {
+                    case 1 -> Integer.class;
+                    case 2 -> String.class;
+                    case 3 -> Boolean.class;
+                    default -> String.class;
+                };
             }
         };
         jtable.setModel(tableModel);
@@ -260,6 +553,12 @@ public class GroceryOutputUI extends JPanel {
 
     }
 
+    /**
+     * Populates the non-editable top table for a given store using the distribution
+     * calculated by the engine.
+     *
+     * @param currStore the store whose assigned items are to be displayed
+     */
     private void populateTopTable(StoreType currStore) {
         // populate rows if data exists
         Map<Item, Integer> itemsAndQuantitiesPerStore = byStore.get(currStore);
@@ -274,6 +573,14 @@ public class GroceryOutputUI extends JPanel {
         }
     }
 
+    /**
+     * Converts a string-keyed grocery list (item names) into a typed map with
+     * actual {@link Item} objects as keys.
+     *
+     * @param stringToIntMap  the map of item names to quantities
+     * @param stringToItemMap the map of item names to {@link Item} objects
+     * @return a map from {@link Item} to quantity
+     */
     private Map<Item, Integer> convertStringToIntegerMapToItemToIntegerMap(
             Map<String, Integer> stringToIntMap,
             Map<String, Item> stringToItemMap) {
@@ -287,5 +594,66 @@ public class GroceryOutputUI extends JPanel {
         }
 
         return itemToIntegerMap;
+    }
+
+    /**
+     * Custom cell renderer for JTable that highlights rows based on the
+     * user's selected store for each item.
+     */
+    private static class HighlightRenderer extends DefaultTableCellRenderer {
+        private final Map<String, StoreType> highlightedItems;
+        private final StoreType currentStore;
+
+        public HighlightRenderer(Map<String, StoreType> highlightedItems, StoreType currentStore) {
+            this.highlightedItems = highlightedItems;
+            this.currentStore = currentStore;
+        }
+
+        @Override
+        public java.awt.Component getTableCellRendererComponent(
+                JTable table, Object value, boolean isSelected,
+                boolean hasFocus, int row, int column) {
+
+            java.awt.Component c = super.getTableCellRendererComponent(
+                    table, value, isSelected, hasFocus, row, column);
+
+            String itemName = table.getValueAt(row, 0).toString();
+            StoreType highlightedStore = highlightedItems.get(itemName);
+
+            if (highlightedStore == currentStore) {
+                c.setBackground(new Color(255, 255, 180)); // light yellow
+            } else {
+                c.setBackground(Color.WHITE);
+            }
+            return c;
+        }
+    }
+
+    /**
+     * Removes all dynamically added table components and total labels,
+     * preparing the panel for a fresh rebuild (e.g., after item removal).
+     */
+    private void removeAllTablesAndTotals() {
+        // Remove all JScrollPanes and store total labels (but not the header or main
+        // labels)
+        java.util.List<Component> toRemove = new java.util.ArrayList<>();
+        for (Component comp : getComponents()) {
+            if (comp instanceof JScrollPane) {
+                toRemove.add(comp);
+            }
+
+            if (comp instanceof JLabel lbl) {
+                if (lbl != selectedTotalCenterLabel && lbl != minimumTotalLabel
+                        && !"Budgy's List".equals(lbl.getText())
+                        && !"Stores".equals(lbl.getText())) {
+                    toRemove.add(comp);
+                }
+            }
+        }
+        for (Component comp : toRemove) {
+            remove(comp);
+        }
+
+        storeTableTotalLabels.clear();
     }
 }

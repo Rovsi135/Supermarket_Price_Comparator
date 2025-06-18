@@ -1,5 +1,6 @@
 /*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses
+ * /license-default.txt to change this license
  */
 
 package com.mycompany.irr00_group_project;
@@ -9,17 +10,34 @@ import java.util.Set;
 
 import javax.swing.JFrame;
 
-import com.mycompany.irr00_group_project.Controller.PriceComparisonEngine;
 import com.mycompany.irr00_group_project.Model.StoreType;
-import com.mycompany.irr00_group_project.Service.DatabaseAccessor;
 import com.mycompany.irr00_group_project.Service.IDandPasswords;
-import com.mycompany.irr00_group_project.Service.ItemRepository;
 import com.mycompany.irr00_group_project.UI.GroceryListUI;
 import com.mycompany.irr00_group_project.UI.GroceryOutputUI;
 import com.mycompany.irr00_group_project.UI.InventoryUI;
 import com.mycompany.irr00_group_project.UI.LoginUI;
 import com.mycompany.irr00_group_project.UI.SignupUI;
 
+/**
+ * The main application entry point for the Irr00 Grocery Comparison tool.
+ * <p>
+ * Manages the single {@link javax.swing.JFrame} used throughout the app and
+ * orchestrates navigation between the various UI screens:
+ * <ul>
+ *   <li>Login</li>
+ *   <li>Signup</li>
+ *   <li>Pantry Inventory</li>
+ *   <li>Grocery List</li>
+ *   <li>Price Comparison Output</li>
+ * </ul>
+ * <p>
+ * Also holds global state such as the currently logged-in user ID and any
+ * preferred store settings.
+ *
+ * @author YourName
+ * @version 1.0
+ * @since 2025-06-18
+ */
 public class App {
 
     // for saving preferred stores
@@ -45,10 +63,6 @@ public class App {
         frame.pack();
         frame.setLocationRelativeTo(null);
         frame.setVisible(true);
-    }
-
-    public static void loadHomePage() {
-        System.out.println("Home page loaded successfully");
     }
 
     /**
@@ -90,11 +104,20 @@ public class App {
         frame.setVisible(true);
     }
 
-    public static void loadGroceryOutput(Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList) {
-        ItemRepository itemRepo = new DatabaseAccessor();
-        PriceComparisonEngine compEngine = new PriceComparisonEngine(itemRepo);
+    /**
+     * Makes sure that the groceryOutput page is loaded after calculate button is
+     * pressed.
+     * 
+     * @param selectedStores      the {@code Set<StoreType>} of stores the user has
+     *                            selected
+     * @param selectedGroceryList a {@code Map<String,Integer>} mapping each grocery
+     *                            item name to the quantity requested
+     */
+    public static void loadGroceryOutput(Set<StoreType> selectedStores,
+            Map<String, Integer> selectedGroceryList) {
+        
         GroceryOutputUI groceryOutputPage = new GroceryOutputUI(
-                selectedStores, selectedGroceryList, itemRepo, compEngine);
+                selectedStores, selectedGroceryList);
         frame.getContentPane().removeAll();
         frame.add(groceryOutputPage);
         frame.pack();
@@ -102,6 +125,7 @@ public class App {
         frame.setVisible(true);
     }
 
+    //Getter for the frame.
     public static JFrame getFrame() {
         return frame;
     }
