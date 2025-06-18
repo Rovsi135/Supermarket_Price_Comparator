@@ -70,21 +70,21 @@ public class GroceryOutputUI extends BackgroundPanel {
     // highlighted
 
     private DefaultTableModel tableModel;
+    // Hashmaps
     Map<StoreType, Map<Item, Integer>> byStore;
     Map<Item, Integer> selectedItemsAndQuantities;
-
-    private JLabel selectedTotalCenterLabel;
-
     private Map<StoreType, JLabel> storeTableTotalLabels = new HashMap<>();
+    private Map<StoreType, Map<String, Boolean>> boughtState = new HashMap<>();
+
+    // Sets
+    private final Set<String> exportedItems = new HashSet<>();
+    private Set<StoreType> selectedStoresRef;
+
+    // Labels
+    private JLabel selectedTotalCenterLabel;
     private JLabel minimumTotalLabel;
 
-    private Set<StoreType> selectedStoresRef;
     private PriceComparisonEngine compEngineRef;
-
-    // Add this field to store bought state for each item per store
-    private Map<StoreType, Map<String, Boolean>> boughtState = new HashMap<>();
-    // at top of class
-    private final Set<String> exportedItems = new HashSet<>();
 
     public GroceryOutputUI(
             Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList) {
@@ -144,11 +144,11 @@ public class GroceryOutputUI extends BackgroundPanel {
      * This includes the header, store labels, tables, cost totals, and home bar.
      */
     private void setComponents() {
-        initHeaderAndStores();
-        initTables();
-        initTotal();
-        initHomeBar();
-        updateTotals();
+        initHeaderAndStores(); // Header and label for stores
+        initTables(); // Top and bottom comparison tables
+        initTotal(); // Overall totals labels
+        initHomeBar(); // Bottom navigation bar
+        updateTotals(); // Calculate and display totals
     }
 
     // Header and "Stores" grouped together
@@ -208,6 +208,7 @@ public class GroceryOutputUI extends BackgroundPanel {
      * removing items.
      */
     private void initTables() {
+        // variables for Table
         int tableWidth = 125;
         int tableHeight = 220;
         int tableY = 100; // Move tables lower
@@ -218,6 +219,7 @@ public class GroceryOutputUI extends BackgroundPanel {
         if (n == 0) {
             return;
         }
+        // area between tables
         int padding = (w - n * tableWidth) / (n + 1);
 
         // Add a single Minimum Total label above the top tables, aligned with the
@@ -270,16 +272,17 @@ public class GroceryOutputUI extends BackgroundPanel {
             add(scroll);
         }
 
-        // Restore bottom tables Y position and height
+        // bottom tables
+        // Rescalculate bottom tables Y position and height
         int tableY2 = tableY + tableHeight + 60;
         for (int i = 0; i < n; i++) {
             StoreType store = storeList.get(i);
             int x = padding + i * (tableWidth + padding);
-
+            // add header to each table
             JLabel lbl = new JLabel(store.toString(), SwingConstants.CENTER);
             lbl.setBounds(x, tableY2 - labelHeight, tableWidth, labelHeight);
             add(lbl);
-
+            // table model
             DefaultTableModel model = new DefaultTableModel(
                     new String[] { "Item", "Q", "P", "B" }, 0) {
                 @Override
@@ -292,7 +295,7 @@ public class GroceryOutputUI extends BackgroundPanel {
                     };
                 }
             };
-
+            // initialize the table
             JTable tbl = new JTable(model) {
                 @Override
                 public boolean isCellEditable(int row, int column) {
@@ -375,12 +378,14 @@ public class GroceryOutputUI extends BackgroundPanel {
                     }
                 }
             });
+            // custom renderer for highlighting
             HighlightRenderer highlightRenderer = new HighlightRenderer(
                     highlightedItems, exportedItems, store);
-
+            // register renderer to columns
             for (int col = 0; col < tbl.getColumnCount(); col++) {
                 tbl.getColumnModel().getColumn(col).setCellRenderer(highlightRenderer);
             }
+
             JScrollPane scroll = new JScrollPane(tbl);
             scroll.setBounds(x, tableY2, tableWidth, tableHeight);
             add(scroll);
@@ -429,15 +434,15 @@ public class GroceryOutputUI extends BackgroundPanel {
                 String itemName = model.getValueAt(row, 0).toString();
                 Boolean bought = (Boolean) model.getValueAt(row, 3);
 
-                // update your in-memory state
+                // update in-memory state
                 boughtState.get(currStore).put(itemName, bought);
 
                 if (bought && exportedItems.add(itemName)) {
                     // 1) export to file
                     int qty = (Integer) model.getValueAt(row, 1);
                     System.out.println("Grocery calls Inventory method");
-                    InventoryUI.addItemToFile(itemName, qty, 
-                        "2IRR00_Group_Project/src/main/resources/Inventory.txt", App.loggedInUserID);
+                    InventoryUI.addItemToFile(itemName, qty,
+                            "2IRR00_Group_Project/src/main/resources/Inventory.txt", App.loggedInUserID);
 
                     // 2) make this store the highlighted one for that item
                     highlightedItems.put(itemName, currStore);
@@ -464,8 +469,12 @@ public class GroceryOutputUI extends BackgroundPanel {
      * </ul>
      */
     private void updateTotals() {
+        // Prepare the Euro sign for display
         String euroSign = new String(Character.toChars(0x20AC));
         String euro = euroSign;
+
+        // 1) Compute the “Selected Total”: sum of (price × qty) for each item
+        // in the store the user has highlighted
         double grandSelectedTotal = 0.0;
         for (Map.Entry<Item, Integer> entry : selectedItemsAndQuantities.entrySet()) {
             Item item = entry.getKey();
@@ -478,14 +487,16 @@ public class GroceryOutputUI extends BackgroundPanel {
                 }
             }
         }
+        // Update the center label that shows the selected total
         if (selectedTotalCenterLabel != null) {
             selectedTotalCenterLabel.setText(
                     "Selected Total: " + euroSign + String.format("%.2f", grandSelectedTotal));
         }
 
-        // Update the store total labels under each table
+        // 2) Update each individual store’s total (shown beneath its bottom table)
         for (StoreType store : storeList) {
             double storeTotal = 0.0;
+            // Sum every item’s cost at this store
             for (Map.Entry<Item, Integer> e : selectedItemsAndQuantities.entrySet()) {
                 Double price = e.getKey().getPriceMap().get(store);
                 if (price != null) {
@@ -498,7 +509,9 @@ public class GroceryOutputUI extends BackgroundPanel {
                 label.setText("Total: " + euro + String.format("%.2f", storeTotal));
             }
         }
-        // Calculate and update the Minimum Total (sum of all items in all top tables)
+
+        // 3) Compute the “Budgy’s Total”: the minimum-cost distribution across all
+        // stores
         double minimumTotal = 0.0;
         for (StoreType store : storeList) {
             Map<Item, Integer> itemsAndQuantitiesPerStore = byStore.get(store);
@@ -512,9 +525,10 @@ public class GroceryOutputUI extends BackgroundPanel {
                 }
             }
         }
+        // Update the label that shows the optimal (minimum) total
         if (minimumTotalLabel != null) {
-            minimumTotalLabel.setText("Budgy's Total: "
-                    + euro + String.format("%.2f", minimumTotal));
+            minimumTotalLabel.setText(
+                    "Budgy's Total: " + euro + String.format("%.2f", minimumTotal));
         }
     }
 
@@ -657,10 +671,13 @@ public class GroceryOutputUI extends BackgroundPanel {
      * user's selected store for each item.
      */
     private static class HighlightRenderer extends DefaultTableCellRenderer {
-        private final Map<String, StoreType> highlightedItems;
-        private final Set<String> exportedItems;
-        private final StoreType currentStore;
+        private final Map<String, StoreType> highlightedItems; // Map of itemName->currently highlighted store
+        private final Set<String> exportedItems; // Set of itemNames marked as bought/exported
+        private final StoreType currentStore; // The store this renderer is associated with
 
+        /**
+         * Constructor takes shared highlight/export state and the store context.
+         */
         public HighlightRenderer(Map<String, StoreType> highlightedItems,
                 Set<String> exportedItems,
                 StoreType currentStore) {
@@ -669,26 +686,36 @@ public class GroceryOutputUI extends BackgroundPanel {
             this.currentStore = currentStore;
         }
 
+        /**
+         * Override to set cell background according to export/highlight state.
+         */
         @Override
         public Component getTableCellRendererComponent(JTable table,
                 Object value,
                 boolean isSelected,
                 boolean hasFocus,
                 int row, int column) {
+            // Get default rendering component
             Component c = super.getTableCellRendererComponent(
                     table, value, isSelected, hasFocus, row, column);
 
+            // Identify the item name in this row (first column)
             String itemName = table.getValueAt(row, 0).toString();
-            boolean isExp = exportedItems.contains(itemName);
-            boolean isHl = highlightedItems.get(itemName) == currentStore;
+            boolean isExp = exportedItems.contains(itemName); // bought state
+            boolean isHl = highlightedItems.get(itemName) == currentStore; // highlight state
 
+            // Choose background color based on both flags
             if (isExp && isHl) {
+                // Exported and highlighted: light green
                 c.setBackground(new Color(180, 236, 206));
             } else if (isExp) {
+                // Only exported: gray
                 c.setBackground(Color.LIGHT_GRAY);
             } else if (isHl) {
-                c.setBackground(Color.decode("#29FF8D")); // teal
+                // Only highlighted: teal
+                c.setBackground(Color.decode("#29FF8D"));
             } else {
+                // Default: white
                 c.setBackground(Color.WHITE);
             }
             return c;
@@ -700,36 +727,43 @@ public class GroceryOutputUI extends BackgroundPanel {
      * preparing the panel for a fresh rebuild (e.g., after item removal).
      */
     private void removeAllTablesAndTotals() {
-        // Remove all JScrollPanes and store total labels (but not the header or main
-        // labels)
-        java.util.List<Component> toRemove = new java.util.ArrayList<>();
+        // Collect components to remove (table scroll panes and non-essential labels)
+        List<Component> toRemove = new ArrayList<>();
         for (Component comp : getComponents()) {
+            // Remove any scroll pane holding a table
             if (comp instanceof JScrollPane) {
                 toRemove.add(comp);
             }
-
+            // Remove labels except the main header, "Stores", selectedTotalCenterLabel, and
+            // minimumTotalLabel
             if (comp instanceof JLabel lbl) {
-                if (lbl != selectedTotalCenterLabel && lbl != minimumTotalLabel
-                        && !"Budgy's Optimal List".equals(lbl.getText())
-                        && !"Stores".equals(lbl.getText())) {
+                String text = lbl.getText();
+                if (lbl != selectedTotalCenterLabel
+                        && lbl != minimumTotalLabel
+                        && !"Budgy's Optimal List".equals(text)
+                        && !"Stores".equals(text)) {
                     toRemove.add(comp);
                 }
             }
         }
+        // Remove the collected components from the panel
         for (Component comp : toRemove) {
             remove(comp);
         }
-
+        // Clear references to per-store total labels so they can be rebuilt
         storeTableTotalLabels.clear();
     }
 
+    /**
+     * Triggers a repaint on all table components to reflect updated state,
+     * such as new highlighting or purchased (exported) colors.
+     */
     private void repaintAllTables() {
         for (Component comp : getComponents()) {
-            if (comp instanceof JScrollPane) {
-                JScrollPane scroll = (JScrollPane) comp;
+            if (comp instanceof JScrollPane scroll) {
                 Component view = scroll.getViewport().getView();
-                if (view instanceof JTable) {
-                    ((JTable) view).repaint();
+                if (view instanceof JTable table) {
+                    table.repaint(); // Refresh the table UI
                 }
             }
         }
