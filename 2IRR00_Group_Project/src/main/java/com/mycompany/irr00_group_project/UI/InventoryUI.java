@@ -29,6 +29,14 @@ import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 
+/**
+ * Class which handles the "Pantry" side of the app, also called Inventory.
+ * users can enter what foods they currently store along with their expiration dates, 
+ * and the app puts this data in a table format which helps keep track of expiration dates easier.
+ * 
+ * This class is mainly centered around adding and editing rows added to the jtable
+ * that displays user data
+ */
 public class InventoryUI extends BackgroundPanel implements ActionListener {
 
     private int screenWidth;
@@ -44,6 +52,10 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     // To prevent saving table to text file upon loading
     boolean loading = false; 
 
+    /**
+     * Constructor for InventoryUI.
+     * Sets up and adds GUI components
+     */
     public InventoryUI() {
 
         super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg3.PNG");
@@ -71,7 +83,11 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
         // Action listener that saves any changes in the table to Inventory.txt
         tableModel.addTableModelListener(e -> {
-            if(!loading) saveToFile("2IRR00_Group_Project/data/Inventory.txt"); });
+            if (!loading) {
+                saveToFile("2IRR00_Group_Project/data/Inventory.txt"); 
+            } 
+        });
+             
 
         jtable = new JTable(tableModel);
 
@@ -167,7 +183,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
             Date selectedDate = (Date) dateSpinner.getValue();
 
             // Convert java.util.Date to java.time.LocalDate for access to date comparison methods
-            LocalDate expDate = selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
+            LocalDate expDate = 
+                selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             
             if (!itemName.isEmpty()) {
                 addItem(itemName, expDate);
@@ -175,6 +192,12 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         }
     }
 
+    /**
+     * Adds a row with 4 columns: item name, quantity (default 1),
+     * expirationDate, and expiry status to the table model.
+     * @param itemName name of item added (e.g. "milk")
+     * @param expirationDate expiration date of item added, down to day
+     */
     public void addItem(String itemName, LocalDate expirationDate) {
         boolean found = false;
         int foundLine = 0;
@@ -215,7 +238,11 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     }
 
     /**
-     * Load saved table data from Inventory.txt, every line there is a row on the table.
+     * Load saved table data from Inventory.txt.
+     * Every line in Inventory.txt is a row on the table.
+     * Data in the file is formatted to split column data with commas.
+     * @param relFilePath relative path of file read/loaded from.
+     * file path parameter allows different files than Inventory.txt to be used for testing.
      */
     private void loadFromFile(String relFilePath) {
         loading = true;
@@ -240,10 +267,17 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         loading = false;
     }
 
+    /**
+     * Save data from the tableModel into Inventory.txt.
+     * Every line in Inventory.txt is a row on the table.
+     * Data in the file is formatted to split column data with commas.
+     * @param relFilePath relative path of file written/saved to.
+     * file path parameter allows different files than Inventory.txt to be used for testing.
+     */
     private void saveToFile(String relFilePath) {
         // Overrite all in ınventory.txt every time this is called
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
-            // Iterate through the rows of the table and write a new text line in Inventory.txt for each
+            // Iterate through rows of the table and write a new text line in Inventory.txt for each
             for (int i = 0; i < tableModel.getRowCount(); i++) {
                 String itemName = tableModel.getValueAt(i, 0).toString();
                 int quantity = (int) tableModel.getValueAt(i, 1);
@@ -257,17 +291,30 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         }
     }
 
+    /**
+     * Allows manually adding rows to the jtable from outside the class,
+     * by adding the row to Inventory.txt before the next loadFromFile.
+     * @param itemName name of the item to be added
+     * @param quantity quantity of item to be added
+     * @param relFilePath relative path of the file which lines are added to.
+     * file path parameter allows different files than Inventory.txt to be used for testing.
+     *  */ 
     public void addItemToFile(String itemName, int quantity, String relFilePath) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
             // Allows adding a row to pantry from outside InventoryUI
             // Use today as a placeholder expiration date since groceryList doesnt have exp dates
-            writer.write(itemName + "," + quantity + "," + LocalDate.now() + "," + "ENTER EXPIRATION DATE");
+            writer.write(itemName + "," + quantity + "," 
+                + LocalDate.now() + "," + "ENTER EXPIRATION DATE");
             writer.newLine();
         } catch (IOException e) {
             e.printStackTrace();
         }
     }
 
+    /**
+     * When signout button is pressed, a popup menu asks for confirmation.
+     * If confirmed, loadLoginPage is called, user is sent back to login.
+     */
     @Override
     public void actionPerformed(ActionEvent e) {
         if (e.getSource() == signOutButton) {
@@ -286,10 +333,11 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     }
 
     /**
+     * Gets table model of inventoryUI object.
+     * for testing
      * @return table model of this instance
      */
     public DefaultTableModel getTableModel() {
         return this.tableModel;
     }
-
 }
