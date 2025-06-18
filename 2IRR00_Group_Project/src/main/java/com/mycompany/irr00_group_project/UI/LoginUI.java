@@ -5,9 +5,6 @@ import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
-import java.io.BufferedReader;
-import java.io.FileReader;
-import java.io.IOException;
 import java.util.HashMap;
 
 import javax.swing.BorderFactory;
@@ -16,41 +13,64 @@ import javax.swing.JPasswordField;
 import javax.swing.JTextField;
 
 import com.mycompany.irr00_group_project.App;
+import com.mycompany.irr00_group_project.Service.PreferredStoresFetcher;
 
 /**
- * LoginUI represents the login interface where users can enter their
- * credentials.
- * 
- * This class handles validation of the username and password, displays error
- * messages,
- * and allows navigation to the Sign Up page.
+ * The {@code LoginUI} class represents the login screen of the grocery
+ * comparison app.
+ * <p>
+ * It allows users to enter their credentials (username and password),
+ * verifies them against stored values, and transitions to the main application
+ * upon successful login.
+ * <p>
+ * Additionally, it retrieves any saved preferred store data from the
+ * credentials file and
+ * updates the application's global state accordingly.
+ * <p>
+ * This UI includes:
+ * <ul>
+ * <li>A username and password input field</li>
+ * <li>Login and sign-up buttons</li>
+ * <li>A feedback label for displaying success or error messages</li>
+ * </ul>
+ * <p>
+ * The class extends {@link BackgroundPanel} to include a custom background
+ * image,
+ * and implements {@link ActionListener} to handle button interaction.
+ *
+ *
  */
 public class LoginUI extends BackgroundPanel implements ActionListener {
 
-    private RoundedButton loginBtn = new RoundedButton("Login", "#004e54", "#f3fffb");
-    private RoundedButton signupBtn = new RoundedButton("Sign Up", "#004e54", "#f3fffb");
+    // UI Components
+    private final RoundedButton loginBtn = new RoundedButton("Login", "#004e54", "#f3fffb");
+    private final RoundedButton signupBtn = new RoundedButton("Sign Up", "#004e54", "#f3fffb");
 
-    private JTextField usernameFld = new JTextField();
-    private JPasswordField passwordFld = new JPasswordField();
+    private final JTextField usernameFld = new JTextField();
+    private final JPasswordField passwordFld = new JPasswordField();
 
-    private JLabel titleLabel = new JLabel("Login");
-    private JLabel messageLabel = new JLabel();
+    private final JLabel titleLabel = new JLabel("Login");
+    private final JLabel messageLabel = new JLabel();
 
-    HashMap<String, String> logininfo = new HashMap<String, String>();
+    // Stores the login credentials passed in from App
+    HashMap<String, String> loginInfo = new HashMap<>();
 
     /**
-     * Constructs the login UI with styled components and logic for authentication.
+     * Constructs the Login UI and lays out all components (buttons, fields,
+     * labels).
      *
-     * @param loginInfoOriginal a HashMap containing username-password pairs
+     * @param loginInfoOriginal a map of valid usernames and passwords passed from
+     *                          App
      */
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
         super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
 
+        // this.setBackground(Color.WHITE);
         this.setPreferredSize(new Dimension(400, 750));
         this.setLayout(null);
         this.setOpaque(false);
 
-        logininfo = loginInfoOriginal;
+        loginInfo = loginInfoOriginal;
 
         Font customFont = RoundedButton.customFont().deriveFont(Font.BOLD, 18f);
         Font fieldFont = RoundedButton.customFont().deriveFont(Font.PLAIN, 14f);
@@ -111,70 +131,48 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
 
     @Override
     public void actionPerformed(ActionEvent e) {
-        Object source = e.getSource();
-
-        if (source == signupBtn) {
+        if (e.getSource() == signupBtn) {
             App.loadSignupPage();
             return;
         }
 
-        if (source == loginBtn) {
+        if (e.getSource() == loginBtn) {
             handleLogin();
         }
     }
 
-    // Logic behind user login
+    /**
+     * Handles the login logic.
+     */
     private void handleLogin() {
         String userID = usernameFld.getText();
         String password = String.valueOf(passwordFld.getPassword());
 
-        if (!logininfo.containsKey(userID)) {
+        if (!loginInfo.containsKey(userID)) {
             showError("Username is not found.");
             return;
         }
 
-        if (!logininfo.get(userID).equals(password)) {
+        if (!loginInfo.get(userID).equals(password)) {
             showError("Incorrect password.");
             return;
         }
 
-        showSuccess("Login successful.");
+        // At this point: login success
+        messageLabel.setForeground(new Color(0, 128, 0));
+        messageLabel.setText("Login successful.");
+
+        PreferredStoresFetcher.fetchPreferredStores(userID, password);
         App.loggedInUserID = userID;
-        loadPreferredStore(userID, password);
         App.loadGroceryListPage();
     }
 
+    /**
+     * Displays an error message on the login screen.
+     */
     private void showError(String message) {
         messageLabel.setForeground(Color.RED);
         messageLabel.setText(message);
-    }
-
-    private void showSuccess(String message) {
-        messageLabel.setForeground(new Color(0, 128, 0));
-        messageLabel.setText(message);
-    }
-
-    // Saves the preferred stores info for App.java
-    private void loadPreferredStore(String userID, String password) {
-        try (BufferedReader reader = new BufferedReader(new FileReader(
-                "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
-
-            String line;
-            while ((line = reader.readLine()) != null) {
-                String[] parts = line.split(" ");
-                if (parts.length >= 2
-                        && parts[0].equals(userID)
-                        && parts[1].equals(password)) {
-
-                    App.preferredStoreLine = (parts.length == 3 && !parts[2].isBlank())
-                            ? parts[2]
-                            : "";
-                    break;
-                }
-            }
-        } catch (IOException ex) {
-            ex.printStackTrace();
-        }
     }
 
     public JTextField getUserField() {
@@ -192,4 +190,8 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
     public JLabel getMsgLabel() {
         return messageLabel;
     }
+
+    // public JButton getResetButton() {
+    // return resetButton;
+    // }
 }

@@ -1,22 +1,20 @@
 package com.mycompany.irr00_group_project.Service;
 
-import java.awt.Frame;
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.Scanner;
 
 public class IDandPasswords {
 
-    HashMap<String, String> logininfo = new HashMap<String, String>();
+    HashMap<String, String> logininfo = new HashMap<>();
 
     public IDandPasswords() {
 
         fetchInfo();
     }
 
-    public HashMap getLoginInfo() {
+    public HashMap<String, String> getLoginInfo() {
         return logininfo;
     }
 
