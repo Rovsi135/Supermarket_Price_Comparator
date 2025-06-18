@@ -51,6 +51,9 @@ public class DatabaseAccessor implements ItemRepository {
      * Each Item contains the product's prices across different stores.
      */
     private final Map<String, Item> stringToItemMap;
+    
+    // fallback path
+    private String databasePath = "default-database.csv"; 
 
     /**
      * Set of available store types in the system.
@@ -240,5 +243,13 @@ public class DatabaseAccessor implements ItemRepository {
     public Map<String, Item> getAllItemsByName() {
         return stringToItemMap;
     }
+
+    public Map<String, Item> getNameToItemMap() {
+        return stringToItemMap;
+    }
     
+    // Call this during tests to override the path
+    public void setDatabasePath(String path) {
+        this.databasePath = path;
+    }
 }
