@@ -36,3 +36,29 @@ Input 2: Items are selected
 Input 3: Items with different quantities are selected.
 Expected output: All the selected components are written in the terminal.
 Test: Passed.
+
+Inventory Save:
+We test to see if any changes to the jtable are correctly saved to Inventory.txt.
+Testing is done using the same user login.
+Input 1: Add two new rows to pantry
+Input 2: Open the pantry page but make no changes
+Expected output: Every line in Inventory.txt that starts with the correct userID represents a row from the final state of the pantry table.
+Test: Passed.
+
+Inventory Load:
+We test to see if the lines saved to Inventory.txt are correctly loaded to the pantry table.
+Testing is done using the same user login.
+Input: open pantry page and observe table, then close the window, run again and go to pantry
+Expected output: The pantry table and its rows are exactly the same as before closing the window.
+Test: Passed.
+
+Unique Inventories for Different Users:
+We test to see if users see all items they added to their pantry and not items other users added to their pantries
+* Log in with user 1
+* Add items to pantry
+* Log in with user 2 
+* Add different items to pantry
+* Log in with user 1
+* Log in with user 2
+Expected output: On their second login, both users see only and all the items they added during their first login
+Test: Passed.
