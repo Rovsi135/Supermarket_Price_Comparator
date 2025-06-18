@@ -46,7 +46,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
      * Constructor for the grocery list input panel.
      */
     public GroceryListUI() {
-        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg1.PNG");
+        super("2IRR00_Group_Project/src/main/resources/bg1.PNG");
         setLayout(new BorderLayout());
         setPreferredSize(new Dimension(400, 750));
         setOpaque(false);
@@ -66,7 +66,7 @@ public class GroceryListUI extends BackgroundPanel implements ActionListener {
         // read grocery list from csv logic
         Set<String> groceryItemsSet = GroceryListController
                 .loadUniqueProductNames(
-                        "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\groceryAPI.csv");
+                        "2IRR00_Group_Project/src/main/resources/groceryAPI.csv");
 
         // Add the method for item drop down menu
         setupItemDropdownMenu(groceryItemsSet);

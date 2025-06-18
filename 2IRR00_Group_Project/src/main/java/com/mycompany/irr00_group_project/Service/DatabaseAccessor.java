@@ -91,7 +91,7 @@ public class DatabaseAccessor implements ItemRepository {
     private void loadGroceryData() {
         try (BufferedReader br = new BufferedReader(
                 new FileReader(
-                    "2IRR00_Group_Project/src/main/java/com/resources/groceryAPI.csv"
+                    "2IRR00_Group_Project/src/main/resources/groceryAPI.csv"
                     ))) {
             String line;
             // Read header line to get store types

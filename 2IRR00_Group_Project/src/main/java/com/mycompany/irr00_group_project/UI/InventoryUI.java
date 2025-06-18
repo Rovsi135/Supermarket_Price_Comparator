@@ -4,6 +4,11 @@ import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileReader;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.Date;
@@ -22,12 +27,6 @@ import javax.swing.table.TableColumn;
 
 import com.mycompany.irr00_group_project.App;
 import com.mycompany.irr00_group_project.Model.HomeBar;
-
-import java.io.BufferedReader;
-import java.io.BufferedWriter;
-import java.io.FileReader;
-import java.io.FileWriter;
-import java.io.IOException;
 
 /**
  * Class which handles the "Pantry" side of the app, also called Inventory.
@@ -58,7 +57,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      */
     public InventoryUI() {
 
-        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg3.PNG");
+        super("2IRR00_Group_Project/src/main/resources/bg3.PNG");
 
         screenWidth = 400;
         screenHeight = 750;
@@ -84,14 +83,14 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         // Action listener that saves any changes in the table to Inventory.txt
         tableModel.addTableModelListener(e -> {
             if (!loading) {
-                saveToFile("2IRR00_Group_Project/data/Inventory.txt"); 
+                saveToFile("2IRR00_Group_Project/src/main/resources/Inventory.txt"); 
             } 
         });
              
 
         jtable = new JTable(tableModel);
 
-        loadFromFile("2IRR00_Group_Project/data/Inventory.txt");
+        loadFromFile("2IRR00_Group_Project/src/main/resources/Inventory.txt");
         
         // Add buttons to GUI
         add(signOutButton);

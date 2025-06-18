@@ -1,2 +1,3 @@
 a,2,2025-06-17,⚠ NEAR EXPIRY ⚠
 bbbbbbbbbb,3,2027-06-17,No
+Cola,1,2025-06-20,⚠ NEAR EXPIRY ⚠

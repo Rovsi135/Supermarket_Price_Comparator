@@ -63,7 +63,7 @@ public class LoginUI extends BackgroundPanel implements ActionListener {
      *                          App
      */
     public LoginUI(HashMap<String, String> loginInfoOriginal) {
-        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
+        super("2IRR00_Group_Project/src/main/resources/bg2.PNG");
 
         // this.setBackground(Color.WHITE);
         this.setPreferredSize(new Dimension(400, 750));

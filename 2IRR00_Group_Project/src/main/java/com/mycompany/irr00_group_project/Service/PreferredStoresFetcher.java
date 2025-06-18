@@ -28,7 +28,7 @@ public class PreferredStoresFetcher {
      */
     public static void fetchPreferredStores(String userID, String password) {
         try (BufferedReader reader = new BufferedReader(new FileReader(
-                "2IRR00_Group_Project/data/IDandPasswords.txt"))) {
+                "2IRR00_Group_Project/src/main/resources/IDandPasswords.txt"))) {
 
             String line;
             while ((line = reader.readLine()) != null) {

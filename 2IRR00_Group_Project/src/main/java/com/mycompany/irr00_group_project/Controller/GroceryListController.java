@@ -61,7 +61,7 @@ public class GroceryListController {
             }
 
             try {
-                String filePath = "2IRR00_Group_Project/data/IDandPasswords.txt";
+                String filePath = "2IRR00_Group_Project/src/main/resources/IDandPasswords.txt";
 
                 List<String> lines = new ArrayList<>();
                 // read and modify the IDandPasswords.txt

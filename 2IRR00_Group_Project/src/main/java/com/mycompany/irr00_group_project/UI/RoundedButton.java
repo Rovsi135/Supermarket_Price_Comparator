@@ -1,8 +1,15 @@
 package com.mycompany.irr00_group_project.UI;
 
-import javax.swing.*;
-import java.awt.*;
+import java.awt.Color;
+import java.awt.Cursor;
+import java.awt.Dimension;
+import java.awt.Font;
+import java.awt.Graphics;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
 import java.io.File;
+
+import javax.swing.JButton;
 
 public class RoundedButton extends JButton {
     private Color backgroundColor;
@@ -51,7 +58,7 @@ public class RoundedButton extends JButton {
     public static Font customFont() {
         try {
             return Font.createFont(Font.TRUETYPE_FONT, new File(
-        "2IRR00_Group_Project\\src\\main\\java\\com\\resources\\MontserratAlternates-Medium.ttf"));
+        "2IRR00_Group_Project/src/main/resources/MontserratAlternates-Medium.ttf"));
         } catch (Exception e) {
             return new Font("SansSerif", Font.BOLD, 12); // fallback
         }

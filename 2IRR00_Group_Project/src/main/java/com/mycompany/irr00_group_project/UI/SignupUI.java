@@ -44,7 +44,7 @@ public class SignupUI extends BackgroundPanel implements ActionListener {
      */
     public SignupUI() {
 
-        super("2IRR00_Group_Project\\src\\main\\java\\com\\resources\\bg2.PNG");
+        super("2IRR00_Group_Project/src/main/resources/bg2.PNG");
 
         this.setPreferredSize(new Dimension(400, 750));
 

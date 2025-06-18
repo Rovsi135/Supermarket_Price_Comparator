@@ -1,6 +1,12 @@
 {
     "configurations": [
-      
+        {
+            "type": "java",
+            "name": "DatabaseAccessor",
+            "request": "launch",
+            "mainClass": "com.mycompany.irr00_group_project.Service.DatabaseAccessor",
+            "projectName": "2IRR00_Group_Project"
+        },
         {
             "type": "java",
             "name": "App",
