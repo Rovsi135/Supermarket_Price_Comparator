@@ -6,7 +6,6 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
-import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -91,7 +90,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         // Action listener that saves any changes in the table to Inventory.txt
         tableModel.addTableModelListener(e -> {
             if (!loading) {
-                saveToFile("2IRR00_Group_Project/src/main/resources/Inventory.txt", userID); // TODO: use userid getter
+                saveToFile("2IRR00_Group_Project/src/main/resources/Inventory.txt", userID);
             } 
         });
              
@@ -283,43 +282,44 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * file path parameter allows different files than Inventory.txt to be used for testing.
      */
     private void saveToFile(String relFilePath, String currentUserID) {
-            List<String> updatedLines = new ArrayList<>();
+        List<String> updatedLines = new ArrayList<>();
             
-            try (BufferedReader reader = new BufferedReader(new FileReader(relFilePath))) {
-                String line;
-                while ((line = reader.readLine()) != null) {
-                    // Add to list only other users' lines / erroneous lines
-                    String[] parts = line.split(",", -1);
-                    if (parts.length != 5 || !parts[0].equals(currentUserID)) {
-                        updatedLines.add(line);
-                    }
+        try (BufferedReader reader = new BufferedReader(new FileReader(relFilePath))) {
+            String line;
+            while ((line = reader.readLine()) != null) {
+                // Add to list only other users' lines / erroneous lines
+                String[] parts = line.split(",", -1);
+                if (parts.length != 5 || !parts[0].equals(currentUserID)) {
+                    updatedLines.add(line);
                 }
-            } catch (IOException e)  {
-                e.printStackTrace();
             }
+        } catch (IOException e)  {
+            e.printStackTrace();
+        }
             
-            // Also add current user's updated inventory lines to list by iterating
-            // through rows of the table and adding each row formatted with commas into list
-            for (int i = 0; i < tableModel.getRowCount(); i++) {
-                String itemName = tableModel.getValueAt(i, 0).toString();
-                int quantity = (int) tableModel.getValueAt(i, 1);
-                String expirationDate = tableModel.getValueAt(i, 2).toString();
-                String nearExpiry = tableModel.getValueAt(i, 3).toString();
-                updatedLines.add(currentUserID + "," + itemName + "," + quantity + "," + expirationDate + "," 
-                    + nearExpiry);
-            }
+        // Also add current user's updated inventory lines to list by iterating
+        // through rows of the table and adding each row formatted with commas into list
+        for (int i = 0; i < tableModel.getRowCount(); i++) {
+            String itemName = tableModel.getValueAt(i, 0).toString();
+            int quantity = (int) tableModel.getValueAt(i, 1);
+            String expirationDate = tableModel.getValueAt(i, 2).toString();
+            String nearExpiry = tableModel.getValueAt(i, 3).toString();
+            updatedLines.add(currentUserID + "," + itemName + ","
+                 + quantity + "," + expirationDate + "," 
+                + nearExpiry);
+        }
 
-            // Now overrite the file with everything in updatedLines
-            // So the only change is current user's old lines are replaced with the updated ones,
-            // other users' data is removed and readded without change.
-            try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
-                for (String line : updatedLines) {
-                    writer.write(line);
-                    writer.newLine();
-                }
-            } catch (IOException e) {
-                e.printStackTrace();
+        // Now overrite the file with everything in updatedLines
+        // So the only change is current user's old lines are replaced with the updated ones,
+        // other users' data is removed and readded without change.
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
+            for (String line : updatedLines) {
+                writer.write(line);
+                writer.newLine();
             }
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
        
 
 
