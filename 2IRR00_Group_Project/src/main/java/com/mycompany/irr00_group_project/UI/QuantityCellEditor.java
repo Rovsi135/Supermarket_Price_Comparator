@@ -1,6 +1,8 @@
 package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Insets;
 
 import javax.swing.AbstractCellEditor;
 import javax.swing.Box;
@@ -49,6 +51,20 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
      */
     public QuantityCellEditor(JTable table) {
         this.table = table;
+
+        // Button width is specifically reduced to make space in the pantry table
+        int buttonWidth = 25;
+        int buttonHeight = 20;
+
+        Insets compactMargin = new Insets(1, 2, 1, 2);
+        minus.setMargin(compactMargin);
+        plus.setMargin(compactMargin);
+        delete.setMargin(compactMargin);
+
+        minus.setPreferredSize(new Dimension(buttonWidth, buttonHeight));
+        plus.setPreferredSize(new Dimension(buttonWidth, buttonHeight));
+        delete.setPreferredSize(new Dimension(buttonWidth, buttonHeight));
+
         panel.setLayout(new BoxLayout(panel, BoxLayout.X_AXIS));
         panel.add(minus);
         panel.add(quantityLabel);
@@ -116,4 +132,3 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
         return panel;
     }
 }
-

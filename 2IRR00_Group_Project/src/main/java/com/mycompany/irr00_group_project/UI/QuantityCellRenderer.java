@@ -1,6 +1,8 @@
 package com.mycompany.irr00_group_project.UI;
 
 import java.awt.Component;
+import java.awt.Dimension;
+import java.awt.Insets;
 
 import javax.swing.Box;
 import javax.swing.BoxLayout;
@@ -36,6 +38,20 @@ public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
      * opaque.
      */
     public QuantityCellRenderer() {
+
+        // Button width is specifically reduced to make space in the pantry table
+        int buttonWidth = 25;
+        int buttonHeight = 20;
+
+        Insets compactMargin = new Insets(1, 2, 1, 2);
+        minus.setMargin(compactMargin);
+        plus.setMargin(compactMargin);
+        delete.setMargin(compactMargin);
+
+        minus.setPreferredSize(new Dimension(buttonWidth, buttonHeight));
+        plus.setPreferredSize(new Dimension(buttonWidth, buttonHeight));
+        delete.setPreferredSize(new Dimension(buttonWidth, buttonHeight));
+
         setLayout(new BoxLayout(this, BoxLayout.X_AXIS));
         add(minus);
         add(quantityLabel);
@@ -61,4 +77,3 @@ public class QuantityCellRenderer extends JPanel implements TableCellRenderer {
         return this;
     }
 }
-
