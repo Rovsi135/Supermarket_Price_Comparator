@@ -49,7 +49,7 @@ public class App {
      * Makes sure the pantry page is loaded once the button is pressed.
      */
     public static void loadPantryPage() {
-        InventoryUI pantryPage = new InventoryUI();
+        InventoryUI pantryPage = new InventoryUI(loggedInUserID);
         frame.getContentPane().removeAll();
         frame.add(pantryPage);
         frame.pack();
