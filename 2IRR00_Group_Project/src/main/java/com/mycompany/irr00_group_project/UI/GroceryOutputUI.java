@@ -57,7 +57,7 @@ import com.mycompany.irr00_group_project.Service.ItemRepository;
  * @author Rovshan Ayyubov
  * @author Ege Uyguner
  */
-public class GroceryOutputUI extends JPanel {
+public class GroceryOutputUI extends BackgroundPanel {
 
     private final int screenWidth = 400;
     private final int screenHeight = 750;
@@ -65,7 +65,7 @@ public class GroceryOutputUI extends JPanel {
     private final List<StoreType> storeList;
     private final Map<String, StoreType> highlightedItems 
         = new HashMap<>(); // Track which store has each item
-                                                                             // highlighted
+    // highlighted
 
     private DefaultTableModel tableModel;
     Map<StoreType, Map<Item, Integer>> byStore;
@@ -82,8 +82,10 @@ public class GroceryOutputUI extends JPanel {
     // Add this field to store bought state for each item per store
     private Map<StoreType, Map<String, Boolean>> boughtState = new HashMap<>();
 
-    public GroceryOutputUI(
+    public GroceryOutputUI(        
             Set<StoreType> selectedStores, Map<String, Integer> selectedGroceryList) {
+
+        super("2IRR00_Group_Project/src/main/resources/bg1.PNG");
 
         // Initialize repository and price engine to compute optimized item distribution
         ItemRepository itemRepo = new DatabaseAccessor();
@@ -155,14 +157,15 @@ public class GroceryOutputUI extends JPanel {
                 Graphics2D g2 = (Graphics2D) g;
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                         RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(200, 230, 255));
+                g2.setColor(Color.decode("#6cceac"));
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
             }
         };
+        headerPanel.setOpaque(false);
         headerPanel.setLayout(new BorderLayout());
-        headerPanel.setBounds(10, 10, 130, 40);
-        JLabel headerLabel = new JLabel("Budgy's List");
-        headerLabel.setFont(new Font("SansSerif", Font.BOLD, 18));
+        headerPanel.setBounds(10, 10, 190, 40);
+        JLabel headerLabel = new JLabel("Budgy's Optimal List");
+        headerLabel.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 15f));
         headerLabel.setHorizontalAlignment(SwingConstants.LEFT);
         headerLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 5));
         headerPanel.add(headerLabel, BorderLayout.CENTER);
@@ -176,14 +179,15 @@ public class GroceryOutputUI extends JPanel {
                 Graphics2D g2 = (Graphics2D) g;
                 g2.setRenderingHint(RenderingHints.KEY_ANTIALIASING,
                         RenderingHints.VALUE_ANTIALIAS_ON);
-                g2.setColor(new Color(200, 230, 255));
+                g2.setColor(Color.decode("#6cceac"));
                 g2.fillRoundRect(0, 0, getWidth(), getHeight(), 20, 20);
             }
         };
+        storesPanel.setOpaque(false);
         storesPanel.setLayout(new BorderLayout());
         storesPanel.setBounds(10, 75 + 200 + 50, 70, 30);
         JLabel storesLabel = new JLabel("Stores");
-        storesLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        storesLabel.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 15f));
         storesLabel.setHorizontalAlignment(SwingConstants.LEFT);
         storesLabel.setBorder(BorderFactory.createEmptyBorder(5, 10, 5, 5));
         storesPanel.add(storesLabel, BorderLayout.CENTER);
@@ -213,14 +217,14 @@ public class GroceryOutputUI extends JPanel {
         int padding = (w - n * tableWidth) / (n + 1);
 
         // Add a single Minimum Total label above the top tables, aligned with the
-        // Budgy's List header and top right
+        // Budgy's Optimal List header and top right
         int minTotalLabelWidth = 200;
         int minTotalLabelHeight = 30;
         int minTotalLabelY = 15;
         int minTotalLabelX = screenWidth - minTotalLabelWidth - 10;
         if (minimumTotalLabel == null) {
             minimumTotalLabel = new JLabel();
-            minimumTotalLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+            minimumTotalLabel.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 15f));
             minimumTotalLabel.setHorizontalAlignment(SwingConstants.RIGHT);
             minimumTotalLabel.setBounds(
                     minTotalLabelX, minTotalLabelY, minTotalLabelWidth, minTotalLabelHeight);
@@ -231,7 +235,7 @@ public class GroceryOutputUI extends JPanel {
         // Add a single Selected Total label under the store totals, centered
         if (selectedTotalCenterLabel == null) {
             selectedTotalCenterLabel = new JLabel();
-            selectedTotalCenterLabel.setFont(new Font("SansSerif", Font.BOLD, 16));
+            selectedTotalCenterLabel.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 15f));
             selectedTotalCenterLabel.setHorizontalAlignment(SwingConstants.CENTER);
             selectedTotalCenterLabel.setBounds(
                     0, tableY + tableHeight * 2 + 60 + labelHeight + 20, screenWidth, 30);
@@ -353,7 +357,7 @@ public class GroceryOutputUI extends JPanel {
 
             // Add store total label under the table
             JLabel storeTotalLabel = new JLabel();
-            storeTotalLabel.setFont(new Font("SansSerif", Font.BOLD, 12));
+            storeTotalLabel.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 11f));
             storeTotalLabel.setHorizontalAlignment(SwingConstants.CENTER);
             storeTotalLabel.setBounds(x, tableY2 + tableHeight + 2, tableWidth, 18);
             add(storeTotalLabel);
@@ -479,8 +483,8 @@ public class GroceryOutputUI extends JPanel {
         totalLabel = new JLabel();
         selectedTotalLabel = new JLabel();
 
-        totalLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
-        selectedTotalLabel.setFont(new Font("SansSerif", Font.BOLD, 14));
+        totalLabel.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 13f));
+        selectedTotalLabel.setFont(RoundedButton.customFont().deriveFont(Font.BOLD, 13f));
 
         // Position grand totals below the store totals
         totalLabel.setBounds(10, tableY + tableHeight + 400, 200, 25);
@@ -623,7 +627,7 @@ public class GroceryOutputUI extends JPanel {
             StoreType highlightedStore = highlightedItems.get(itemName);
 
             if (highlightedStore == currentStore) {
-                c.setBackground(new Color(255, 255, 180)); // light yellow
+                c.setBackground(new Color(180, 236, 206)); // Teal
             } else {
                 c.setBackground(Color.WHITE);
             }
@@ -646,7 +650,7 @@ public class GroceryOutputUI extends JPanel {
 
             if (comp instanceof JLabel lbl) {
                 if (lbl != selectedTotalCenterLabel && lbl != minimumTotalLabel
-                        && !"Budgy's List".equals(lbl.getText())
+                        && !"Budgy's Optimal List".equals(lbl.getText())
                         && !"Stores".equals(lbl.getText())) {
                     toRemove.add(comp);
                 }
