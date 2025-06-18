@@ -72,6 +72,16 @@ public class DatabaseAccessor implements ItemRepository {
     }
 
     /**
+     * Constuctor that makes testing with temporary file possible.
+     * @param filePath for temporary file.
+     */
+    public DatabaseAccessor(String filePath) {
+        this.stringToItemMap = new HashMap<>();
+        this.storeTypes = new LinkedHashSet<>();
+        loadGroceryData(filePath);  // Use the file path passed in
+    }
+
+    /**
      * Loads grocery data from the CSV file.
      * Reads store types from the header line and product data from subsequent
      * lines.
@@ -137,6 +147,43 @@ public class DatabaseAccessor implements ItemRepository {
         }
     }
 
+    private void loadGroceryData(String filePath) {
+        try (BufferedReader br = new BufferedReader(new FileReader(filePath))) {
+            String line;
+            String header = br.readLine();
+            if (header != null) {
+                String[] headers = header.split(",");
+                for (int i = 2; i < headers.length; i++) {
+                    String key = headers[i].replace("Price_", "").trim().toUpperCase();
+                    StoreType storeType = StoreType.valueOf(key);
+                    storeTypes.add(storeType);
+                }
+            }
+
+            while ((line = br.readLine()) != null) {
+                String[] parts = line.split(",");
+                if (parts.length == storeTypes.size() + 2) {
+                    String productName = parts[0].trim();
+                    String quantity = parts[1].trim();
+
+                    EnumMap<StoreType, Double> storePrices = new EnumMap<>(StoreType.class);
+                    int i = 2;
+                    for (StoreType store : storeTypes) {
+                        String priceStr = parts[i++].trim();
+                        if (!priceStr.equalsIgnoreCase("x")) {
+                            double price = Double.parseDouble(priceStr);
+                            storePrices.put(store, price);
+                        }
+                    }
+
+                    stringToItemMap.put(productName, new Item(productName, storePrices));
+                }
+            }
+        } catch (IOException e) {
+            System.err.println("Error reading grocery data: " + e.getMessage());
+        }
+    }
+
     /**
      * Prints all grocery items with their prices across different stores.
      * The output is formatted as follows:
@@ -193,8 +240,5 @@ public class DatabaseAccessor implements ItemRepository {
     public Map<String, Item> getAllItemsByName() {
         return stringToItemMap;
     }
-    public static void main(String[] args) {
-    DatabaseAccessor db = new DatabaseAccessor();
-    db.printGroceryItems();
-}
+    
 }

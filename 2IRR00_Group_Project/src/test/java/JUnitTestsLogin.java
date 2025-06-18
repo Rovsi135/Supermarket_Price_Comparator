@@ -19,6 +19,7 @@ public class JUnitTestsLogin {
      * Ensures before every test that new tests can be performed.
      */
     @BeforeEach
+    @SuppressWarnings("unused")
     void setup() {
         dummyLoginInfo = new HashMap<>();
         dummyLoginInfo.put("MetaForum", "3.155");

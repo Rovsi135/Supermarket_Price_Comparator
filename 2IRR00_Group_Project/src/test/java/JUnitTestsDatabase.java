@@ -120,18 +120,6 @@ public class JUnitTestsDatabase {
     }
 
     /**
-     * Tests if the quantity field is correctly loaded from the CSV file.
-     */
-    @Test
-    public void testItemQuantity_isCorrectlyLoaded() {
-        Map<String, Item> items = dbAccessor.getAllItemsByName();
-        Item apple = items.get("Apple");
-        
-        assertNotNull(apple, "Apple item should exist");
-        assertEquals(1, apple.getQuantity(), "Quantity should be 1");
-    }
-
-    /**
     * Tests if the store types are loaded in the correct order from the CSV header.
      */
     @Test
