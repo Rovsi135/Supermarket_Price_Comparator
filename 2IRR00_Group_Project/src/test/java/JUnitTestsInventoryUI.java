@@ -30,8 +30,9 @@ public class JUnitTestsInventoryUI {
     @BeforeEach
     @SuppressWarnings("CallToPrintStackTrace")
         public void setUp() {
-        inventoryUI = new InventoryUI();
+        inventoryUI = new InventoryUI("Tester");
         model = inventoryUI.getTableModel();
+        inventoryUI.clearInventory();
         
         try {
             Thread.sleep(100);
@@ -107,6 +108,7 @@ public class JUnitTestsInventoryUI {
         public void testAddingSameItemDifferentExpDateAddsRow() {
         LocalDate expirationDate1 = LocalDate.now().plusDays(3);
         LocalDate expirationDate2 = LocalDate.now().plusDays(5);
+
         inventoryUI.addItem("Milk", expirationDate1, userID);
         inventoryUI.addItem("Milk", expirationDate2, userID);
 
@@ -121,9 +123,8 @@ public class JUnitTestsInventoryUI {
     @Test
         public void testAddItemToFileCreatesCorrectContent() throws IOException {
 
-        File tempFile = File.createTempFile("InventoryTest", ".txt");
-        tempFile.deleteOnExit();
-        String filePath = tempFile.getPath();
+        
+        String filePath = "2IRR00_Group_Project\\src\\main\\resources\\InventoryTester.txt";
 
         // Add test data
         InventoryUI.addItemToFile("Corn", 5, filePath, userID);
@@ -135,19 +136,21 @@ public class JUnitTestsInventoryUI {
             // Check lines added to temporary file
             line = reader.readLine();
             String[] parts = line.split(",", -1);
-            assertEquals(userID, parts[0]);
+            
             assertEquals("Corn", parts[1]);
             assertEquals(5, parts[2]);
             assertEquals(LocalDate.now(), parts[3]);
             assertEquals("ENTER EXPIRATION DATE", parts[4]);
+            assertEquals(userID, parts[0]);
 
             line = reader.readLine();
             parts = line.split(",", -1);
-            assertEquals(userID2, parts[0]);
+            
             assertEquals("Ketchup", parts[1]);
             assertEquals(99, parts[2]);
             assertEquals(LocalDate.now(), parts[3]);
             assertEquals("ENTER EXPIRATION DATE", parts[4]);
+            assertEquals(userID2, parts[0]);
         } catch (IOException e) {
             e.printStackTrace();
         }

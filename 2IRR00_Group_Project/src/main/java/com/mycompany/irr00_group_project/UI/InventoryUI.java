@@ -55,15 +55,14 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
     private String userID;
 
-
     /**
      * Constructor for InventoryUI.
      * Sets up and adds GUI components
      */
-    public InventoryUI() {
+    public InventoryUI(String userID) {
         super("2IRR00_Group_Project/src/main/resources/bg3.PNG");
 
-        userID = App.loggedInUserID;
+        this.userID = userID;
 
         screenWidth = 400;
         screenHeight = 750;
@@ -331,8 +330,8 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * @param relFilePath relative path of the file which lines are added to.
      * file path parameter allows different files than Inventory.txt to be used for testing.
      *  */ 
-    public static void addItemToFile(String itemName, int quantity, String relFilePath, String currentUserID) {
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
+    public static synchronized void addItemToFile(String itemName, int quantity, String relFilePath, String currentUserID) {
+        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath, true))) {
             // Allows adding a row to pantry from outside InventoryUI
             // Use today as a placeholder expiration date since groceryList doesnt have exp dates
             writer.write(currentUserID + "," + itemName + "," + quantity + "," 
@@ -373,4 +372,10 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     public DefaultTableModel getTableModel() {
         return this.tableModel;
     }
+
+    public void clearInventory() {
+        tableModel.setRowCount(0);
+    }
 }
+
+
