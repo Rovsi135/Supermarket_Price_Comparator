@@ -53,7 +53,6 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     // To prevent saving table to text file upon loading
     boolean loading = false; 
 
-    // TODO: connect this to accounts
     private String userID;
 
 
@@ -133,13 +132,13 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
 
         // Set column widths so all buttons/text in the columns have space to appear
         TableColumn quantityColumn = jtable.getColumnModel().getColumn(1);
-        quantityColumn.setPreferredWidth(134);
-        quantityColumn.setMinWidth(134);
+        quantityColumn.setPreferredWidth(52);
+        quantityColumn.setMinWidth(52);
         
 
         TableColumn expirationDateColumn = jtable.getColumnModel().getColumn(2);
-        expirationDateColumn.setPreferredWidth(96);
-        expirationDateColumn.setMinWidth(96);
+        expirationDateColumn.setPreferredWidth(82);
+        expirationDateColumn.setMinWidth(82);
 
         TableColumn nearExpiryColumn = jtable.getColumnModel().getColumn(3);
         nearExpiryColumn.setPreferredWidth(110);
@@ -193,7 +192,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
                 selectedDate.toInstant().atZone(ZoneId.systemDefault()).toLocalDate();
             
             if (!itemName.isEmpty()) {
-                addItem(itemName, expDate);
+                addItem(itemName, expDate, userID);
             }
         }
     }
@@ -204,7 +203,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * @param itemName name of item added (e.g. "milk")
      * @param expirationDate expiration date of item added, down to day
      */
-    public void addItem(String itemName, LocalDate expirationDate) {
+    public void addItem(String itemName, LocalDate expirationDate, String currentUserID) {
         boolean found = false;
         int foundLine = 0;
         boolean differentDates = false;
@@ -248,6 +247,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * Every line in Inventory.txt is a row on the table.
      * Data in the file is formatted to split column data with commas.
      * @param relFilePath relative path of file read/loaded from.
+     * @param currentUserID userID of currently logged in user
      * file path parameter allows different files than Inventory.txt to be used for testing.
      */
     private void loadFromFile(String relFilePath, String currentUserID) {
@@ -261,7 +261,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
                 if (parts.length == 5 && parts[0].equals(currentUserID)) {
                     String itemName = parts[1];
                     int quantity = Integer.parseInt(parts[2]);
-                    String expirationDate = parts[3];
+                    LocalDate expirationDate = LocalDate.parse(parts[3]);
                     String nearExpiry = parts[4]; 
 
                     // Add this row to the table
@@ -279,6 +279,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * Every line in Inventory.txt is a row on the table.
      * Data in the file is formatted to split column data with commas.
      * @param relFilePath relative path of file written/saved to.
+     * @param currentUserID userID of currently logged in user
      * file path parameter allows different files than Inventory.txt to be used for testing.
      */
     private void saveToFile(String relFilePath, String currentUserID) {
@@ -350,18 +351,17 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * @param relFilePath relative path of the file which lines are added to.
      * file path parameter allows different files than Inventory.txt to be used for testing.
      *  */ 
-    public void addItemToFile(String itemName, int quantity, String relFilePath) {
+    public static void addItemToFile(String itemName, int quantity, String relFilePath, String currentUserID) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
             // Allows adding a row to pantry from outside InventoryUI
             // Use today as a placeholder expiration date since groceryList doesnt have exp dates
-            writer.write(itemName + "," + quantity + "," 
+            writer.write(currentUserID + "," + itemName + "," + quantity + "," 
                 + LocalDate.now() + "," + "No date given"); 
             // would be nice if date column was editable after adding, but no time
             writer.newLine();
         } catch (IOException e) {
             e.printStackTrace();
         }
-
     }
 
     /**
