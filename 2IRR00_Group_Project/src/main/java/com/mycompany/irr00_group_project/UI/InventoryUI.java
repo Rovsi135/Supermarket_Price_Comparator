@@ -200,6 +200,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     /**
      * Adds a row with 4 columns: item name, quantity (default 1),
      * expirationDate, and expiry status to the table model.
+     * 
      * @param itemName name of item added (e.g. "milk")
      * @param expirationDate expiration date of item added, down to day
      */
@@ -246,6 +247,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * Load saved table data from Inventory.txt.
      * Every line in Inventory.txt is a row on the table.
      * Data in the file is formatted to split column data with commas.
+     * 
      * @param relFilePath relative path of file read/loaded from.
      * @param currentUserID userID of currently logged in user
      * file path parameter allows different files than Inventory.txt to be used for testing.
@@ -278,6 +280,7 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * Save data from the tableModel into Inventory.txt.
      * Every line in Inventory.txt is a row on the table.
      * Data in the file is formatted to split column data with commas.
+     * 
      * @param relFilePath relative path of file written/saved to.
      * @param currentUserID userID of currently logged in user
      * file path parameter allows different files than Inventory.txt to be used for testing.
@@ -326,11 +329,12 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     /**
      * Allows manually adding rows to the jtable from outside the class,
      * by adding the row to Inventory.txt before the next loadFromFile.
+     * 
      * @param itemName name of the item to be added
      * @param quantity quantity of item to be added
      * @param relFilePath relative path of the file which lines are added to.
      * file path parameter allows different files than Inventory.txt to be used for testing.
-     *  */ 
+     */ 
     public static void addItemToFile(String itemName, int quantity, String relFilePath, String currentUserID) {
         try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
             // Allows adding a row to pantry from outside InventoryUI

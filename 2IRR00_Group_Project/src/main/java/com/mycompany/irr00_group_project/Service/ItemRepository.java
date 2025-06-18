@@ -16,14 +16,14 @@ public interface ItemRepository {
     /**
      * Gets all grocery items by their name.
      * 
-     * @return a map of item names to their {@link Item} objects
+     * @return a map of item names to their objects
      */
     Map<String, Item> getAllItemsByName();
 
     /**
      * Gets all store types available.
      * 
-     * @return a set of all {@link StoreType} values
+     * @return a set of all values
      */
     Set<StoreType> getAvailableStores();
 }

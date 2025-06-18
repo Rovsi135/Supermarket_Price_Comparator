@@ -15,6 +15,7 @@ import com.mycompany.irr00_group_project.App;
  * The class only has static methods and doesn’t store any data itself.
  */
 public class PreferredStoresFetcher {
+    
     /**
      * Reads the user's preferred store from the login file.
      */

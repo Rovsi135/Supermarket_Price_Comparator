@@ -15,21 +15,9 @@ import javax.swing.JTable;
 import javax.swing.table.TableCellEditor;
 
 /**
- * Custom cell editor for handling quantity input in a JTable.
- *
- * This class takes over when cell is being edited
- * It is what lets the user actually interact with what is being shown
- * When the user clicks the quantity cell, the renderer is replaced with the
- * editor
- *
- * This editor replaces a quantity cell with a panel containing decrement ("-"),
- * increment ("+"), and delete ("x") buttons, along with a quantity label.
- * It allows users to directly modify the quantity or remove the item entirely.
- *
- *
- * AbstractCellEditor gives default logic for stopping and cancelling editing
- *
- * {@link TableCellEditor} to integrate with the JTable component.
+ * QuantityCellEditor provides a custom interactive editor for table cells
+ * representing item quantities in a JTable. Users can increase, decrease,
+ * or delete items directly within the cell.
  */
 public class QuantityCellEditor extends AbstractCellEditor implements TableCellEditor {
 
@@ -91,12 +79,13 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
         });
 
         delete.addActionListener(e -> {
-            fireEditingStopped(); // without this the quantity panel is still visible
+            fireEditingStopped(); 
+            
             // this method is pulled from AbstractCellEditor
             int selectedRow = table.getSelectedRow();
             if (selectedRow != -1) {
                 ((javax.swing.table.DefaultTableModel) table.getModel()).removeRow(editingRow);
-                table.revalidate(); // force "refresh"
+                table.revalidate();
                 table.repaint();
 
             } else {
@@ -106,26 +95,26 @@ public class QuantityCellEditor extends AbstractCellEditor implements TableCellE
 
     }
 
-    // updates the quantity back into the table model
-    // the 1 is for column index 1 (quantity column)
+    /** Updates the quantity back into the table model
+    * the 1 is for column index 1 (quantity column).
+    */ 
     private void updateTable() {
         quantityLabel.setText(" " + quantity + " ");
         table.setValueAt(quantity, editingRow, 1);
     }
 
-    // called when editing stops
+    // Called when editing stops
     @Override
     public Object getCellEditorValue() {
         return quantity;
     }
 
     // this method gets called when the quantity cell is getting edited
-
     @Override
     public Component getTableCellEditorComponent(JTable table, Object value,
             boolean isSelected, int row, int column) {
 
-        // table stores cell values as Object so we turn it to int to be able to do math
+        // Table stores cell values as Object so we turn it to int to be able to do math
         this.quantity = (int) value;
         this.editingRow = row;
         quantityLabel.setText(" " + quantity + " ");
