@@ -6,12 +6,15 @@ import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import java.io.BufferedReader;
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileReader;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDate;
 import java.time.ZoneId;
+import java.util.ArrayList;
 import java.util.Date;
+import java.util.List;
 
 import javax.swing.JLabel;
 import javax.swing.JOptionPane;
@@ -51,13 +54,18 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
     // To prevent saving table to text file upon loading
     boolean loading = false; 
 
+    // TODO: connect this to accounts
+    private String userID;
+
+
     /**
      * Constructor for InventoryUI.
      * Sets up and adds GUI components
      */
     public InventoryUI() {
-
         super("2IRR00_Group_Project/src/main/resources/bg3.PNG");
+
+        userID = App.loggedInUserID;
 
         screenWidth = 400;
         screenHeight = 750;
@@ -83,14 +91,14 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
         // Action listener that saves any changes in the table to Inventory.txt
         tableModel.addTableModelListener(e -> {
             if (!loading) {
-                saveToFile("2IRR00_Group_Project/src/main/resources/Inventory.txt"); 
+                saveToFile("2IRR00_Group_Project/src/main/resources/Inventory.txt", userID); // TODO: use userid getter
             } 
         });
              
 
         jtable = new JTable(tableModel);
 
-        loadFromFile("2IRR00_Group_Project/src/main/resources/Inventory.txt");
+        loadFromFile("2IRR00_Group_Project/src/main/resources/Inventory.txt", userID);
         
         // Add buttons to GUI
         add(signOutButton);
@@ -243,18 +251,19 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * @param relFilePath relative path of file read/loaded from.
      * file path parameter allows different files than Inventory.txt to be used for testing.
      */
-    private void loadFromFile(String relFilePath) {
+    private void loadFromFile(String relFilePath, String currentUserID) {
         loading = true;
         try (BufferedReader reader = new BufferedReader(new FileReader(relFilePath))) {
             String line;
             while ((line = reader.readLine()) != null) {
                 // Split different columns' data with commas
+                // Also add userID at the start of each line
                 String[] parts = line.split(",", -1);
-                if (parts.length == 4) {
-                    String itemName = parts[0];
-                    int quantity = Integer.parseInt(parts[1]);
-                    String expirationDate = parts[2];
-                    String nearExpiry = parts[3]; 
+                if (parts.length == 5 && parts[0].equals(currentUserID)) {
+                    String itemName = parts[1];
+                    int quantity = Integer.parseInt(parts[2]);
+                    String expirationDate = parts[3];
+                    String nearExpiry = parts[4]; 
 
                     // Add this row to the table
                     tableModel.addRow(new Object[]{itemName, quantity, expirationDate, nearExpiry});
@@ -273,21 +282,64 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
      * @param relFilePath relative path of file written/saved to.
      * file path parameter allows different files than Inventory.txt to be used for testing.
      */
-    private void saveToFile(String relFilePath) {
-        // Overrite all in ınventory.txt every time this is called
-        try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
-            // Iterate through rows of the table and write a new text line in Inventory.txt for each
+    private void saveToFile(String relFilePath, String currentUserID) {
+            List<String> updatedLines = new ArrayList<>();
+            
+            try (BufferedReader reader = new BufferedReader(new FileReader(relFilePath))) {
+                String line;
+                while ((line = reader.readLine()) != null) {
+                    // Add to list only other users' lines / erroneous lines
+                    String[] parts = line.split(",", -1);
+                    if (parts.length != 5 || !parts[0].equals(currentUserID)) {
+                        updatedLines.add(line);
+                    }
+                }
+            } catch (IOException e)  {
+                e.printStackTrace();
+            }
+            
+            // Also add current user's updated inventory lines to list by iterating
+            // through rows of the table and adding each row formatted with commas into list
             for (int i = 0; i < tableModel.getRowCount(); i++) {
                 String itemName = tableModel.getValueAt(i, 0).toString();
                 int quantity = (int) tableModel.getValueAt(i, 1);
                 String expirationDate = tableModel.getValueAt(i, 2).toString();
                 String nearExpiry = tableModel.getValueAt(i, 3).toString();
-                writer.write(itemName + "," + quantity + "," + expirationDate + "," + nearExpiry);
-                writer.newLine();
+                updatedLines.add(currentUserID + "," + itemName + "," + quantity + "," + expirationDate + "," 
+                    + nearExpiry);
             }
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+
+            // Now overrite the file with everything in updatedLines
+            // So the only change is current user's old lines are replaced with the updated ones,
+            // other users' data is removed and readded without change.
+            try (BufferedWriter writer = new BufferedWriter(new FileWriter(relFilePath))) {
+                for (String line : updatedLines) {
+                    writer.write(line);
+                    writer.newLine();
+                }
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     }
 
     /**
@@ -303,11 +355,13 @@ public class InventoryUI extends BackgroundPanel implements ActionListener {
             // Allows adding a row to pantry from outside InventoryUI
             // Use today as a placeholder expiration date since groceryList doesnt have exp dates
             writer.write(itemName + "," + quantity + "," 
-                + LocalDate.now() + "," + "ENTER EXPIRATION DATE");
+                + LocalDate.now() + "," + "No date given"); 
+            // would be nice if date column was editable after adding, but no time
             writer.newLine();
         } catch (IOException e) {
             e.printStackTrace();
         }
+
     }
 
     /**

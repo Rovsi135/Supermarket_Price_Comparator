@@ -1,2 +1,3 @@
-a,2,2025-06-17,⚠ NEAR EXPIRY ⚠
-Cola,1,2025-06-20,⚠ NEAR EXPIRY ⚠
+aaa,soy,5,2026-06-18,No
+zparikan,deneme,2,2028-06-18,No
+melisa,asd,4,2022-06-18,⚠ EXPIRED ⚠
